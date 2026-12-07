@@ -1,6 +1,9 @@
 # Changelog plugin rbr-consulting
 
-Ogni versione ha una sezione `## v2.17.2 — 2026-11-16
+Ogni versione ha una sezione `## v2.17.3 — 2026-12-07
+- GHL ritira GPT-4.1 in Conversation AI: controlla il modello sui bot clienti prima di modificarli (skill bot-risposte-ghl)
+
+## v2.17.2 — 2026-11-16
 - Nota su Meta: dal 12/11/2026 il Pixel conta anche conversioni on-device (fonti non ufficiali) — confronta sempre col dato onorate Resmio.
 - GBP: pulsante Messaggio spostato accanto a Chiama su Maps e caricamento foto/post via Gemini (bollettino Google 5/11/2026).
 
