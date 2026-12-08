@@ -57,7 +57,11 @@ Nel tono del posizionamento del locale. Struttura verificata:
 
 1. Create Bot → **Prompt Based** → **Start from Scratch**. Nome tipo "<Cliente> Risposte",
    Business Name compilato, prompt nel campo Personality (l'editor riformatta le liste:
-   cosmetico, ok).
+   cosmetico, ok). ⚠️ GHL ritira GPT-4.1 in Conversation AI (modello consigliato ora:
+   GPT-6 Sol): su un bot cliente già live, controlla il modello impostato sull'agente
+   prima di modifiche — se è GPT-4.1 potrebbe già essere passato in automatico a
+   GPT-6 Sol o richiedere lo switch manuale; ritesta dopo il cambio, i modelli si
+   comportano diversamente (dal changelog ufficiale HighLevel, dicembre 2026).
 2. **Contact Assignment Channels**: SOLO i canali voluti (es. WhatsApp+IG+FB, 3 di 8).
 3. **Response Behavior**: accendi **Images** e **Voice Notes** (nelle chat vere i vocali
    sono ovunque; funzionano solo in Auto-Pilot).
