@@ -13,10 +13,17 @@ output strategico o di copy, passa dai riferimenti giusti:
 | `abraham.md` | Strategia di crescita, LTV, referral, partnership, riattivazione clienti |
 | `hormozi.md` | Costruzione offerte/promo, lead generation, pricing, garanzie |
 | `merenda.md` | Posizionamento del locale, focus, catenaria, vendita al tavolo |
+| `perry-marshall.md` | Lente 80/20 (dove guardare per primo: clienti, piatti, keyword, annunci), scala dei prezzi verso l'alto, triangolo traffico-conversione-economia, diagnosi in 10 domande per audit e clienti nuovi |
 | `circolo-imprenditori.md` | Sintesi mensili del Circolo degli Imprenditori (Merenda): il pensiero più recente su acquisizione, back end, preminenza, AI — si aggiorna ogni mese in automatico |
 | `tono-rbr.md` | SEMPRE, prima di scrivere qualsiasi testo rivolto a ristoratori o clienti finali |
 
 ## Il sistema RBR in una pagina
+
+**0. Lente 80/20 (Perry Marshall, `perry-marshall.md`).** Prima di proporre un'azione si
+misura dove sta l'80/20 nei dati del cliente (clienti, piatti, keyword, annunci: quanto fanno
+il primo 20%, 4% e 1%), poi si lavora sull'economia del locale (margine, scala dei prezzi verso
+l'alto ×4), solo dopo sul traffico. Ogni cosa che si aggiunge porta con sé una cosa da togliere.
+Dove Perry contraddice una regola RBR vince la regola RBR (sezione 12 del file).
 
 **1. Diagnosi — i 3 moltiplicatori (Abraham).** Ogni ristorante cresce solo in 3 modi:
 più clienti, scontrino medio più alto, più frequenza di ritorno. Prima di proporre

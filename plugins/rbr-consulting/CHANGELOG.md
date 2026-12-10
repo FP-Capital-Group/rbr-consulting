@@ -1,6 +1,10 @@
 # Changelog plugin rbr-consulting
 
-Ogni versione ha una sezione `## v2.17.3 — 2026-12-07
+Ogni versione ha una sezione `## v2.17.4 — 2026-12-10
+- Nuovo metodo Perry Marshall (contributo di Luciano Purpi) in strategia-marketing-rbr/perry-marshall.md: lente 80/20 su clienti, piatti, keyword e annunci, scala dei prezzi verso l'alto, triangolo traffico-conversione-economia, diagnosi in 10 domande
+- adv-ristorante: si tagliano termini e annunci che spendono senza prenotazioni (non quelli col CTR basso), triangolo frattale prima di alzare il budget, prova del cliente misterioso prima di toccare le offerte
+
+## v2.17.3 — 2026-12-07
 - GHL ritira GPT-4.1 in Conversation AI: controlla il modello sui bot clienti prima di modificarli (skill bot-risposte-ghl)
 
 ## v2.17.2 — 2026-11-16

@@ -48,6 +48,7 @@ Un account appena creato parte nel flusso guidato "Crea la tua prima campagna" (
 
 ### 1. Audit e posizionamento
 Parti da `cla-ads-audit`/`aia-ads-audit` sugli account esistenti. Poi fissa il posizionamento RBR: USP reale (es. senza glutine, carne premium, forno a legna), zona, raggio, sedi, stagionalità. Se il percepito è alto (fine dining), **evita gli sconti** come gancio: usa ganci esperienziali. Individua i **competitor** locali (conquesting) e la quota di **pubblico turistico** (guarda la lingua delle recensioni).
+**Lente 80/20 e triangolo frattale** (Perry Marshall, `strategia-marketing-rbr/perry-marshall.md` §5-7; contributo di Luciano Purpi, 2026-11-15): ordina termini e annunci per spesa e per prenotazioni — quelli alti per spesa e bassi per prenotazioni da 30 giorni si tagliano per primi; si spengono gli annunci che spendono senza prenotazioni, non quelli col CTR basso. Prima di alzare il budget leggi il triangolo a ogni livello (impressioni → clic → prenotazioni → margine per coperto): se il problema è l'economia (CPA sopra il tetto), si sistema offerta/menu, non il traffico. **Cliente misterioso prima di toccare le offerte**: telefonata al locale in fascia di punta, prenotazione dal widget da mobile, prova dell'agente vocale — spesso il buco è lì, non nell'account.
 
 #### 1b. Audit di un account ereditato da un'agenzia
 Prima di prendere le campagne, consegna un audit (in una relazione PDF):
