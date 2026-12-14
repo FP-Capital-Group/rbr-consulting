@@ -1,6 +1,10 @@
 # Changelog plugin rbr-consulting
 
-Ogni versione ha una sezione `## v2.17.4 — 2026-12-10
+Ogni versione ha una sezione `## v2.17.5 — 2026-12-14
+- Fuse 5 proposte di Nicola: foto vere nelle grafiche ADV, coperti TheFork nei KPI, blocco sondaggio promo
+- Dal mondo: nota GHL GPT-4.1->GPT-6 Sol (ritiro 15/12), avviso booking partner Google Business Profile
+
+## v2.17.4 — 2026-12-10
 - Nuovo metodo Perry Marshall (contributo di Luciano Purpi) in strategia-marketing-rbr/perry-marshall.md: lente 80/20 su clienti, piatti, keyword e annunci, scala dei prezzi verso l'alto, triangolo traffico-conversione-economia, diagnosi in 10 domande
 - adv-ristorante: si tagliano termini e annunci che spendono senza prenotazioni (non quelli col CTR basso), triangolo frattale prima di alzare il budget, prova del cliente misterioso prima di toccare le offerte
 

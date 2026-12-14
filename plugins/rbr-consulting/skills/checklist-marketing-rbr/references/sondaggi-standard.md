@@ -31,3 +31,29 @@ migliorare, come ci hai conosciuto, mese di nascita. Bonus di 5 € sulla visita
 Si contano le parole che si ripetono nelle risposte aperte, mai un riassunto a sensazione. Sotto
 le 80 risposte si fa un secondo invio prima di trarre conclusioni. Il rapporto qualità-prezzo
 percepito predice il ritorno del cliente.
+
+## Blocco promo (misura se l'OFFERTA funziona, non solo la cena)
+Il sondaggio base dice come si è trovato il cliente, non se la pubblicità/promo ha mantenuto la
+promessa. Aggiungi in fondo un blocco condizionato (vale su GHL e su altre piattaforme, es. Plateform):
+1. Filtro (scelta singola, obbligatoria): «Hai scelto uno dei nostri menù speciali?» → «No, ho
+   ordinato dalla carta» + una voce per ogni promo attiva.
+2. Solo se ha scelto una promo:
+   - «Da 1 a 10, il menù è stato all'altezza di quello che ti aspettavi?» (1-10, obbligatoria) → distanza tra promessa ads e cena.
+   - «Per quello che hai pagato, ti è sembrato…» Poco / Giusto / Più di quanto mi aspettavo (obbligatoria) → valore percepito (Hormozi).
+   - «Cosa ti aveva convinto a prenotarlo? E cosa avresti voluto in più, o di diverso?» (aperta, facoltativa) → coerenza con la pubblicità + parole del cliente per le prossime creatività.
+
+Lettura: voto alto + «Poco» = aggiungere valore percepito (rito al tavolo, calice), non abbassare
+il prezzo. Voto basso + «non era come nella pubblicità» = correggere copy o servizio subito. «Più
+di quanto mi aspettavo» ricorrente = spingere budget e rivedere il prezzo. Frasi ricorrenti nella
+domanda aperta = titoli delle prossime ads. Controllo incrociato: chi dice «Menù X» deve avere il
+tag della promo in sala, altrimenti il tag non viene messo.
+
+**Trappole su Plateform** (editor sondaggi SurveyJS, verificato dic 2026, caso Va' Pensiero): la
+Logica si basa SOLO sulle risposte del sondaggio, non su tag o prenotazione — da qui la domanda
+filtro, obbligatoria. Le automazioni v2 accettano come condizione solo "Numero visite" e non hanno
+bivi: non si può mandare un sondaggio diverso a chi ha il tag promo. Regola della condizione: se
+[filtro] **"Qualsiasi"** [le voci promo] → mostra le domande a/b/c — usare "Qualsiasi" e non "non è
+uguale a No", altrimenti le domande compaiono prima che il cliente risponda al filtro. L'editor
+salva in automatico ogni modifica sul sondaggio live. Enter sull'ultima opzione crea un "Item N"
+vuoto da cancellare; Escape annulla il testo appena scritto. Ad ogni nuova promo: aggiungi la voce
+al filtro e spuntala nelle due regole. *(contributo di Nicola, 2026-12-08)*
