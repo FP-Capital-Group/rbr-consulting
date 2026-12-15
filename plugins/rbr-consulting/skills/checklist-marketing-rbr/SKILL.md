@@ -20,6 +20,7 @@ description: >-
 > v1.0, 03/10/2026: bozza Claude (memorie + skill) fusa con la checklist di Luciano Purpi (verifiche sul
 > campo su Mister Pizza, Dirigì, Barresi, Red Mike, Noolas, Duilio, Geb Garden, Love), approvata da Marco.
 > Il documento completo è in `references/checklist-master.md`: **leggilo prima di lavorare**.
+> **Offerte pubblicizzate su Meta** (degustazioni, menù, serate, coupon): segui `references/regola-offerte-meta.md` — modulo Meta → WhatsApp + email subito → 3 promemoria, offerta da prenotare ≠ coupon (regola Marco 07/12/2026).
 > Versione PDF impaginata RBR (da girare a colleghi o mostrare al cliente): `references/Sistema_Marketing_RBR_Checklist_v1.pdf`.
 > Migliorie integrate il 12/10/2026 da verifica sul campo di Andrea Chirivì (con contributi di
 > Roberto Falcon, Luciano Purpi e Leo) — vedi nota in testa a `references/checklist-master.md`.
