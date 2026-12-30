@@ -316,3 +316,47 @@ for k in c: x = (x*31 + k) % 1000000007
 print(len(c), sum(c), x)
 ```
 *(contributo di Luciano Purpi, 2026-12-06)*
+
+### 8. Credenziali in una cartella Drive aperta col link
+Caso visto: file con token e password lasciati in una cartella Drive con «Chiunque abbia il
+link». Regola: le credenziali non stanno in cartelle aperte col link. Se succede: chiudere
+subito l'accesso (link privato), poi **cambiare tutte le credenziali esposte** — chiudere il
+file non annulla le copie già scaricate nel frattempo.
+*(contributo di Marco, 2026-12-30)*
+
+## C. Canva via connettore (contributo di Andrea Chirivì, 2026-10-12)
+
+Brief e regole visive delle locandine: `adv-ristorante/references/creativita-eventi-offerte.md`.
+Qui solo le trappole tecniche del connettore.
+
+### C1. Il connettore modifica davvero il design
+Sequenza: `copy-design` → `read-design` con `open_transaction` → `edit-design` → `commit` →
+`export-design`. Si parte sempre da una **copia** del design precedente, mai dall'originale.
+
+### C2. Nel CDF la posizione è (top, left), non (left, top)
+Attenzione all'ordine invertito rispetto a quello intuitivo: un errore qui sposta l'elemento
+nella direzione sbagliata senza dare errore.
+
+### C3. "applied" non vuol dire giusto
+I testi lunghi vanno a capo e possono sfondare la griglia pur risultando "applied". Dopo ogni
+`replace_text` guarda sempre l'anteprima, non fidarti della sola risposta dell'API.
+
+### C4. `insert_shape` mette la forma davanti a tutto
+Subito dopo serve `layer_element` con `position: back`, altrimenti la nuova forma copre il resto
+del design.
+
+### C5. Lo sfondo di pagina si cambia con `update_fill` sull'id della PAGINA
+Non sull'id dell'elemento: passare l'id sbagliato non cambia lo sfondo e non dà errore.
+
+### C6. Il ridimensionamento automatico storia↔post rompe la composizione
+Va sempre **rifatta a mano** per ogni formato (vedi anche `creativita-eventi-offerte.md` §10):
+un resize automatico storia→post o post→storia disallinea testo e fondo.
+
+### C7. Il brand kit si legge solo per nome e anteprima
+Il contenuto reale (quando e come usare ogni colore/font) lo dice il cliente, non si deduce dai
+nomi degli asset nel brand kit.
+
+### C8. Isolare un logo da un design
+Fondo magenta a piena pagina → export PNG → bounding box in PIL. Il nero del logo si può
+confondere col pannello di sfondo durante il controllo visivo: verificare sempre col bounding box
+calcolato, non a occhio.

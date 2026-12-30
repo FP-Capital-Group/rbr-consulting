@@ -1,6 +1,14 @@
 # Changelog plugin rbr-consulting
 
-Ogni versione ha una sezione `## v2.18.1 — 2026-12-30
+Una sezione per versione. L'hook di sessione cerca la riga che comincia col numero della versione installata e la mostra
+al consulente la prima volta: il titolo della sezione deve stare a inizio riga.
+
+## v2.18.2 — 2026-12-30
+- diagnosi-suite: credenziali mai in cartelle Drive col link
+- riconciliazione-dati-cliente: schede gestionali di cassa minori
+- adv-ristorante: brief locandine eventi/offerte + trappole Canva in diagnosi-suite
+
+## v2.18.1 — 2026-12-30
 - Aggiunta nota su Google Drive: togliere il link pubblico a un file può togliere l'accesso a tutta la cartella principale (skill cdg-fatture).
 
 ## v2.18.0 — 2026-12-30
@@ -105,10 +113,6 @@ Ogni versione ha una sezione `## v2.18.1 — 2026-12-30
 ## v2.8.1 — 2026-09-02
 - Nuovo comando /rbr-pubblica (per Marco): pubblica subito una versione a tutti i consulenti in un colpo (pull, versione, changelog, PR, merge, Conoscenza live, Telegram).
 - Ogni lunedì esce SEMPRE una versione nuova, anche solo per allineare tutti: se non vedi novità nelle skill, le novità del team sono in Conoscenza live.
-
-## vX.Y.Z — data`. L'hook di sessione legge la sezione della
-versione installata la PRIMA volta che gira e la mostra al consulente. La routine del lunedì
-aggiunge la sezione della release che pubblica (3-6 righe, cosa cambia per chi lavora).
 
 ## v2.8.0 — 2026-09-02
 - **Setup tutto in Cowork, niente Terminale.** I tool GoHighLevel (7 clienti), Google Ads e Make sono dichiarati nel plugin e prendono le chiavi dal tuo Mac (`~/.claude/rbr/`) tramite un ponte: dopo `/rbr-setup` e una chat nuova funzionano sia in Cowork sia in Claude Code, senza configurare nulla a mano.

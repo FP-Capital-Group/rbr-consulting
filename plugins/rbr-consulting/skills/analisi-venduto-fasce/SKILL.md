@@ -76,6 +76,7 @@ export.
 | Report già aggregati senza date | La Talpa Pergine |
 | **Lightspeed Restaurant L-Series** (ex Posios, molto diffuso in Belgio), senza export | si legge dal back office col browser: `references/lightspeed-l-series.md` |
 | `.xls` che in realtà è HTML (iPratico Totalizzazioni e altri gestionali) | si legge con `pandas.read_html` (serve `html5lib`); per un `.htm` con la cartella `.fld` accanto, leggi `<nome>.fld/sheet001.htm`, non il file principale |
+| **POLDO, Ditron XPOS, Z Menu, GC5/GC Cloud, StatManager** (gestionali minori) | schede dove sta il dato ed export: `riconciliazione-dati-cliente/references/gestionali-minori.md` |
 
 I parser dei primi quattro formati sono negli script di Leo (vedi sopra).
 
