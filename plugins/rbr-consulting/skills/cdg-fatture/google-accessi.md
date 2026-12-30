@@ -52,6 +52,19 @@ Regola per i consulenti: **cercare/leggere → connettore Drive; scrivere numeri
 Claude col service account.** L'unica cosa da ricordare: condividere il foglio in
 Editor col SA, una volta per foglio.
 
+## Attenzione: togliere il link pubblico a un file toglie anche quello alla cartella
+
+Un file dentro una cartella condivisa con «Chiunque abbia il link» eredita quell'accesso.
+Se da Condividi lo si imposta su «Con limitazioni», Google propone di togliere il link
+anche alla cartella principale: chi entrava solo col link (non invitato per nome) resta
+fuori da tutta la cartella, non solo dal file. Prima di confermare:
+1. in Condividi guarda chi è invitato per nome e chi entra solo col link;
+2. invita per nome chi manca;
+3. se va chiusa solo una cartella, usa l'accesso limitato su quella cartella invece di
+   toccare la principale.
+Verifica finale: apri il link in una finestra anonima. (contributo di Marco (via Claude),
+2026-12-30)
+
 ## Errori tipici
 
 - "Permission denied" dallo script → il foglio NON è condiviso col SA (o è Viewer

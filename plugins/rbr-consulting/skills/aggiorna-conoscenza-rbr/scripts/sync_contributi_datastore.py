@@ -12,7 +12,7 @@ Service account: ~/.claude/rbr/credentials.json (o $RBR_CREDENTIALS, o tools/rbr
 Alla fine lancia sync_cartelle_drive.py: anche i file nelle cartelle Drive «Skill <Nome>» entrano nella
 stessa coda. Solo libreria standard. Uso: sync_contributi_datastore.py [--dry-run]
 """
-import os, re, sys, json, time, base64, urllib.request, urllib.parse
+import os, re, sys, json, time, base64, hashlib, hmac, urllib.request, urllib.parse
 
 DS_ID = os.environ.get("RBR_DATASTORE_ID", "178400")
 MAKE = "https://eu1.make.com/api/v2"
@@ -92,7 +92,23 @@ def cancella(keys):
 def impronta(testo):
     """Riconosce lo stesso contributo anche se rispedito o arrivato da due strade (Claude e Drive)."""
     testo = re.sub(r"^\[drive:[^\]]+\][^\n]*\n+", "", testo or "")
+    testo = re.sub(r"\s*\[firma:[0-9a-f]{64}\]\s*$", "", testo)
     return re.sub(r"\W", "", testo).lower()[:400]
+
+
+def passphrase():
+    """Serve a riconoscere i mittenti. Vuota = nessuna firma accettata: i contributi inviati da Claude passano da
+    Marco. Si accende con `tools/server-contributi/installa.sh --firma`, dopo un cambio di passphrase."""
+    return os.environ.get("RBR_PASSPHRASE_SERVER", "").strip()
+
+
+def togli_firma(autore, area, titolo, contenuto):
+    """(contenuto senza firma, mittente). L'indirizzo d'invio è pubblico: solo la firma dice che è del team."""
+    m = re.search(r"\s*\[firma:([0-9a-f]{64})\]\s*$", contenuto)
+    pulito = contenuto[:m.start()] if m else contenuto
+    pw = passphrase()
+    giusta = hmac.new(pw.encode(), "\n".join([autore, area, titolo, pulito.strip()]).encode(), hashlib.sha256).hexdigest() if pw else ""
+    return pulito, "verificato" if m and giusta and hmac.compare_digest(giusta, m[1]) else "non verificato"
 
 
 def contenuti_in_coda(tok):
@@ -114,8 +130,12 @@ def travasa():
         viste.add(i)
     print(f"record nel Data Store: {len(recs)}, da copiare: {len(buoni)}, vuoti o doppi: {len(scarti)}, già copiati: {len(vecchi)}")
     nuovi = buoni
-    righe = [[(r["data"].get("data") or ""), r["data"].get("autore", ""), r["data"].get("area", ""),
-              r["data"].get("titolo", ""), (r["data"].get("contenuto") or "")[:49000], r["data"].get("stato") or "nuovo"] for r in nuovi]
+    righe = []
+    for r in nuovi:  # lo stato lo decidiamo noi: chi invia non può scriversi da solo «approvato»
+        d = r["data"]
+        au, ar, ti = d.get("autore") or "", d.get("area") or "", d.get("titolo") or ""
+        testo, mittente = togli_firma(au, ar, ti, d.get("contenuto") or "")
+        righe.append([d.get("data") or "", au, ar, ti, testo[:49000], "nuovo", mittente])
     if dry:
         for x in righe: print("  [dry-run]", x[:4])
         return
@@ -123,7 +143,7 @@ def travasa():
         cancella(vecchi + [r["key"] for r in scarti])
     if not nuovi:
         return
-    rng = urllib.parse.quote("'Contributi'!A:F", safe="")
+    rng = urllib.parse.quote("'Contributi'!A:G", safe="")
     req = urllib.request.Request(f"https://sheets.googleapis.com/v4/spreadsheets/{SHEET_ID}/values/{rng}:append?valueInputOption=RAW",
                                  json.dumps({"values": righe}).encode(), {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
     urllib.request.urlopen(req, timeout=60).read()

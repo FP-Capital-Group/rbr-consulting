@@ -12,8 +12,8 @@ description: >-
 # Contribuisci conoscenza (il cervello condiviso RBR)
 
 Il plugin è la memoria condivisa del team: quello che UN consulente impara deve
-arrivare a TUTTI. Questa skill è il canale di andata; la routine settimanale fonde i
-contributi; Marco li legge ogni settimana e decide cosa entra nel plugin di tutti.
+arrivare a TUTTI. Questa skill è il canale di andata; ogni mattina due agenti li mettono nelle
+skill e li controllano; Marco decide solo i casi delicati.
 
 ## Quando attivarla (anche senza che l'utente lo chieda)
 
@@ -40,9 +40,12 @@ contributi; Marco li legge ogni settimana e decide cosa entra nel plugin di tutt
    e su Windows). Se il webhook non risponde prova il service account, altrimenti salva un
    backup locale e lo dice.
    In alternativa il consulente può mettere il file (Word, .md, .zip di una skill) nella sua cartella
-   Drive «Skill <Nome>»: il lunedì entra nella stessa coda. Una strada sola per contributo, non due.
+   Drive «Skill <Nome>»: la mattina dopo entra nella stessa coda. Una strada sola per contributo, non due.
+   Il file su Drive è la via più veloce: il mittente è riconosciuto e, se il contenuto è sicuro, viene
+   controllato da due agenti ed esce per tutti senza aspettare Marco. Soldi, contratti, privacy, script e
+   tutto ciò che è dubbio passano invece da Marco.
 4. **Conferma** all'utente: ✅ contributo inviato, verrà integrato nel plugin col
-   prossima lettura settimanale di Marco. L'esito (entrato, in attesa, scartato) arriva nella Conoscenza live.
+   prossimo controllo (ogni mattina). L'esito (entrato, in attesa, scartato) arriva nella Conoscenza live.
 
 ## Regole
 

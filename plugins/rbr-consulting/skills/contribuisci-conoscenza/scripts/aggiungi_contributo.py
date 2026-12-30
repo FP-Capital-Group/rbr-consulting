@@ -8,12 +8,29 @@ installato il plugin, anche senza /rbr-setup, su Mac e Windows (solo libreria st
 Canale 2 (fallback): service account in ~/.claude/rbr/credentials.json + gspread.
 Canale 3 (fallback): file locale ~/.claude/rbr-cache/contributi_da_inviare.jsonl da mandare a Marco.
 Riga scritta: Data | Autore | Area | Titolo | Contenuto | Stato(=nuovo).
+Il contenuto viene firmato con la passphrase della Competenza «rbr-chiavi»: così il server sa che arriva dal
+team e il contributo può essere approvato in automatico. Senza firma entra lo stesso, ma lo guarda Marco.
 """
-import os, sys, json, datetime, urllib.request
+import os, sys, json, datetime, hashlib, hmac, urllib.request
 
 WEBHOOK = os.environ.get("RBR_CONTRIBUTI_WEBHOOK", "https://hook.eu1.make.com/2nbvlxprrsfkmgt5g43y1wxkn6hktxet")
 SHEET_NAME = "RBR - Contributi conoscenza"
 HEADER = ["Data", "Autore", "Area", "Titolo", "Contenuto", "Stato"]
+
+
+def firma(riga):
+    """Accoda [firma:…] al contenuto. La legge e la toglie sync_contributi_datastore.py."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"))
+        from rbr_chiavi import trova_passphrase
+        pw = trova_passphrase()
+    except Exception:
+        pw = None
+    if not pw:
+        return riga
+    testo = "\n".join([riga[1], riga[2], riga[3], riga[4].strip()])
+    sigillo = hmac.new(pw.strip().encode(), testo.encode(), hashlib.sha256).hexdigest()
+    return riga[:4] + [riga[4].strip() + f"\n\n[firma:{sigillo}]"] + riga[5:]
 
 
 def via_webhook(riga):
@@ -56,7 +73,7 @@ def main():
     if len(sys.argv) != 5:
         sys.exit(__doc__)
     autore, area, titolo, contenuto = sys.argv[1:5]
-    riga = [datetime.date.today().isoformat(), autore, area, titolo, contenuto, "nuovo"]
+    riga = firma([datetime.date.today().isoformat(), autore, area, titolo, contenuto, "nuovo"])
     errori = []
     try:
         via_webhook(riga); print("✅ contributo inviato (Marco lo legge nel digest settimanale)"); return

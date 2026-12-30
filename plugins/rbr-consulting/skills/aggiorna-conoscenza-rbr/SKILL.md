@@ -5,6 +5,11 @@ description: Routine di auto-aggiornamento della conoscenza RBR — ogni lunedì
 
 # Aggiornamento conoscenza RBR (routine del lunedì)
 
+> **Dal 30/12/2026 il giro è giornaliero e automatico**: raccolta sul server 07:15 → integratore 07:30
+> (`tools/routine_prompt_integra.md`) → verificatore 09:00 (`tools/routine_prompt_verifica.md`) → `tools/cancello.py`
+> decide cosa esce da solo e cosa va a Marco nella dashboard. Dove questo file dice altro sui giorni, sulla release o
+> sul report, valgono quei tre file. Restano validi i criteri della Fase 1 e della Fase 3.
+
 Gira come routine cloud Claude Code (`Aggiornamento conoscenza RBR (settimanale)`,
 lunedì 06:00 UTC, repo rbr-suite). Obiettivo: il cervello del team non invecchia e
 cresce con quello che ognuno impara. Due fonti: **le persone** (Sheet contributi) e
