@@ -23,6 +23,8 @@ DAL = os.environ.get("RBR_DRIVE_DAL", "2026-10-13")
 SCOPE = "https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/spreadsheets"
 PEZZO = 45000            # limite cella Sheets 50k
 MAX_FILE = 400 * 1024    # come condividi_skill.py
+# proprietari dei file che contano come «verificati»: email separate da virgola, solo sul server
+SQUADRA = {e.strip().lower() for e in os.environ.get("RBR_SQUADRA", "").split(",") if e.strip()}
 TESTO = {".md", ".txt", ".csv", ".py", ".js", ".ts", ".json", ".html", ".css", ".sh", ".yaml", ".yml", ".php", ".rtf"}
 SALTA = re.compile(r"(^|/)(\.DS_Store|__pycache__|__MACOSX|\.git)(/|$)|\.pyc$|credentials.*\.json$|chiavi|passphrase|\.env|"
                    r"rbr-consulting-plugin.*\.zip$", re.I)
@@ -41,7 +43,7 @@ def elenco(tok, cartella):
     out, pag = [], ""
     while True:
         q = urllib.parse.urlencode({"q": f"'{cartella}' in parents and trashed=false", "pageSize": 200, "pageToken": pag,
-                                    "fields": "nextPageToken,files(id,name,mimeType,modifiedTime,size,webViewLink)",
+                                    "fields": "nextPageToken,files(id,name,mimeType,modifiedTime,size,webViewLink,owners(emailAddress),lastModifyingUser(emailAddress))",
                                     "supportsAllDrives": "true", "includeItemsFromAllDrives": "true"})
         r = api(tok, f"https://www.googleapis.com/drive/v3/files?{q}")
         out += r.get("files", [])
@@ -67,6 +69,14 @@ def testo(nome, dati):
     if est in TESTO:
         return dati.decode("utf-8", "replace")
     return None
+
+
+def mittente(files):
+    """Verificato solo se OGNI file è di una persona della squadra e l'ha modificato una persona della squadra."""
+    def ok(f):
+        chi = [o.get("emailAddress", "") for o in f.get("owners", [])] + [(f.get("lastModifyingUser") or {}).get("emailAddress", "")]
+        return bool(SQUADRA) and all(c.lower() in SQUADRA for c in chi)
+    return "verificato" if files and all(ok(f) for f in files) else "non verificato"
 
 
 def slug(s):
@@ -119,8 +129,9 @@ def visita(tok, cartella, autore, gia, out):
         mod = max(f["modifiedTime"] for _, f in tutti)
         segno = f"[drive:{cartella['id']}@{mod}]"
         if mod[:10] >= DAL and segno not in gia:
-            out.append(righe_skill(autore, cartella["name"], segno, f"https://drive.google.com/drive/folders/{cartella['id']}",
-                                   [(r, scarica(tok, f) if int(f.get("size") or 0) <= MAX_FILE else None) for r, f in tutti]))
+            out.append([r + [mittente([f for _, f in tutti])] for r in
+                        righe_skill(autore, cartella["name"], segno, f"https://drive.google.com/drive/folders/{cartella['id']}",
+                                    [(r, scarica(tok, f) if int(f.get("size") or 0) <= MAX_FILE else None) for r, f in tutti])])
         return
     for f in files:
         segno = f"[drive:{f['id']}@{f['modifiedTime']}]"
@@ -134,8 +145,9 @@ def visita(tok, cartella, autore, gia, out):
             info = [i for i in z.infolist() if not i.is_dir() and not SALTA.search(i.filename)]
             capo = next((os.path.dirname(i.filename) for i in info if os.path.basename(i.filename) == "SKILL.md"), "")
             rel = lambda n: n[len(capo) + 1:] if capo and n.startswith(capo + "/") else n
-            out.append(righe_skill(autore, os.path.basename(capo) or os.path.splitext(nome)[0], segno, link,
-                                   [(rel(i.filename), z.read(i) if i.file_size <= MAX_FILE else None) for i in info]))
+            out.append([r + [mittente([f])] for r in
+                        righe_skill(autore, os.path.basename(capo) or os.path.splitext(nome)[0], segno, link,
+                                    [(rel(i.filename), z.read(i) if i.file_size <= MAX_FILE else None) for i in info])])
             continue
         t = None
         if f["mimeType"] == "application/vnd.google-apps.document":
@@ -143,7 +155,7 @@ def visita(tok, cartella, autore, gia, out):
         elif leggibile and (est in TESTO or est == ".docx"):
             t = testo(nome, scarica(tok, f))
         corpo = f"{segno} Arrivato dalla cartella Drive «Skill {autore}»: {link}\n\n" + (pulisci(t) if t else "File non testuale: aprirlo su Drive.")
-        out.append(righe_file(autore, "drive", nome, corpo))
+        out.append([r + [mittente([f])] for r in righe_file(autore, "drive", nome, corpo)])
     for d in dirs:
         visita(tok, d, autore, gia, out)
 
@@ -173,7 +185,7 @@ def main():
     if "--dry-run" in sys.argv or not gruppi:
         return
     for g in gruppi:  # un invio per contributo: se uno fallisce gli altri restano validi e non si duplicano
-        req = urllib.request.Request(base + urllib.parse.quote("'Contributi'!A:F", safe="") + ":append?valueInputOption=RAW",
+        req = urllib.request.Request(base + urllib.parse.quote("'Contributi'!A:G", safe="") + ":append?valueInputOption=RAW",
                                      json.dumps({"values": g}).encode(),
                                      {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
         urllib.request.urlopen(req, timeout=60).read()

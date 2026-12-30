@@ -1,6 +1,9 @@
 # Changelog plugin rbr-consulting
 
-Ogni versione ha una sezione `## v2.18.0 — 2026-12-30
+Ogni versione ha una sezione `## v2.18.1 — 2026-12-30
+- Aggiunta nota su Google Drive: togliere il link pubblico a un file può togliere l'accesso a tutta la cartella principale (skill cdg-fatture).
+
+## v2.18.0 — 2026-12-30
 - 6 skill nuove: piano-marketing-clienti-rbr (la guida v2.1 di Roberto, 15 mosse in ordine), percorso-cliente-rbr, thefork-locale, social-locale, controllo-cassa, consiglio-di-amministrazione.
 - 120 contributi del team da ottobre a dicembre sono dentro le skill. Una skill sola per la carta: menu-grafica-rbr contiene anche la vecchia carta-menu-rbr. Il metodo siti di Leo è in sito-wordpress-ristorante.
 - CDG: la riga 38 comprende gli extra come contributi figurativi, uguale in tutti i mesi e gli anni. Se in un CDG già consegnato gli extra erano stati tolti dalla formula, avvisate Marco prima di cambiarlo.
