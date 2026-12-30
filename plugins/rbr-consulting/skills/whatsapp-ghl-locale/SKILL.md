@@ -1,6 +1,18 @@
 ---
 name: whatsapp-ghl-locale
-description: Metodo RBR per integrare WhatsApp Business ufficiale (via Meta) su GoHighLevel e raggiungere i clienti di un locale che NON hanno lasciato l'email, solo il telefono. Usala ogni volta che un consulente dice "il cliente non ha le mail dei suoi contatti", "come li raggiungiamo su WhatsApp", "attiviamo WhatsApp su GHL", "il template WhatsApp è stato rifiutato", "scrivimi i template WhatsApp", "la qualità del numero è scesa", "automatizziamo le conferme/promo su WhatsApp", "mandiamo un WhatsApp a tutta la lista", "invio di massa WhatsApp", "gestiamo gli STOP / le disiscrizioni", "ho una lista di numeri senza consenso", "quanto costa WhatsApp", "il bot risponde dopo il messaggio di benvenuto", o quando un workflow GHL deve avere un ramo WhatsApp per i contatti senza email. Copre: attivazione e struttura standard del canale, coexistence, qualità del numero e recupero, regola delle 24 ore, template pronti e trappole di approvazione, consenso e liste fredde, opt-out e STOP, invio di massa con drip, costi e limiti 2026, pattern di workflow, ponte col gestionale e anti-loop. Costruita sul caso Noolas (lug-ago 2026) e sui conti Barresi, Mister Pizza, Red Mike; replicabile su qualsiasi cliente.
+description: >-
+  Metodo RBR per integrare WhatsApp Business ufficiale (via Meta) su GoHighLevel e raggiungere i clienti di
+  un locale che NON hanno lasciato l'email, solo il telefono. Usala ogni volta che un consulente dice "il
+  cliente non ha le mail dei suoi contatti", "come li raggiungiamo su WhatsApp", "attiviamo WhatsApp su
+  GHL", "il template WhatsApp è stato rifiutato", "scrivimi i template WhatsApp", "la qualità del numero è
+  scesa", "automatizziamo le conferme/promo su WhatsApp", "mandiamo un WhatsApp a tutta la lista", "invio
+  di massa WhatsApp", "gestiamo gli STOP / le disiscrizioni", "ho una lista di numeri senza consenso",
+  "come scrivo la casella del consenso", "quanto costa WhatsApp", "il bot risponde dopo il messaggio di
+  benvenuto", o quando un workflow GHL deve avere un ramo WhatsApp per i contatti senza email. Copre:
+  attivazione e struttura standard del canale, coexistence, qualità del numero e recupero, regola delle 24
+  ore, template pronti e trappole di approvazione, consenso e liste fredde, opt-out e STOP, invio di massa
+  con drip, costi e limiti 2026, pattern di workflow, ponte col gestionale e anti-loop. Costruita sul caso
+  Noolas (lug-ago 2026) e sui conti Barresi, Mister Pizza, Red Mike; replicabile su qualsiasi cliente.
 ---
 
 # WhatsApp su GoHighLevel per un locale
@@ -29,6 +41,7 @@ prenotazione, una conferma o un coperto salvato.
 | `references/trappole-template.md` | PRIMA di scrivere o mandare in approvazione un template |
 | `references/template-pronti.md` | per partire da template già scritti invece che da zero |
 | `references/consenso-e-liste.md` | prima di qualunque invio Marketing, e con liste importate senza consenso |
+| `references/consenso-che-converte.md` | quando scrivi o rifai un modulo che raccoglie contatti, i consensi sono pochi o il tag del consenso non arriva |
 | `references/orecchio-e-stop.md` | per montare il workflow in entrata e la gestione STOP (workflow o Human Handover) |
 | `references/invio-di-massa.md` | prima di mandare un template a una lista (Bulk WhatsApp, drip, pulizia rubrica) |
 | `references/costi-limiti-misura.md` | preventivi al cliente, limiti di invio, misura dei risultati |
@@ -384,11 +397,21 @@ che si limita a confermare non deve mai scrivere sul gestionale.** E quando modi
 qualcosa, lascia che la conferma aggiornata la mandi la macchina già esistente: niente
 doppioni.
 
+⚠️ **Un WhatsApp fallito non passa dal ramo "Undelivered"** (contributo di Luciano Purpi,
+2026-10-18). Chi fallisce **alla partenza** ("Failed" nelle statistiche del nodo) sparisce in
+silenzio: niente etichetta, avviso o ripiego. Caso reale: 35 consegnati, 11 falliti, zero contatti
+nel ramo Undelivered e i falliti in nessun ramo; "Visualizza dettagli" sui Failed non apre i nomi.
+Quindi mai affidare a quel ramo l'**unico** avviso di un invio importante (gift card, recensioni,
+conferme): serve un controllo dello stato del messaggio dopo qualche minuto e, dove c'è l'email, un
+invio anche per mail. Collauda con un numero **non** WhatsApp. Per i clienti stranieri, su quel conto,
+la lettura era del 20% contro il 50% degli italiani: per loro parti dalla mail.
+
 ## 6. Consenso e buon senso
 
 - Conferme e promemoria di un servizio richiesto (la prenotazione) sono legittimi di suo.
 - Le promo no: **solo consenso marketing esplicito**, registrato in GHL, e l'opt-out
-  sempre presente. Liste importate senza consenso: procedura in 5 passi in
+  sempre presente. La casella è libera, specifica, mai preselezionata e separata dai termini:
+  `references/consenso-che-converte.md`. Liste importate senza consenso: procedura in 5 passi in
   `references/consenso-e-liste.md` (primo messaggio = richiesta di consenso, MAI
   l'offerta).
 - Il criterio del ritorno vale anche qui: si misura in **persone che entrano**
@@ -431,7 +454,8 @@ domenica anche dal drip. (contributo di Luciano Purpi, 2026-10-12)
    **conferma ricevuta PRIMA del DND** → DND WhatsApp; condizione di uscita in testa
    ai flussi marketing (verifica che la conferma arrivi davvero, non solo che il DND
    scatti)
-9. ☐ **Consenso popolato**: tag `consenso-marketing` + campi `consenso_data` e
+9. ☐ **Consenso popolato** (provato con un invio vero del modulo: la casella nativa
+   «Termini e condizioni» di GHL non scrive niente): tag `consenso-marketing` + campi `consenso_data` e
    `consenso_origine` sui contatti che ricevono Marketing
 10. ☐ **Link tracciati** nei template: `source=whatsapp-<campagna>`
 11. ☐ Test end-to-end con un contatto di prova: messaggio partito, risposta smistata.

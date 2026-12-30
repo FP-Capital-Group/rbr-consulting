@@ -1,6 +1,6 @@
 # Regola RBR — offerte pubblicizzate su Meta (dal 07/12/2026, decisione Marco)
 
-Vale per **tutti i clienti**. Nata dalle degustazioni Raíces: annunci che portavano dritti alla landing perdevano tutti quelli che guardavano il video e non prenotavano subito (nessun contatto, nessun richiamo).
+Vale per **tutti i clienti** e completa la mossa 7 di `piano-marketing-clienti-rbr`: i giorni 2, 5 e 23 della guida sono quelli del coupon, le offerte da prenotare seguono la sez. 2. Nata dalle degustazioni Raíces: annunci che portavano dritti alla landing perdevano tutti quelli che guardavano il video e non prenotavano subito (nessun contatto, nessun richiamo).
 
 ## 1. Prima di tutto: che tipo di offerta è?
 
@@ -17,7 +17,7 @@ Mai trattare un'offerta da prenotare come un coupon (niente codice, niente «buo
 ## 2. Percorso «offerta da prenotare»
 
 1. **Creatività**: si usano i video/foto consegnati dal cliente o dal content creator così come sono. Non si rimontano né si «adattano» senza richiesta esplicita (Marco 07/12/2026).
-2. **Modulo Meta istantaneo** (obiettivo Contatti): nome, cellulare, email, locale preferito, casella consenso WhatsApp + email. Titolo = nome dell'offerta e prezzo, regole in breve (giorni, minimo persone, «per tutto il tavolo»).
+2. **Modulo Meta istantaneo** (obiettivo Contatti): nome, email, WhatsApp, CAP, data di nascita (guida v2.1, mossa 7) e casella consenso WhatsApp + email. Il locale preferito si aggiunge solo se le sedi sono più d'una. Titolo = nome dell'offerta e prezzo, regole in breve (giorni, minimo persone, «per tutto il tavolo»).
 3. **Subito (entro 1 minuto) WhatsApp + email** dal CRM (GHL del cliente) con il link alla landing dell'offerta, fonte tracciata `lead-<offerta>` (es. `?source=lead-deg-birria` sul widget di prenotazione).
 4. **3 promemoria WhatsApp + email**: **+1 giorno** (alle 18: i piatti / cosa include), **+3 giorni** (prova sociale: voto Google, recensioni, posizione), **+6 giorni** (ultimo messaggio dichiarato come ultimo). Nessuna falsa urgenza («ultimi posti») se non è vera.
 5. **Stop automatico** appena arriva la prenotazione dal gestionale (Resmio/TheFork → CRM): escono dal flusso promemoria ed entrano in conferma / promemoria visita / «com'è andata».
@@ -25,7 +25,7 @@ Mai trattare un'offerta da prenotare come un coupon (niente codice, niente «buo
 
 ## 3. Percorso «coupon»
 
-Modulo Meta → coupon subito (WhatsApp + email, codice e regole) → promemoria a +3 e +7 giorni e 2 giorni prima della scadenza, solo se non è stato usato → lo staff segna «usato» (link/tag).
+Modulo Meta → schermata finale con «Prenota ora» → coupon subito (WhatsApp + email, codice e regole, valido 30 giorni) → promemoria ai giorni 2, 5 e 23, solo se non è stato usato → chi prenota esce → lo staff segna «usato» (link/tag). Tempi della guida v2.1, mossa 7.
 
 ## 4. Confronto obbligatorio nei primi 14 giorni
 

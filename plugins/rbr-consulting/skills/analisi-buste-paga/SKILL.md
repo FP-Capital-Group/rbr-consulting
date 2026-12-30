@@ -93,7 +93,7 @@ Si attiva quando il titolare paga parte del personale fuori busta o dice che le 
 5. Prima di contare il foglio presenze chiarisci la notazione col cliente: può essere "1 = giornata normale, 2 = giornata doppia con extra" per i contrattualizzati, mentre per extra/chiamate il numero può essere direttamente l'importo. Leggere tutto con una regola sola porta a errori di conto. **Senza il foglio presenze del mese non si calcolano extra né tariffa giornaliera: si segnala il buco, non si stima.**
 6. Le regole si riconfermano quando cambiano le aperture del locale (es. apertura di un nuovo giorno della settimana cambia cosa si intende per "oltre il tetto settimanale").
 7. Se la busta copre solo una piccola parte del cash, ricostruisci il costo dalle figure dettate dal titolare (es. figura a giornata × giorni + fisso in busta + extra a servizio). Gli F24 restano l'ancora della parte dichiarata.
-8. Nel CDG gli extra vanno nella riga "Extra stipendi", mai sommati sotto la formula dei contributi.
+8. Nel CDG gli extra vanno nella riga 26 "Extra stipendi", separati dai netti (r25). La formula dei contributi (r38) li comprende apposta, come contributi **figurativi** (regola in `crea-cdg-cliente`, punto 7).
 
 Negli esempi scritti nel plugin: niente nomi di dipendenti, niente pignoramenti abbinati a una persona.
 

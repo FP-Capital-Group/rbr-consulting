@@ -1,6 +1,13 @@
 # Changelog plugin rbr-consulting
 
-Ogni versione ha una sezione `## v2.17.5 — 2026-12-14
+Ogni versione ha una sezione `## v2.18.0 — 2026-12-30
+- 6 skill nuove: piano-marketing-clienti-rbr (la guida v2.1 di Roberto, 15 mosse in ordine), percorso-cliente-rbr, thefork-locale, social-locale, controllo-cassa, consiglio-di-amministrazione.
+- 120 contributi del team da ottobre a dicembre sono dentro le skill. Una skill sola per la carta: menu-grafica-rbr contiene anche la vecchia carta-menu-rbr. Il metodo siti di Leo è in sito-wordpress-ristorante.
+- CDG: la riga 38 comprende gli extra come contributi figurativi, uguale in tutti i mesi e gli anni. Se in un CDG già consegnato gli extra erano stati tolti dalla formula, avvisate Marco prima di cambiarlo.
+- Fatture: corretto lo script, le note di credito già negative finivano nei costi col segno sbagliato. Ricontrollate i mesi con note di credito caricati con cdg-fatture.
+- Consenso marketing legato al premio: casella chiara e mai preselezionata, testo mostrato al consulente privacy del locale prima di accendere.
+
+## v2.17.5 — 2026-12-14
 - Fuse 5 proposte di Nicola: foto vere nelle grafiche ADV, coperti TheFork nei KPI, blocco sondaggio promo
 - Dal mondo: nota GHL GPT-4.1->GPT-6 Sol (ritiro 15/12), avviso booking partner Google Business Profile
 

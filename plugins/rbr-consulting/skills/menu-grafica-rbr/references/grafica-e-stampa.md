@@ -55,7 +55,7 @@
 /* n.1 pranzo: riquadro + etichetta + foto a destra */
 .p.bx{display:flex;align-items:center;gap:5mm;border:1pt dotted #A6192E;padding:3mm 4mm 3mm 4.4mm;margin-left:-4.4mm;margin-right:-4mm}
 .et{font-weight:700;font-size:6.6pt;letter-spacing:.2em;text-transform:uppercase;color:#A6192E}
-/* banda piena con foto che esce (Luna Blu) */
+/* banda piena con foto che esce (Luna Blu): solo per la categoria premium */
 .p.pienobox{position:relative;width:150mm;padding:4.6mm 40mm 4.8mm 6mm;background:var(--blu)}
 .p.pienobox .foto.img{position:absolute;right:-6mm;top:50%;margin-top:-17mm;width:34mm;height:34mm}
 /* asticella alta solo quanto il testo */
@@ -94,7 +94,9 @@
 - PDF uscito con 2 pagine in più → mettere inline `.abb` e compattare.
 
 ## Tipografia / stampa
-- Abbondanza 3 mm + crocini: `scripts/stampa_abbondanza.py` (A4 → 216×303, estende il colore del bordo).
+- Abbondanza 3 mm: `scripts/stampa_abbondanza.py` (A4 → 216×303, mette dietro la pagina il colore **medio** del
+  bordo: con foto o sfumature al bordo controlla il PNG). Non disegna i crocini: se la tipografia li chiede si
+  aggiungono a parte.
   Luna Blu carta e cartello sono ancora SENZA abbondanza: aggiungerla prima di mandarli.
 - PDF in RGB e foto web a bassa risoluzione → prima della tipografia: CMYK + foto originali (≥300 ppi a misura).
 - Fornitori usati: Pixartprinting (libro A4 punto metallico 8 fac. 300 g plastificato, 50 pz ≈ 91 €);

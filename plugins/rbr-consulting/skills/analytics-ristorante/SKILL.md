@@ -2,7 +2,7 @@
 name: analytics-ristorante
 description: >-
   Misurazione e lettura dati del sito di un ristorante — setup GA4 con gli eventi che contano
-  per un locale (click prenotazione, tap telefono, indicazioni stradali, form, menu/PDF),
+  per un locale (click prenotazione, tap telefono, indicazioni stradali, form, menu),
   collegamento Search Console, lettura mensile (brand vs non-brand, pagine di ingresso,
   conversioni per canale) e diagnosi tipiche (traffico che non prenota, calo organico).
   Usala quando devi misurare o interpretare i dati del sito di un locale — "installiamo
@@ -47,7 +47,7 @@ Un ristorante non vende pageview: vende **prenotazioni, chiamate e persone che e
   - `click_telefono` — tap su link `tel:` (quasi solo mobile: è la conversione principale)
   - `click_indicazioni` — click su "Indicazioni"/link Google Maps
   - `invio_form` — submit form contatti/eventi/gruppi
-  - `click_menu` — apertura menu/PDF (micro-conversione, indica intento)
+  - `click_menu` — apertura della pagina menu (micro-conversione, indica intento)
 - ⚠️ **Modulo ospitato su un altro dominio (GHL)**: se il CTA o il popup porta a un form su `api.leadconnectorhq.com/widget/form/...`, la persona esce dal sito — GA4 non vede l'invio (`form_submit` non arriva mai), il gclid si perde e la conversione Ads segna "nessuna conversione recente". Non è rotta, è cieca. Due strade, entrambe verificate sul campo:
   - **(a) Form in iframe** (es. dentro un popup) + ascoltatore dei `postMessage` in arrivo da `leadconnectorhq.com`/`msgsndr.com`: l'invio riuscito è il messaggio `["set-sticky-contacts","_ud",{...}]` (il gemello `embedded_iframe_undefined` va ignorato). Su quel messaggio manda l'evento GA4 e il `Lead` di Meta, una volta per visita. Scrivi il filtro sui messaggi osservati con uno spione durante un invio vero, mai su un'ipotesi — un filtro su `submit|success|thank` non scatta mai. Collaudata dal vivo: `fbq('track','Lead')` e l'evento GA4 partiti davvero. È la strada da preferire quando il form resta in un popup.
   - **(b) Form come pagina esterna**: usa una pagina di ringraziamento sul dominio del locale (On Submit → Redirect to URL nel form GHL) e il key event diventa il `page_view` di quella pagina. Il costruttore di eventi senza codice di GA4 accetta come trigger solo `page_view` e `form_submit`, niente clic in uscita. La pagina va in noindex. Nota operativa: nel builder moduli di GHL le schede Edit/Settings non rispondono ai clic automatici, il redirect lo imposta il consulente a mano.
@@ -63,7 +63,7 @@ Con `analytics-mcp` → `run_report` (mese vs mese precedente e vs stesso mese a
 - Sessioni e utenti per **canale** (organic, paid, direct, social, referral).
 - **Key event per canale**: `run_report` con dimensione `sessionSourceMedium`, filtro su `eventName` = evento di prenotazione, due metriche `totalUsers` ed `eventCount`. Nel report conta le PERSONE (`totalUsers`), non gli eventi: la stessa persona fa scattare l'evento più volte — caso reale, rapporto eventi/utenti 1,7, cioè contare gli eventi gonfiava il dato del 70%. Fallback da interfaccia: Rapporti → Coinvolgimento → Eventi → evento → dimensione secondaria "Sorgente/mezzo sessione". Ogni volta che il dato si cita, aggiungi in una riga le quattro cautele: periodo corto e numeri piccoli; prenotazioni avviate, non persone entrate; chi rifiuta i cookie non è misurato (valori minimi); telefono, Maps e Facebook restano fuori.
 - **Pagine di ingresso**: la home domina? Le pagine local per sede (se esistono) portano traffico?
-- **Da quale pagina parte chi va a prenotare**: nel report standard di GA4 "referrer pagina" non è selezionabile come dimensione secondaria. Serve un'Esplorazione forma libera (dimensione "Referrer pagina", filtro sulla pagina o sull'evento di prenotazione) oppure `run_report` con dimensione `pageReferrer`, filtrata sul `pagePath` di prenotazione. Se i pulsanti hanno già la sorgente parlante (`source=sito-<pagina>`), lo stesso dato si legge anche nel gestionale prenotazioni e serve da controllo incrociato.
+- **Da quale pagina parte chi va a prenotare**: nel report standard di GA4 "referrer pagina" non è selezionabile come dimensione secondaria. Serve un'Esplorazione forma libera (dimensione "Referrer pagina", filtro sulla pagina o sull'evento di prenotazione) oppure `run_report` con dimensione `pageReferrer`, filtrata sul `pagePath` di prenotazione. Se i pulsanti hanno già la sorgente parlante (`source=sito-<pagina>`), lo stesso dato si legge anche nel gestionale prenotazioni e serve da controllo incrociato. **Poi si agisce**: una volta al mese la pagina che fa prenotare di più si spinge con le pubblicità e coi link dei social, purché i numeri non siano di poche unità. Setup dei link per pagina ed evento → `sito-landing-ristorante` A6. (contributo di Andrea Chirivì, 07/12/2026)
 - Quota **mobile** (tipicamente 75-85% per un ristorante: se il sito mobile è lento, è lì il problema).
 - Da Search Console API: click/impression/posizione, **brand vs non-brand** (regex sul nome del locale), query local chiave, CTR delle pagine sede.
 - **Novità (agosto 2026) — report "Ricerca generativa" in Search Console**: nuova sezione dedicata a impression/pagine/paesi/dispositivi per le superfici AI Overviews e AI Mode, separata dalla ricerca classica. Utile per spiegare al cliente un eventuale calo di click nonostante impression stabili (il traffico viene "assorbito" dalla risposta AI prima del click) — da aggiungere alla lettura mensile quando il volume è significativo.
@@ -105,4 +105,5 @@ Una pagina, linguaggio da ristoratore ("questo mese il sito ha generato X prenot
 - [ ] Search Console collegata alla property GA4; brand vs non-brand separabile
 - [ ] Nessun doppio tracciamento; consenso/cookie banner verificato
 - [ ] Mini-report mensile impostato (10 metriche, confronti MoM + YoY) e leggibile da un ristoratore
+- [ ] Classifica delle pagine che fanno prenotare letta ogni mese e pagina da spingere decisa
 - [ ] Se ci sono ads attive: regola di ogni conversione primaria letta e scritta nella memoria cliente; coerenza verificata tra key event GA4 e conversioni delle campagne (nessun doppio conteggio)

@@ -32,6 +32,17 @@ Quadro completo delle fonti e dei flussi → `checklist-marketing-rbr`; setup de
 | Se GHL non risponde | mail + copia in bacheca | perso |
 | Cookie | nessuno di terzi | iframe di terzi (nel banner) |
 
+**Contact Form 7 + Flamingo**: ammessi solo come **copia di sicurezza locale**, non sono una terza strada. Regola (decisione
+di Marco sul contributo di Leo Franco, 12/12/2026): ogni contatto arriva SEMPRE nel GHL del cliente. Se il sito ha già CF7:
+- o si sostituisce il modulo con `[rbr_modulo …]` (consigliato), o l'invio passa anche a GHL lato server
+  (`sito-wordpress-cliente-mcp/references/trappole-wordpress.md`, «Moduli e pagine che parlano con GHL»);
+- Flamingo tiene la copia: nelle impostazioni aggiuntive del modulo `flamingo_email: "[email]"`,
+  `flamingo_name: "[nome] [cognome]"`, `flamingo_subject: "<nome del modulo>"`; `do_not_store: true` solo sui moduli di
+  servizio che non portano un contatto nuovo;
+- la copia sul sito va scritta nell'informativa con la sua durata, e cancellata alla scadenza;
+- via API CF7 salva solo con `"context":"save"` nel body: senza, risponde coi dati nuovi e non salva niente;
+- le iscrizioni si contano in GHL per tag, non in Flamingo.
+
 Mai: FormSubmit, Make/Google Sheet come destinazione, il builder `/api/form-submit` o altri server RBR, la pipeline di
 vendita `ristoranteonline.ai`. Il lead nasce nel sub-account del cliente.
 
@@ -39,6 +50,9 @@ vendita `ristoranteonline.ai`. Il lead nasce nel sub-account del cliente.
 Collaudato in WordPress Playground il 12/10/2026 con un GHL finto: upsert con campi personalizzati → tag → nota ok;
 campi errati → 422; gettone o ora falsificati → 403; oltre 5 invii in 10 minuti dallo stesso IP → 429; GHL spento →
 mail + copia in *Moduli → Invii* (cancellata da sola dopo 90 giorni: scriverlo nell'informativa).
+Dalla 1.0.1 gli orari hanno un `value` fisso: il traduttore del browser cambia il testo delle tendine («19:30» → «7:30
+PM») e il modulo inviava il testo tradotto (caso reale: prenotazione di una turista letta come le 7:30 del mattino). Vale
+per ogni modulo: **ogni `<option>` ha il suo `value`**. (contributo di Leo Franco, 12/10/2026)
 ⚠️ Al primo sito vero: prova su GHL reale e annota qui l'esito.
 
 Installazione:

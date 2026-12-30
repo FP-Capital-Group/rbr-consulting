@@ -135,7 +135,7 @@ Colori `C`: `RED e30613` (negativi/sezioni) · `ACCENT 1F4D78` (navy) · `BLACK 
 Larghezze colonne in twips, somma ≈ ≤ 8500 (margini pagina A4 1700 twips lato).
 
 ## Stile e ambito
-Lo stile RBR (regole di scrittura, colori, struttura) vale per **ogni documento al cliente**: relazione di piano, relazione di call, report, checklist. Fa eccezione solo la carta/menu, che usa colori e font del locale (vedi `carta-menu-rbr`).
+Lo stile RBR (regole di scrittura, colori, struttura) vale per **ogni documento al cliente**: relazione di piano, relazione di call, report, checklist. Fa eccezione solo la carta/menu, che usa colori e font del locale (vedi `menu-grafica-rbr`).
 
 ## Note ambiente (Mac di Marco)
 - `docx` installato in `scripts/node_modules`.

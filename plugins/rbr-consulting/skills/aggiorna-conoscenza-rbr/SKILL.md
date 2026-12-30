@@ -12,7 +12,12 @@ cresce con quello che ognuno impara. Due fonti: **le persone** (Sheet contributi
 
 ## Fase 1 — Dalle persone: Sheet "RBR - Contributi conoscenza", tab Contributi
 Service account: `~/.claude/rbr/credentials.json` (nel repo privato rbr-suite: `tools/rbr-chiavi.json`).
-Colonne: Data, Autore, Area, Titolo, Contenuto, Stato. Lavora le righe `Stato = nuovo`:
+Colonne: Data, Autore, Area, Titolo, Contenuto, Stato. Lavora le righe `Stato = nuovo`.
+
+**La coda è una sola: questo tab.** `scripts/sync_contributi_datastore.py` ci porta sia i contributi
+inviati da Claude sia i file messi nelle cartelle Drive «Skill <Nome>» (Area `drive` oppure
+`skill-nuova:<nome>`; la `_nota` o la prima riga ha il segno `[drive:…]`: NON cancellarlo, evita i
+doppioni, e non copiarlo nella skill). Se lo script segnala una cartella non letta, scrivilo nel report.
 
 **A. Contributi testuali** (Area = skill/tema): se valido → fondilo nella skill o memory
 pertinente con provenienza `(contributo di <Autore>, <data>)`; se dubbio → non fondere,
@@ -95,6 +100,9 @@ in dubbio, segnala nel report invece di modificare.
 4. **Conoscenza live** (tab dello stesso Sheet: Data, Area, Novità/procedura,
    Skill/file di riferimento, Versione plugin): una riga per ogni novità/contributo/skill
    della settimana. È quello che l'hook inietta nelle sessioni di tutti. Max 100 righe.
+   **Esiti**: se questa settimana hai lavorato contributi, aggiungi UNA riga con Area `esiti` che dice a
+   ognuno che fine ha fatto il suo: «Nicola: analisi Instagram → entrata in X · Leo: skill siti → aspetta
+   una decisione». Chi contribuisce deve sempre sapere com'è andata.
 5. Commit `knowledge: aggiornamento settimanale YYYY-MM-DD` + push su main.
 
 ## Fase 5 — Report a Marco (SEMPRE, anche con zero novità)

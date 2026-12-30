@@ -28,16 +28,20 @@ Il menu è lo strumento di vendita più letto del ristorante e quasi nessun rist
 Per ogni piatto calcola:
 - **Margine di contribuzione** = prezzo (IVA esclusa) − food cost. Regola RBR: economici sempre IVA esclusa (÷1.1 ristorazione).
 - **Popolarità** = unità vendute del piatto ÷ unità totali della categoria.
-Confronta ogni piatto con le due mediane della sua categoria: sopra/sotto la mediana margine e sopra/sotto la mediana popolarità.
+
+**Soglie standard RBR** (decise da Marco, 30/12/2026), calcolate per categoria sui soli piatti in carta della stagione:
+- **popolarità alta** = pezzi ≥ 70% della media pezzi della categoria (`Q/n × 0,7`);
+- **margine alto** = margine ≥ **media pesata sui pezzi** dei margini della categoria.
+Non si usano le mediane. Script: `menu-grafica-rbr/scripts/matrici.py`.
 
 *(contributo di Andrea Chirivì, 2026-10-12)* Tre regole aggiuntive:
-- Margine e food cost si calcolano **due volte**: sul listino e sull'incassato (con
-  sconti da aggregatore il cibo spesso incassa sotto listino mentre le bevande incassano
-  il listino pieno). Il target di food cost si fissa sull'incassato.
-- Per i piatti con prezzo che varia, usa il **prezzo medio vero di cassa** (valore ÷
-  pezzi), non quello di carta.
-- I piatti da condividere (taglieri, piatti per 2-6) si misurano **a persona, per ogni
-  formato**: il formato più "celebrato" può essere quello che rende meno a testa. Un
+- **Due colonne di prezzo**: il **listino di cassa** (prezzo più battuto a quantità 1) serve per
+  matrice, carta e aumenti; l'**incassato medio** (valore ÷ pezzi, sconti dentro) serve per il
+  food cost reale e per il suo target. Con gli sconti da aggregatore il cibo spesso incassa
+  sotto listino mentre le bevande incassano il listino pieno. Ogni tabella dichiara quale usa.
+- Per i piatti fuori carta o a prezzo libero, che non hanno un listino, vale l'incassato medio.
+- I piatti da condividere (taglieri, piatti per 2-6) si misurano e si scrivono in carta **a
+  persona, per ogni formato** (mezze porzioni fuori dalla carta): il formato più "celebrato" può essere quello che rende meno a testa. Un
   prezzo nuovo si carica in cassa partendo dal prezzo fisso di cassa, non dal teorico.
 
 ### 2. Classifica con Kasavana-Smith
@@ -45,7 +49,7 @@ Confronta ogni piatto con le due mediane della sua categoria: sopra/sotto la med
 |-----------|-----------|---------|-----------|
 | ⭐ STAR | Alta | Alto | Sweet spot, proteggi, non toccare prezzo né ricetta |
 | 🐴 PLOWHORSE | Alta | Basso | Togli dallo sweet spot, riduci porzione o alza prezzo 2-3%, abbina add-on |
-| 🧩 PUZZLE | Bassa | Alto | Promuovi: foto, descrizione ricca, sweet spot, box/callout |
+| 🧩 PUZZLE | Bassa | Alto | Promuovi: posizione, descrizione ricca, racconto in sala. Niente riquadro finché non vende |
 | 🐕 DOG | Bassa | Basso | Elimina o nascondi in zona morta del menu |
 
 *(contributo di Andrea Chirivì, 2026-10-12)* La matrice si legge anche **per reparto**:
@@ -77,9 +81,9 @@ fanno assaggiare in sala.
      Quando i margini dei piatti stanno in pochi euro di differenza, la matrice si fa ma
      conta poco: decidono preparazioni e scarto. Un prodotto nuovo si progetta sul collo
      di bottiglia delle attrezzature (es. una sola friggitrice).
-2. **Metti tutto al posto giusto** — Star e Puzzle negli sweet spot (variano per formato, vedi sotto). Primo e ultimo piatto della lista = più ricordati (primacy/recency) → mettici alto margine.
-3. **Fai tornare i conti** — prezzi senza simbolo €, inline dopo la descrizione (mai colonna allineata a destra), no `.99` sui livelli medio-alti, anchor pricing (piatto costoso in cima alla sezione).
-4. **Cura l'estetica** — max 1-2 foto/pagina (solo professionali, +30% vendite), max 3 colori e 2 font, white space attorno ai premium, max 2-3 box/callout per pagina.
+2. **Metti tutto al posto giusto** — Star e Puzzle negli sweet spot (variano per formato, vedi sotto). Dentro ogni categoria l'ordine è per margine: n.2 in cima, **n.1 al secondo posto**, poi a scendere, n.3 in fondo (primo e ultimo sono i più ricordati).
+3. **Fai tornare i conti** — prezzi senza simbolo €, inline dopo la descrizione (mai colonna allineata a destra), no `.99` sui livelli medio-alti, anchor pricing (categoria premium, massimo 3 voci, in alto nella pagina).
+4. **Cura l'estetica** — max 1-2 foto/pagina (solo professionali, +30% vendite), max 3 colori e 2 font, white space attorno ai premium, **un solo segno per categoria**, sul margine € più alto tra i piatti che vendono; blocco pieno solo per la premium, mai nero (regole complete: `menu-grafica-rbr/references/regole-carta.md`).
 5. **Emoziona** — nomi descrittivi (+27% vendite, Wansink 2001) e descrizioni sensoriali sui piatti da spingere, così l'attenzione va sul piatto e non sul prezzo. Anche la foto sul piatto ad alto margine spinge le vendite; le decisioni si prendono sul margine in euro, non sulla percentuale *(contributo di Andrea Chirivì, 2026-10-12)*.
 
 **Sweet spot per formato:** pagina singola → centro-alto; bifold → metà alta pagina destra (Golden Triangle); trifold → pannello centrale; libro → prime 2 pagine (80% attenzione).
@@ -168,17 +172,17 @@ coperti dal lancio — è il valore del menu da presentare al cliente.
 Prima di consegnare qualsiasi carta: `references/normativa-menu.md` — allergeni (menu o registro scritto + dicitura), asterisco su ogni piatto congelato, menu con prezzi esposto fuori, QR mai da solo, coperto vietato nel Lazio, legge antifrode 75/2026 (DOP/provenienze solo se documentati), niente bistecca/filetto per piatti vegetali.
 
 ## Regole RBR & trabocchetti
-- ⚠️ Mediane **per categoria**, non sull'intero menu: un antipasto e un secondo non si confrontano.
+- ⚠️ Soglie **per categoria**, non sull'intero menu: un antipasto e un secondo non si confrontano.
 - ⚠️ Food cost mancante = margine inventato. Non classificare a occhio, chiedi i dati.
 - ⚠️ Non spingere mai un Plowhorse nello sweet spot: alza i volumi del piatto che rende meno.
 - ⚠️ Prezzi economici sempre IVA esclusa; se la fonte non lo specifica assumi esclusa e segnala 🟡.
-- ✅ Un menu ideale RBR: 5-7 categorie × 5-7 piatti, 2-3 Puzzle promossi, Dog eliminati, anchor in cima ad ogni sezione.
+- ✅ Un menu ideale RBR: 5-7 categorie × 5-7 piatti, 2-3 Puzzle promossi, Dog eliminati, una categoria premium come ancora.
 - ❌ Mai `.99`, mai simbolo €, mai colonna prezzi allineata a destra.
 - Segreti/token → sempre dal `.env` dell'agente, mai scritti qui (repo condivisa col team).
 
 ## Definition of Done
 - [ ] Ogni piatto ha margine di contribuzione e popolarità calcolati per categoria
-- [ ] Ogni piatto classificato Star/Plowhorse/Puzzle/Dog contro le mediane di categoria
+- [ ] Ogni piatto classificato Star/Plowhorse/Puzzle/Dog con le soglie standard di categoria (popolarità 70%, margine medio pesato)
 - [ ] Raccomandazioni scritte con azione + motivazione numerica per piatto
 - [ ] Decisioni aperte (tagli, ritocchi prezzo) numerate e discusse col cliente
 - [ ] 5 pilastri applicati al layout (scelta, posizione, prezzi, estetica, nomi)

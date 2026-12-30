@@ -21,7 +21,7 @@ spostarlo o nasconderlo sulle pagine prenota).
 | Situazione | Prenotatore | Note |
 |---|---|---|
 | Il locale usa TheFork | **widget TheFork senza commissione** | TheFork Manager → Marketing → Widget → «Incorporalo nel sito» → URL `https://widget.thefork.com/<uuid>` (uno per locale). Le prenotazioni dal widget non pagano commissione; quelle da thefork.it sì |
-| Il locale usa Resmio | iframe/widget Resmio | `https://app.resmio.com/<slug>/widget?source=sito`; `referrerpolicy="no-referrer-when-downgrade"` sull'iframe; pagine e link marcati `?utm=<pagina>-<canale>` (solo `utm` e `gclid` arrivano in `booking_request_parameters`) — dettagli `sito-landing-ristorante` A5-A6 |
+| Il locale usa Resmio | iframe/widget Resmio | `https://app.resmio.com/<slug>/widget?source=sito`; `referrerpolicy="no-referrer-when-downgrade"` sull'iframe; pagine e link marcati `?utm=<pagina>-<canale>` (solo `utm` e `gclid` arrivano in `booking_request_parameters`) — dettagli `sito-landing-ristorante/references/pagine-form-tracciamento.md` A5-A6 |
 | Altro gestionale (Plateform, Quandoo, CoverManager…) | il loro widget, stesse regole | verifica che funzioni con cookie rifiutati |
 | Nessun gestionale, locale piccolo | modulo `[rbr_modulo tipo="prenotazione"]` = **richiesta** | il cliente riceve «ti richiamiamo per confermare», lo staff conferma a mano (workflow GHL). Mai scrivere «prenotazione confermata» se non lo è |
 Non cambiare gestionale al cliente per fare il sito: si usa quello che usa la sala.

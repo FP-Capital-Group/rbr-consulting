@@ -28,6 +28,15 @@ Un ristorante vive di ricerche **local con intento** ("pizzeria Firenze Duomo", 
 
 ## Procedura
 
+### 0. La SEO si compila dalla market discovery
+(contributo di Andrea Chirivì, 07/12/2026, dalla formazione di Leo Franco)
+1. Prima `market-discovery-ristorante`: concorrenti, buchi di mercato, parole chiave.
+2. Poi posizionamento e promessa col titolare (`strategia-marketing-rbr`).
+3. Poi a Claude: «compila il SEO del sito di questo cliente in base a questa market discovery». Title, description e
+   testi di ogni pagina prendono le parole chiave da lì.
+4. In WordPress si compila la sezione SEO **pagina per pagina**, più la descrizione di ogni immagine.
+5. La SEO racconta il posizionamento, non ammucchia parole. Dati identici alla scheda Google.
+
 ### 1. Inquadra il business: LOCAL SEO B2C
 Prima di tutto decidi l'angolo: keyword **local + intento** ("pizzeria <città> <quartiere>", "pizza asporto <zona>", "migliore <cucina> a <città>") + eventuale **USP** ad alto intento e bassa concorrenza (es. "pizzeria senza glutine <città>" se il locale è certificato). NON inseguire ricerche informative/definizioni ("storia della pizza", "cosa contiene il lattosio"): tante impression, CTR ~0, zero clienti.
 
@@ -46,7 +55,12 @@ ma lo schema Restaurant tiene sempre l'`addressLocality` vera, coerente col GBP.
 ### 2. Audit (Yoast + struttura pagine + GSC)
 - **Search Console**: export 3 mesi. Metriche = Impression (domanda), Posizione media (1-3 top, 1-10 pag.1, 11+ ≈ 0 traffico), CTR. Separa **brand** da **non-brand**: la crescita sta nel non-brand.
 - **Quick win**: volume alto + posizione 5-12 → una spinta e sei in pagina 1. Massima priorità. (Es. tipico: una keyword local con buona posizione ma CTR bassissimo = title/snippet da rifare, win enorme.)
-- **On-page**: 1 solo H1 con keyword, title keyword nei primi 60 char, meta description orientata al clic, contenuto per intento, FAQ con schema. *(contributo di Andrea Chirivì,
+- **Title — formula unica RBR** (le altre skill rimandano qui): **«categoria + città | nome»**, massimo 60 caratteri
+  suffisso compreso. Home: «Ristorante messicano a Firenze | Raíces». Pagina di sede: categoria + quartiere o città di quella
+  sede. Pagina di piatto o evento: al posto della categoria va ciò che la pagina offre («Tacos de birria a Firenze |
+  Raíces»). La promessa sta nell'H1/prima schermata e nella description, non nel title. (decisione di Marco, 30/12/2026, su
+  segnalazione di Andrea Chirivì)
+- **On-page**: 1 solo H1 con keyword, meta description orientata al clic, contenuto per intento, FAQ con schema. *(contributo di Andrea Chirivì,
   2026-10-12)*: conta nel testo la parola per cui la pagina deve essere trovata (una
   pagina che non nomina mai il suo prodotto chiave non viene trovata). Un H1 solo, con
   fatti veri presi dal menu; i paragrafi di riempimento si riscrivono con prezzi, tagli,
@@ -76,12 +90,20 @@ ma lo schema Restaurant tiene sempre l'`addressLocality` vera, coerente col GBP.
   tutte le voci e i prezzi, fai puntare lì la voce di navigazione "Menu" e metti il
   vecchio PDF in 301. Lo schema JSON-LD `Menu` (sezioni e piatti con nome, descrizione,
   prezzo) si genera dalla stessa pagina, col suo `@id` uguale all'URL di `hasMenu` nello
-  schema Restaurant. Controlla a vista anche in dark mode. Se serve un "menu da
-  mandare" in PDF, generalo dalla pagina menu (fonte unica): un PDF vecchio rilinkato a
-  parte rimette in giro prezzi e frasi superate.
+  schema Restaurant. Controlla a vista anche in dark mode. **Il PDF del menu non si mette mai
+  online né si linka**, nemmeno accanto al testo: serve per stampare o per mandarlo a chi lo
+  chiede, e si genera dalla pagina menu (fonte unica) così non girano prezzi superati.
+  *(contributo di Andrea Chirivì, 07/12/2026)*
 
 ### 3. Crea le pagine local SEO mancanti (una per sede/città)
 Per ogni sede: URL parlante (`/pizzeria-<città>-<quartiere>/`), H1 con keyword local, contenuto ricco per intento (quartiere, USP, orari, come arrivare, FAQ), **schema JSON-LD `Restaurant`** con NAP reale, geo, orari, telefono, `aggregateRating` (da Google Places), `potentialAction` Reserve/Order. Collega le sedi con un **hub store-locator** (`/le-nostre-pizzerie/`, `ItemList`) hub-and-spoke, e cross-linka le pagine tra loro con anchor keyword.
+
+**Domande frequenti per Google e per le risposte delle AI** *(contributo di Andrea Chirivì, 07/12/2026)*:
+1. Raccogli le domande che i clienti fanno davvero al telefono, in chat e nelle recensioni (quanto dista, dove si
+   parcheggia, che cucina è, c'è spazio per i bambini).
+2. Risposta in due righe con dati veri. Sezione visibile in pagina con lo schema `FAQPage` identico.
+3. Dopo 30 giorni guarda in Search Console, report della ricerca generativa (`analytics-ristorante` §2), se compaiono.
+Non promettere al cliente che ChatGPT o Gemini lo citeranno: non c'è un metodo provato.
 
 **Pagine "vicino a &lt;comune&gt;" per i comuni del raggio** (anche con una sede sola)
 *(contributo di Andrea Chirivì, 2026-10-12)*: una pagina o articolo per ogni comune del
@@ -210,7 +232,9 @@ giudizio del blog sono ancora da verificare su più casi: non integrati qui.)*
 - [ ] Multilingua GTranslate attivo (selettore bottom-left) se ci sono turisti; pagine EN dedicate dove serve rankare in inglese
 - [ ] Tecnico verificato: canonicalizzazione, 301 mirati da domini vecchi, no doppio GA4; snapshot KPI non-brand impostato
 - [ ] Sitemap senza pagine tecniche né URL in 301 (vedi §3 "Limiti AIOSEO")
-- [ ] Pagina menu HTML con schema Menu pubblicata; PDF del menu non linkato (o generato dalla pagina)
+- [ ] Pagina menu HTML con schema Menu pubblicata; nessun PDF del menu online né linkato
+- [ ] Title di ogni pagina con la formula unica (§2) e parole chiave dalla market discovery
+- [ ] Domande frequenti vere con schema; controllo a 30 giorni segnato
 - [ ] Audit presenza online fatto: directory rivendicate, un profilo per canale, orari allineati
 - [ ] robots.txt e footer senza riferimenti a eventuali domini vecchi del cliente
 - [ ] Rilevamento lingua del browser attivo sul plugin di traduzione (se free)

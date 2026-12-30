@@ -74,9 +74,10 @@ export.
 | Righe di vendita | La Talpa Trento |
 | Chiusure di cassa `.xls` con 3 layout diversi | Da Giorgio |
 | Report già aggregati senza date | La Talpa Pergine |
+| **Lightspeed Restaurant L-Series** (ex Posios, molto diffuso in Belgio), senza export | si legge dal back office col browser: `references/lightspeed-l-series.md` |
 | `.xls` che in realtà è HTML (iPratico Totalizzazioni e altri gestionali) | si legge con `pandas.read_html` (serve `html5lib`); per un `.htm` con la cartella `.fld` accanto, leggi `<nome>.fld/sheet001.htm`, non il file principale |
 
-I parser relativi sono negli script di Leo (vedi sopra).
+I parser dei primi quattro formati sono negli script di Leo (vedi sopra).
 
 ## Trappole documentate (tutte incontrate sul campo)
 

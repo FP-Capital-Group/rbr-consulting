@@ -1,23 +1,15 @@
----
-name: carta-menu-rbr
-description: >-
-  Disegna la carta ingegnerizzata di un ristorante come artifact Claude interattivo con doppia vista
-  (Vista cliente = il menu come lo legge chi si siede; Vista consulente = margini, food cost, posizione in
-  classifica, classe Kasavana-Smith e €/anno di ogni leva) e poi ne tira fuori il PDF di stampa
-  (soffietto a 3 ante e mezza o libro A4). Metodo nato sulle carte Giurges e Antipapa (Fondi, set 2026).
-  Usala quando il consulente dice "fammi il menu ingegnerizzato di X", "ridisegna la carta", "fammi il menu
-  come quello di Antipapa/Giurges", "menu a tre ante", "menu a libro", "voglio vedere i margini sul menu",
-  "fammi il PDF del menu". Parte SEMPRE dopo la classificazione della skill menu-engineering.
----
+# Carta a doppia vista (artifact cliente/consulente → PDF di stampa)
 
-# Carta menu RBR (artifact a doppia vista → PDF di stampa)
+> Era la skill `carta-menu-rbr`, unita qui il 30/12/2026. I percorsi partono dalla cartella della skill
+> `menu-grafica-rbr`. Dove questo file e `regole-carta.md` dicono cose diverse (formato dei prezzi,
+> Experience, coperto…) **vale `regole-carta.md`**.
 
 ## Perché esiste
 Il consulente deve far vedere al ristoratore **la carta nuova e perché rende di più** nello stesso
 oggetto. L'artifact con il pulsante *Vista cliente / Vista consulente* fa entrambe le cose: in call si
 mostra il menu pulito, poi si clicca e compaiono sotto ogni piatto margine, food cost, pezzi venduti e
 le note verdi con i €/anno di ogni leva. Quando il cliente approva, lo stesso HTML diventa il PDF per
-la tipografia. Esempi veri in `esempi/` (aprili come riferimento di struttura e CSS, non copiarli a occhi chiusi):
+la tipografia. Esempi veri in `templates/giurges_antipapa/` (aprili come riferimento di struttura e CSS, non copiarli a occhi chiusi):
 - `soffietto_giurges.html` — pub/brace, soffietto 3 ante + mezza, fronte e retro
 - `libro_antipapa.html` — trattoria, libro A4 a facciate
 
@@ -45,28 +37,26 @@ la tipografia. Esempi veri in `esempi/` (aprili come riferimento di struttura e 
 
 ### Experience (pagina dedicata in carta)
 Pagina piena nel colore del locale, prima cosa all'apertura (pagine 2-3): titolo "Experience …",
-prezzo grande a persona, una riga su cosa è incluso, portate numerate I-II-III con scelta dalla carta,
-foto sotto. Niente minimo di persone, a meno che non ci sia davvero una portata da dividere. Si riusa
+prezzo a persona, una riga su cosa è incluso, portate numerate I-II-III con scelta dalla carta,
+foto sotto. Sconto, costo, margine minimo, barrato e "minimo 2": regole in `regole-carta.md` §2. Si riusa
 solo il format (struttura, numerazione), mai prodotti, prezzi o nomi presi da un altro cliente.
-L'esempio `esempi/libro_antipapa.html` (righe 264-276, 5 portate scelte da noi, "si ordina per tutto
+L'esempio `templates/giurges_antipapa/libro_antipapa.html` (righe 264-276, 5 portate scelte da noi, "si ordina per tutto
 il tavolo") mostra il vecchio percorso degustazione, non l'Experience: non copiarlo come modello attuale.
 (contributo di Andrea Chirivì, 12/10/2026 — formato nato su casi 7 Ponti e Noolas)
 
 ## Regole di ingegnerizzazione (decise da Marco, valgono per ogni carta)
 - **Massimo 7 voci per categoria.** Prima di disegnare elenca le categorie che sforano e cosa esce.
-- **Ordine per margine con il n.1 in SECONDA posizione** (dove l'occhio si ferma per primo), poi a
-  scendere. Il posto in classifica compare solo in vista consulente (`.rank`).
+- **Ordine per margine**: n.2 in cima, **n.1 in SECONDA posizione** (dove l'occhio si ferma per primo),
+  poi a scendere, n.3 in fondo. Il posto in classifica compare solo in vista consulente (`.rank`).
 - **Si decide sulla matrice, non a gusto**: i DOG escono, i PUZZLE si spingono (es. la tartare di
   Giurges resta e sale di prezzo anche se vende poco, perché ha margine alto). Mai togliere un piatto
   ad alto margine senza guardare la matrice.
-- **Tre modi di evidenziare**, massimo uno per tipo per categoria: `.pieno` (riquadro tutto colorato,
-  angoli arrotondati) · `.bordo` (solo contorno) · `.spicca`/`.asta` (asticella a sinistra). Niente
-  riquadri enormi. **Il riquadro va al piatto col margine in EURO più alto** della sua pagina/gruppo,
-  mai a chi ha il FC % più basso né alla "star" di una categoria a margini bassi: prima di consegnare,
-  per ogni pagina metti in fila i margini € e controlla che i riquadri stiano sui primi. **Niente
-  riquadri o pagine a fondo nero** (illeggibili): pieno nel colore del locale, mai un blocco scuro con
-  più voci dentro — una sola voce per riquadro pieno, le altre restano sulla carta chiara.
-- **Categoria premium** (3 voci, prezzo alto, colore diverso, in alto): fa ancoraggio — dopo 24 € un
+- **Evidenza: un solo segno per categoria**, `.bordo` (solo contorno) oppure `.spicca`/`.asta` (asticella
+  a sinistra). Va al margine in EURO più alto **tra i piatti che vendono**, mai a chi ha il FC % più basso né
+  alla "star" di una categoria a margini bassi: prima di consegnare, per ogni pagina metti in fila i
+  margini € e controlla che i segni stiano al posto giusto.
+- **Pieno (`.pieno`) solo per la categoria premium**: massimo 3 voci, colore del locale, mai nero.
+- **Categoria premium** (massimo 3 voci, prezzo alto, in alto): fa ancoraggio — dopo 24 € un
   piatto da 14,50 sembra il prezzo giusto. Premium con la foto accanto.
 - **Costo variabile senza prezzo fisso**: Fiorentina senza prezzo ("chiedi al personale i tagli
   disponibili") o all'etto, funghi/tartufo "prezzo del giorno". Un ingrediente premium caro o
@@ -92,7 +82,7 @@ il tavolo") mostra il vecchio percorso degustazione, non l'Experience: non copia
   offerta). Le bevande non entrano mai nel prezzo dei piatti: il calice è un abbinamento consigliato,
   non un incluso. Le sezioni che occupano spazio senza margine (es. "per cominciare" di focaccia/olive
   senza marginalità) escono dalla carta.
-- **Servizio e coperto esplicito, al prezzo ATTUALE.** Cambiare il prezzo di un piatto è
+- **Servizio e coperto esplicito, al prezzo ATTUALE** (il nuovo solo dopo il sì del titolare). Cambiare il prezzo di un piatto è
   ingegnerizzazione; **aumentare il coperto è una scelta di posizionamento** che il titolare decide a
   voce col consulente — mai scriverla in carta, brief al grafico o messaggi prima della decisione; resta
   nelle note interne come "da discutere" e il totale delle leve si presenta senza. Mai scrivere cosa
@@ -101,7 +91,7 @@ il tavolo") mostra il vecchio percorso degustazione, non l'Experience: non copia
   (l'amaro al 4-6% di penetrazione è la leva più sottovalutata).
 - **Piatti da condividere (pentolaccia, taglieri, tagliata): sempre prezzo a persona** ("per 2", "per 4"
   — in cucina "per 4" = 4 porzioni), in una sezione "Da condividere". La pentola/tagliere arriva grande,
-  il cameriere impiatta e lo lascia al centro; le versioni mini non si scrivono in carta. In carta
+  il cameriere impiatta e lo lascia al centro; mezze porzioni e versioni mini restano fuori dalla carta. In carta
   nessuna regola su chi divide (la gestisce la sala); in cassa tasti per numero di persone; il prezzo a
   persona si ricalcola sul food cost della ricetta. Scrivere "a persona" solo quando è vero sia in
   cassa sia in cucina — un piatto da dividere preso in due a prezzo intero distrugge il margine.
@@ -122,10 +112,9 @@ il tavolo") mostra il vecchio percorso degustazione, non l'Experience: non copia
   lunghe o "spiritose" invadenti; i nomi goliardici solo dove li ha il cliente.
 - Font e palette presi dal menu attuale del cliente (Giurges: Bowlby One + Oswald, arancio/verde;
   Antipapa: Oswald + Archivo, vino/rosa/panna). Riempi la pagina: niente vuoti, niente riquadri giganti.
-- Foto: riquadri segnaposto `FOTO` con icona, pochi e piccoli (prodotto-foto, prodotto-foto), finché il
-  cliente non manda le foto vere. Lascia **sempre** lo spazio foto (col segnaposto che dice cosa
-  fotografare) sulle voci in evidenza e sulle Experience anche nelle bozze, sui piatti che più meritano
-  lo scatto (piatto d'immagine, piatto/pizza a margine più alto). Una foto sta **solo** accanto al piatto
+- Foto: **nelle bozze** (artifact, brief al grafico) lascia lo spazio foto, col segnaposto che dice cosa
+  fotografare, sulle voci in evidenza e sulle Experience: pochi e piccoli. **Nel PDF di stampa mai un
+  segnaposto**: se la foto vera non arriva si stampa la variante senza foto, più l'elenco di quelle da fare. Una foto sta **solo** accanto al piatto
   che ritrae — mai una foto generica accanto a un piatto diverso — e si scartano foto di piatti fuori
   carta o ambigue. Se il menu attuale è solo un PDF appiattito, le foto si recuperano a riquadri di
   coordinate sulla JPEG a piena risoluzione, ritagliando col fattore larghezza originale/larghezza render.
@@ -171,9 +160,9 @@ il tavolo") mostra il vecchio percorso degustazione, non l'Experience: non copia
    constant name" sono rumore, ignorali. Ripiego se l'ambiente non si riesce a montare: Chrome headless
    (`--headless --no-pdf-header-footer --print-to-pdf`) con un `@media print` che nasconde
    `.bar`/`.mk`/`.nota`/`.rank` e mette ogni `.pag` su una A4 — resta un ripiego, non la via principale.
-7. PDF di stampa (vista cliente, senza note):
+7. PDF di stampa (vista cliente, senza note e senza segnaposto "FOTO"):
    ```
-   python3 scripts/pdf_menu.py soffietto carta.html Menu_<Cliente>_<anno>.pdf --extra-css esempi/stampa_soffietto.css
+   python3 scripts/pdf_menu.py soffietto carta.html Menu_<Cliente>_<anno>.pdf --extra-css templates/giurges_antipapa/stampa_soffietto.css
    python3 scripts/pdf_menu.py libro     carta.html Menu_<Cliente>_<anno>.pdf
    ```
    Lo script dice `OK … N pagine` o `⚠️ ATTESE`. Sul libro compatta da solo se una facciata sfora, **ma
@@ -216,7 +205,7 @@ il tavolo") mostra il vecchio percorso degustazione, non l'Experience: non copia
 - Elementi utili da valutare in carta, se pertinenti al cliente: bollini tipo "Best seller" solo se
   veri (dati reali, non decorazione); icona tartufo + riquadro dedicato ("Un'esperienza al tartufo +X");
   riquadro aggiunte a costo minimo ("Rendilo unico/tuo +X": stracciatella, pancetta, rucola...); pagina
-  "La nostra storia"; produttori veri in copertina presi dalle fatture; prodotti premium all'etto (carne,
+  "La nostra storia"; produttori artigiani veri, verificati in fattura, solo in copertina o in quella pagina; prodotti premium all'etto (carne,
   pescato del giorno) con un'illustrazione che educa il cliente.
 
 (contributo di Roberto Falcon, Mastermind RBR settembre 2026, applicato da Andrea Chirivì — 12/10/2026)

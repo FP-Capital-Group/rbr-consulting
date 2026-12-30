@@ -1,6 +1,16 @@
 ---
 name: analisi-acquisti-fornitore
-description: Legge le fatture elettroniche (XML FatturaPA, anche .p7m firmate) ricevute da uno o più fornitori di un ristorante cliente e produce un'analisi acquisti dettagliata in Excel — riepilogo, prezzi/quantità storico mensile, resi, dettaglio righe, confronto col prezzo di mercato e, con più fornitori, un confronto incrociato dei prodotti comprati da entrambi. Usa SEMPRE questa skill quando l'utente chiede di "analizzare le fatture di un fornitore", fare un "riepilogo acquisti/spesa" da un fornitore, capire "quanto sto pagando" un prodotto o se un fornitore "mi sta caricando i prezzi", confrontare più fornitori sugli stessi prodotti, "controllo prezzi settimanale", "prezzi concordati", "il fornitore ha alzato", "listino fornitori", "liste ordini per lo staff", "trascrivi le bolle", o quando fornisce una cartella di fatture XML/p7m e chiede di "tirarne fuori un excel". Non usare per il File 02 Food Cost completo (ricette/margini per piatto — quello è `foodcost-cliente`) né per caricare i totali fattura nel CDG "Economico" (quello è `cdg-fatture`): questa skill guarda UN fornitore alla volta in profondità, articolo per articolo — tranne nella Modalità 2 (controllo ricorrente), che segue più fornitori insieme.
+description: >-
+  Legge le fatture elettroniche (XML FatturaPA, anche .p7m firmate) ricevute da uno o più fornitori di un
+  ristorante cliente e produce un'analisi acquisti dettagliata in Excel — riepilogo, prezzi/quantità
+  storico mensile, resi, dettaglio righe, confronto col prezzo di mercato e, con più fornitori, un
+  confronto incrociato dei prodotti comprati da entrambi. Usa SEMPRE questa skill quando l'utente chiede di
+  "analizzare le fatture di un fornitore", fare un "riepilogo acquisti/spesa" da un fornitore, capire
+  "quanto sto pagando" un prodotto o se un fornitore "mi sta caricando i prezzi", confrontare più fornitori
+  sugli stessi prodotti, "controllo prezzi settimanale", "prezzi concordati", "il fornitore ha alzato",
+  "listino fornitori", "liste ordini per lo staff", "trascrivi le bolle", o quando fornisce una cartella di
+  fatture XML/p7m e chiede di "tirarne fuori un excel". Per ricette e margini usa foodcost-cliente; per i
+  totali nel CDG cdg-fatture.
 ---
 
 # Analisi acquisti fornitore

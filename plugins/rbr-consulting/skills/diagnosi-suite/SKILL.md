@@ -1,6 +1,6 @@
 ---
 name: diagnosi-suite
-description: Troubleshooting della suite RBR (Resmio, Make, GHL, iPratico) organizzato per sintomo → causa probabile → fix. Usala quando il consulente dice "le conferme WhatsApp non arrivano", "Resmio dà 401/403", "il cliente ha prenotato ma il contatto non è in GHL", "il QR non è arrivato", "lo scenario Make è in errore / si è disattivato", "webhook che non arrivano", "il token è scaduto", "lo snapshot non ha portato le mail/i workflow", "iPratico non risponde", "non vedo il tavolo su Resmio", "il tracciamento dei codici è morto", "il sync ha saltato prenotazioni", "il foglio dice DA ASSEGNARE", "il salvataggio non ha preso". Parti sempre dal sintomo e risali la pipeline Resmio → Make → GHL → iPratico.
+description: Troubleshooting della suite RBR (Resmio, Make, GHL, iPratico) organizzato per sintomo → causa probabile → fix. Usala quando il consulente dice "le conferme WhatsApp non arrivano", "Resmio dà 401/403", "il cliente ha prenotato ma il contatto non è in GHL", "il QR non è arrivato", "lo scenario Make è in errore / si è disattivato", "webhook che non arrivano", "il token è scaduto", "lo snapshot non ha portato le mail/i workflow", "iPratico non risponde", "non vedo il tavolo su Resmio", "il tracciamento dei codici è morto", "il sync ha saltato prenotazioni", "il foglio dice DA ASSEGNARE", "il salvataggio non ha preso", "il webhook GHL dà parametro mancante", "su Plateform il giorno risulta chiuso". Parti sempre dal sintomo e risali la pipeline Resmio → Make → GHL → iPratico.
 ---
 
 # Diagnosi suite RBR (sintomo → causa → fix)
@@ -41,6 +41,17 @@ Risali la catena in quest'ordine:
 8. **Una prenotazione resta senza conferma**: il cliente ha due schede nel CRM (doppione sull'email) e il ponte si blocca su quella prenotazione. Fix nel ponte: fargli scegliere una scheda e procedere; doppioni di prenotazione e appuntamenti fantasma si chiudono **senza messaggi al cliente**.
 9. **Audit dopo ogni correzione al ponte**: prenotazioni attive sul gestionale = appuntamenti confermati nel CRM (uno per prenotazione, zero fantasmi); webhook del gestionale solo quelli attesi; promemoria partiti/attesi per fascia oraria. Non sono guasti: chi prenota sotto la soglia minima d'anticipo non riceve il promemoria, e uno stato "inviato" senza conferma di consegna può essere solo il telefono che non rilascia la ricevuta. Un flusso che scatta a fine serata invece che all'arrivo può essere un ponte di terzi che scrive il campo "arrivato" in ritardo: **verifica confrontando gli orari prima di dichiararlo rotto**, non darlo per causa certa.
 *(contributo di Andrea Chirivì, 2026-10-12)*
+10. **Il webhook GHL risulta eseguito ma l'endpoint dice "parametro mancante" o "segreto non
+    valido"**: i dati di personalizzazione stanno dentro `customData`, non al primo livello. Rimedio e
+    diagnosi: `mail-funnel-ghl/references/builder-ghl.md`, nodo Webhook. *(contributo di Luciano
+    Purpi, 2026-12-06)*
+11. **I contatti arrivano ma il flusso che aspetta il consenso non parte**: la casella nativa «Termini e
+    condizioni» del modulo GHL non scrive niente sul contatto →
+    `whatsapp-ghl-locale/references/consenso-che-converte.md` §5. *(contributo di Luciano Purpi,
+    2026-10-17)*
+12. **Un WhatsApp non è arrivato e non c'è nessun avviso**: guarda i "Failed" nelle statistiche del
+    nodo, non passano dal ramo Undelivered → `whatsapp-ghl-locale/SKILL.md` §5. *(contributo di
+    Luciano Purpi, 2026-10-18)*
 
 ## 3. Token / connessioni scadute
 
@@ -101,6 +112,9 @@ Endpoint DLQ (non nel catalogo MCP → curl ammesso): lista `GET /dlqs?scenarioI
 Branding mail/widget, logo, testi mail, redirect recensioni Google e audit flag multi-locale
 (contributi di Luciano Purpi, 2026-09-08) → `suite/memory/resmio.md`, sezioni dedicate.
 
+**Plateform**: giorno speciale (Natale, Capodanno) chiuso nel widget anche se l'esperienza esiste →
+`references/plateform-giorno-chiuso.md` *(contributo di Nicola Marra, 2026-11-23)*.
+
 ## 8. Processo "automatico" che salta giri (sync in una scheda del browser)
 (contributo di Luciano Purpi, 2026-09-03) Caso reale: sync prenotazioni in un loop dentro
 una sessione browser; primo controllo "solo latenza" (22 su 22), tuning in sessione
@@ -117,6 +131,9 @@ salva, "Aggiorna" di iPratico che butta le modifiche, Sheets/GHL non pilotabili,
 202 che non ha salvato, dump dal browser troncati → `references/trappole-strumenti.md`
 (incluse le regole **backup prima di sovrascrivere + rilettura dopo** ed **estrazione massiva
 via download di un Blob** dentro la pagina).
+
+**Prima di modificare qualcosa di vivo su un cliente**: guarda chi altro la usa, e dopo verifica
+anche che il vecchio funzioni ancora → stesso file, sezioni B.6 e B.7.
 
 ## 10. Un'integrazione di terzi smette di scrivere
 

@@ -1,6 +1,14 @@
 ---
 name: analisi-reputazione-locale
-description: Analizza le recensioni di un ristorante o locale su più fonti (TheFork, Google, Yelp, TripAdvisor), le legge in ordine di data e ne ricava punti forti, punti deboli e un piano operativo, consegnato come PDF. Usa questa skill quando l'utente chiede di analizzare o leggere le recensioni di un locale, chiede punti forti e punti deboli, vuole capire perché la media è scesa o come sta andando l'ultimo periodo, parla di reputazione online, voti, stelle, feedback dei clienti, recensioni negative da gestire, oppure nomina un locale cliente insieme a Google, TheFork, TripAdvisor, Yelp. Vale anche quando la richiesta sembra piccola ("che dicono le recensioni di X?") o riguarda una sola fonte: la risposta utile arriva quasi sempre incrociando più fonti e guardando il trend, non la media.
+description: >-
+  Analizza le recensioni di un ristorante o locale su più fonti (TheFork, Google, Yelp, TripAdvisor), le
+  legge in ordine di data e ne ricava punti forti, punti deboli e un piano operativo, consegnato come PDF.
+  Usa questa skill quando l'utente chiede di analizzare o leggere le recensioni di un locale, chiede punti
+  forti e punti deboli, vuole capire perché la media è scesa o come sta andando l'ultimo periodo, parla di
+  reputazione online, voti, stelle, feedback dei clienti, recensioni negative da gestire, oppure nomina un
+  locale cliente insieme a Google, TheFork, TripAdvisor, Yelp. Vale anche quando la richiesta sembra
+  piccola ("che dicono le recensioni di X?") o riguarda una sola fonte: la risposta utile arriva quasi
+  sempre incrociando più fonti e guardando il trend, non la media.
 ---
 
 # Analisi reputazionale di un locale
@@ -99,7 +107,9 @@ Il risultato più utile che questa analisi produce di solito è un'assenza. Se i
 costruito su una promessa — "leggera e digeribile", "senza glutine", "pesce del giorno" —
 e quella parola compare nel 5% delle recensioni, la raccolta recensioni sta girando a
 vuoto: riempie la scheda di complimenti generici invece che di posizionamento. È un
-problema serio e completamente invisibile guardando la media.
+problema serio e completamente invisibile guardando la media. Il rimedio non è suggerire al cliente cosa
+scrivere (vietato da Google): si lavora su come sala, menu e risposte raccontano la promessa, con richieste
+neutre (`google-business-ristorante` §2).
 
 La recensione che descrive un **bisogno soddisfatto** vale più di tante lodi generiche, ed
 è la frase di posizionamento da riusare (es. un cliente celiaco pluriallergico che scrive
@@ -108,7 +118,7 @@ La recensione che descrive un **bisogno soddisfatto** vale più di tante lodi ge
 Guarda anche la **forma** delle recensioni recenti: lunghezza dei testi, quota di autori
 con zero recensioni precedenti, testi quasi identici fra loro. Un volume che esplode con
 testi cortissimi da profili nuovi è il profilo tipico di una raccolta sollecitata, che le
-piattaforme filtrano. Segnalalo come rischio, con i numeri — senza accusare nessuno.
+piattaforme filtrano e possono rimuovere. Segnalalo come rischio, con i numeri — senza accusare nessuno.
 
 ## Triangolare, e poi uscire dalle recensioni
 

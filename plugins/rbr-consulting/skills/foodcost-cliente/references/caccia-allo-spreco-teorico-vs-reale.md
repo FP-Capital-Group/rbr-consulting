@@ -6,9 +6,8 @@
 > File 02 (margine per piatto) non fa da solo: la caccia allo spreco per differenza fra
 > consumo teorico e consumo reale. Costruito e validato sul Noolas (set 2026).
 >
-> ⚠️ **Da allineare con Marco**: la formula dello sfrido usata qui per il costo riga
-> (`peso/1000 × prezzo/(1−sfrido%)`) va verificata contro quella del template RBR
-> (`D = s/(1−s)`) prima di usarla come standard — non riconciliata in questo merge.
+> **Sfrido**: vale la formula unica di `SKILL.md` step 2 (maggiorazione sul peso netto). Chi parte da
+> fogli con lo scarto sul lordo `s` converte con `D = s/(1−s)`.
 
 ## Quando si usa
 Dopo il File 02 (margine per piatto), quando il cliente chiede "dove sto sprecando" o

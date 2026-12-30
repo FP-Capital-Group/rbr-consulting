@@ -46,6 +46,12 @@ gesto**: `richiesta_recensione_<lingua>`, `<cliente>_ritorno_<lingua>`,
 `<cliente>_<offerta>_consenso`, `<cliente>_<offerta>_promemoria`,
 `<cliente>_premio_<cosa>_<lingua>`.
 
+Quale flusso usa quale template (numeri dei flussi: `onboarding-cliente-ghl`,
+`references/modello-base-locale.md`): **04** conferma · **05** promemoria · **07** orecchio, nessun
+template, dentro le 24 ore si risponde in testo libero · **08** recensione · **09** consenso e
+promemoria dell'offerta · riaggancio → `<cliente>_ritorno`. Su un locale turistico le versioni `_it`
+e `_en` servono sui messaggi che un turista può ricevere. (contributo di Luciano Purpi, 2026-10-18)
+
 ---
 
 ## 1. Conferma prenotazione — Utility
@@ -221,8 +227,8 @@ Sì e ti arrivano… Se non ti interessa non fare niente e non ti scrivo più :)
 pulsante "Sì, mandami i {{importo}} euro"); raccolta consenso pura dopo una
 riapertura di conversazione; richiesta recensione IT/EN con opt-out testuale "Non
 scrivermi piu"; premio al cliente affezionato col pulsante "Prenoto e te lo dico →".
-I testi integrali completi stanno nella skill locale dell'autore: da chiedere come
-contributo futuro.
+Il testo integrale del premio è in `funnel-email-crm`, `references/testi-tre-binari.md`; gli
+altri stanno nella skill locale dell'autore.
 
 **Catena completa collaudata** (contributo di Andrea Chirivì e Luciano Purpi,
 2026-10-12): contatto del responsabile con tag `staff-interno`; template Utility

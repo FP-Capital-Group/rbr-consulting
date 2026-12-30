@@ -82,16 +82,20 @@ separati.
   prenotazione. ⚠️ L'eventuale etichetta dedicata lato gestionale (es. etichetta rossa su Resmio per
   la sala) va verificata alla prima prenotazione in cui deve scattare davvero.
 - **Dopo la visita, risposta a parole del cliente** (contributo di Andrea Chirivì, introdotta nel
-  prompt v7 del 23/09, ancora presente nel v14): il bot prima legge e capisce, poi si regola così.
-  - Contento o racconta la serata → ringrazia con calore, riprende un dettaglio preciso (piatto,
-    serata, chi ha servito) e invita con garbo a scriverlo anche su Google. Il link va **scritto per
-    esteso nel testo**, così si apre nel browser vero e non in quello interno di WhatsApp.
+  prompt v7 del 23/09, ancora presente nel v14; invito neutro e dubbio sul link: contributo di Nicola
+  Marra, 2026-11-27): il bot prima legge e capisce, poi si regola così.
+  - Contento o racconta la serata → ringrazia con calore riprendendo un dettaglio che ha scritto lui
+    (piatto, serata). L'invito a Google resta **neutro**: mai dire cosa scrivere, mai chiedere di
+    nominare chi ha servito (policy Google aprile 2026: è direzione del contenuto). Il link va
+    **scritto per esteso nel testo**, così si apre nel browser vero e non in quello interno di WhatsApp.
   - Tiepido o con un suggerimento → grazie senza discutere, più il link.
-  - Lamentela o disservizio → NIENTE link: scuse sincere, chiede cosa è successo, passa allo staff.
+  - Lamentela o disservizio → scuse sincere, chiede cosa è successo, passa allo staff. 🟡 **Link
+    Google, da decidere**: la regola precedente era «niente link a chi si lamenta», ma è vicina al
+    review gating (scegliere a chi chiedere in base al gradimento). La proposta è lasciarlo anche a lui,
+    dopo le scuse e senza insistere. Finché non è deciso, il consulente sceglie col titolare e lo annota.
   - "Grazie", "ok" o un'emoji → silenzio.
   - Mai chiedere né nominare le cinque stelle, mai promettere nulla in cambio, mai insistere.
-  Non è gating: la richiesta col link l'hanno già ricevuta tutti, si evita solo di rimandarla a chi
-  si lamenta. Questa regola vale per "il messaggio dopo la visita", qualunque sia (sondaggio di
+  La richiesta iniziale col link va comunque a **tutti**. Questa regola vale per "il messaggio dopo la visita", qualunque sia (sondaggio di
   gradimento o richiesta diretta di recensione) — non è legata a un formato specifico.
 
 ## 3. Bot che prenota: dall'azione API Call alla rete di sicurezza
@@ -127,9 +131,10 @@ persone, prenotato il giorno/ora della richiesta precedente). Collaudata dal viv
 secondi. Il metodo a flusso di Luciano resta valido dove non c'è un server per la rotta (vedi sotto).
 
 ⚠️ Per la rotta usata nel metodo a flusso, il nodo Webhook di GHL vuole i parametri in
-**QUERYSTRING**: col body JSON risponde 412. Data e ora in ora locale `AAAA-MM-GG HH:MM`. Il nodo
+**QUERYSTRING**: col body JSON risponde 412 (GHL annida quei dati in `customData`: vedi
+`mail-funnel-ghl/references/builder-ghl.md`, nodo Webhook). Data e ora in ora locale `AAAA-MM-GG HH:MM`. Il nodo
 Webhook ha due posti con lo stesso nome di parametro — la querystring dell'URL (letta davvero) e
-"Dati di personalizzazione"/body (ignorato): modificare solo il secondo non fa niente. Meno
+"Dati di personalizzazione"/body (che quella rotta non legge): modificare solo il secondo non fa niente. Meno
 rilevante con l'API Call diretta sopra.
 
 ### ⚠️ Rete di sicurezza: la frase in chat non prova l'azione (da verificare il ramo "prenota")

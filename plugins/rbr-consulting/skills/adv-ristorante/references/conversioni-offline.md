@@ -6,7 +6,10 @@ Per caricare come conversioni offline solo le prenotazioni **onorate** (escluse 
 no-show), con identificativi cifrati quando il `gclid` da solo non basta.
 
 ## Formato del file
-- Prima riga: `Parameters:TimeZone=+0200;`
+- Fuso orario: **dentro la data** (`2026-11-30 01:15:03+01:00`). La riga `Parameters:TimeZone=…` in testa
+  vale solo per il caricamento manuale del modello Google, e il valore cambia fra ora legale (+0200) e
+  solare (+0100); in una connessione HTTPS di Data Manager viene letta come intestazione e rompe il file
+  *(contributo di Luciano Purpi, 06/12/2026; percorso e trappole in `google-ads-conversione-controllo`)*.
 - Intestazione: `Email, Phone Number, Conversion Name, Conversion Time, Conversion Value, Conversion Currency`
 - **Email**: in minuscolo, poi SHA-256.
 - **Telefono**: formato E.164 col `+`, poi SHA-256 (regola verificata riproducendo identici 19

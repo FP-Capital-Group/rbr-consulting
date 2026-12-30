@@ -1,16 +1,15 @@
 ---
 name: menu-grafica-rbr
 description: >-
-  Tutto il know-how RBR su menu engineering e creazione grafica dei menu, distillato dai lavori veri su
-  Cartabianca (bar + ristoranti Tennis/Club, ott 2026) e Luna Blu (Parma, carta inverno + menu esterno
-  120x70, ott 2026), più Giurgés/Antipapa. Copre: dati di vendita dalla cassa (CIC, Zucchetti, iPratico,
-  CEI) → food cost → matrice per categoria → scelte di contenuto e prezzi → carta stampabile (libro A4,
-  soffietto, A5 dolci, pranzo bar, cartello grande formato, volantini, adesivi, tabelloni) → foto piatti
-  (ChatGPT + scontorno) → PDF di stampa con abbondanza → listino per la cassa → presentazione al
-  cliente → consegna su Drive. Usala SEMPRE quando Marco dice "fammi il menu/la carta di X", "rifai la
-  carta", "menu come Cartabianca / come Luna Blu", "menu esterno / cartello / tabellone", "carta dolci",
-  "carta pranzo", "volantino brunch", "adesivi orari", "foto dei piatti", "presentazione menu
-  engineering", "prezzi nuovi in cassa", "PDF per la tipografia", oppure corregge una carta già fatta.
+  La carta del ristorante, dai numeri alla stampa: scelte di contenuto e prezzi, artifact a doppia vista
+  (cliente / consulente con margini, classe e €/anno), carta stampabile (libro A4, soffietto a 3 ante,
+  A5 dolci, pranzo bar, cartello, volantini, adesivi, tabelloni), foto piatti (ChatGPT + scontorno), PDF
+  con abbondanza, listino cassa, presentazione al cliente, consegna su Drive. Metodo dai lavori veri su
+  Cartabianca, Luna Blu, Giurgés e Antipapa. Usala SEMPRE per "fammi il menu/la carta di X", "menu
+  ingegnerizzato", "ridisegna/rifai la carta", "menu come Cartabianca/Luna Blu/Giurges/Antipapa", "menu a
+  tre ante", "menu a libro", "voglio vedere i margini sul menu", "menu esterno/cartello/tabellone", "carta
+  dolci", "carta pranzo", "volantino", "adesivi orari", "foto dei piatti", "prezzi nuovi in cassa", "PDF
+  per la tipografia", o per correggere una carta. Prima la classificazione con menu-engineering.
 ---
 
 # Menu RBR — dall'engineering alla carta stampata
@@ -18,9 +17,8 @@ description: >-
 > Skill condivisa da Marco Cuccaro il 2026-10-12 (scansione skill).
 
 Questa skill è la **memoria operativa**: regole decise da Marco, specifiche grafiche, trappole già
-pagate e template funzionanti. Si appoggia a due skill del plugin, non le sostituisce:
+pagate e template funzionanti. Si appoggia a una skill del plugin, non la sostituisce:
 - `rbr-consulting:menu-engineering` → teoria (5 pilastri, Kasavana-Smith).
-- `rbr-consulting:carta-menu-rbr` → artifact a doppia vista + `pdf_menu.py` (copia in `scripts/`).
 
 **Regola zero (Marco):** «pronto» = lo posso mandare in tipografia adesso senza toccarlo. Se c'è un
 segnaposto, una stima, una foto finta o un colore a occhio NON è pronto: scrivilo in cima con ⚠️.
@@ -29,6 +27,7 @@ segnaposto, una stima, una foto finta o un colore a occhio NON è pronto: scrivi
 | File | Cosa contiene |
 |---|---|
 | `references/regole-carta.md` | **Le regole decise** (ingegnerizzazione, prezzi, descrizioni, evidenze, legale). Leggere SEMPRE. |
+| `references/carta-doppia-vista.md` | Artifact cliente/consulente: formati, Experience, struttura HTML che `pdf_menu.py` riconosce, procedura, trappole di stampa |
 | `references/grafica-e-stampa.md` | Formati, palette/font usati, scale tipografiche, CSS, trappole WeasyPrint/Chrome, abbondanza, tipografie |
 | `references/foto-piatti.md` | Pipeline foto: ChatGPT (prompt), recupero immagini, scontorno rembg/PIL, piatti bianchi, webp |
 | `references/dati-e-matrice.md` | Estrazione venduto per gestionale, food cost, soglie matrice, stagioni, €/anno delle leve, listino cassa |
@@ -62,7 +61,7 @@ Sorgenti originali (vivi, nel repo RBR AI): `data/cartabianca/carta_menu/` (+ `b
 5. **Unica fonte prezzi**: un foglio/JSON (`prezzi_live.json` a Cartabianca, riga dati in `gen_carta.py`
    a Luna Blu). Mai prezzi scritti a mano nell'HTML.
 6. **Carta**: parti dal template del formato giusto in `templates/`, applica `references/regole-carta.md`.
-   Artifact a doppia vista (cliente/consulente) quando serve mostrarla in call; un solo URL, ripubblicato.
+   Artifact a doppia vista quando serve mostrarla in call → `references/carta-doppia-vista.md`; un solo URL, ripubblicato.
 7. **Foto**: vere o generate dalla foto vera (`references/foto-piatti.md`). Mai foto di un altro piatto.
 8. **PDF**: `python3 scripts/pdf_menu.py libro|soffietto carta.html Out.pdf --extra-css stampa.css` →
    deve dire `OK … N pagine`. Poi **guarda i PNG** (`pdftoppm -r 40 -png Out.pdf prova`) pagina per pagina.
@@ -79,11 +78,13 @@ Sorgenti originali (vivi, nel repo RBR AI): `data/cartabianca/carta_menu/` (+ `b
 
 ## Checklist prima di consegnare
 - [ ] Formato confermato; tutte le pagine stesse misure; numero facciate multiplo di 4 per il libro.
-- [ ] ≤7 voci per categoria; ordine per margine (n.2, **n.1 secondo**, …, n.3 in fondo); un solo segno per categoria, sul n.1.
+- [ ] ≤7 voci per categoria; ordine per margine (n.2, **n.1 secondo**, …, n.3 in fondo); un solo segno per categoria, sul margine € più alto tra i piatti che vendono.
+- [ ] Blocco pieno solo sulla premium (max 3 voci, colore del locale, mai nero); piatti da dividere a persona, niente mezze porzioni.
+- [ ] Experience: sconto 10-15%, costo sul caso peggiore, margine a persona almeno 1 € sopra il tavolo normale, barrato solo se è la somma vera.
 - [ ] Prezzi: piccoli, stesso font della descrizione, attaccati in coda (`… | 14,5`), niente €, niente ,00, mai colonna/rosso/bold.
 - [ ] Ogni voce esiste in cassa; nessun prezzo in carta sotto la cassa; ribassi decisi da Marco.
-- [ ] Descrizioni = ingredienti veri, niente marche/fornitori, asterisco congelati a fine descrizione.
-- [ ] Piede legale (congelati, allergeni su richiesta, coperto) sulle pagine di sinistra, mai sopra altri elementi.
+- [ ] Descrizioni = ingredienti veri, niente marche/fornitori (produttori solo in copertina o pagina della storia), asterisco congelati a fine descrizione.
+- [ ] Piede legale (congelati, allergeni su richiesta, coperto al prezzo attuale o già approvato dal titolare) sulle pagine di sinistra, mai sopra altri elementi.
 - [ ] Colori/font dal brand reale, HEX nel riepilogo; logo vero (se bassa risoluzione → ⚠️ chiedere vettoriale).
 - [ ] Foto vere o generate da foto vera, stesso stile; nessun riquadro "FOTO"; elenco "foto da fare" se mancano.
 - [ ] Anteprime PNG guardate: niente testo tagliato, attaccato al bordo, parole orfane, riquadri sbilanciati.

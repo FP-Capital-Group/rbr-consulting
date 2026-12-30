@@ -121,7 +121,9 @@ migliorie 2026-10-12)*
 - La tendina della **lingua di riserva** resta su English e non si cambia in automazione: falla a mano.
 - Le risposte manuali restano possibili: da GBP, `google.com/local/business/<ID>/customers/reviews`
   (fuori dall'iframe della ricerca la tastiera funziona) → Rispondi → rientrare dalla lista dopo ogni invio.
-- Mai frasi tipo «lascia una recensione e hai lo sconto»: vietato da Google.
+- Mai incentivi («lascia una recensione e hai lo sconto»), mai offrire qualcosa per cambiare o togliere una
+  negativa, mai suggerire cosa scrivere: vietato da Google (`google-business-ristorante` §2). Il posizionamento si
+  racconta qui, **nella risposta**, non nella richiesta. (contributo di Nicola, 27/11/2026)
 - Il prompt copiato da un altro cliente va ripulito da TUTTI i nomi (locali, piatti, firma, mail).
 - **TripAdvisor** è fuori da GHL: la risposta esce col nome dell'account che la scrive (da un
   account consulente compare «Nome Cognome, Agenzia/Consulente»). Se il cliente vuole le

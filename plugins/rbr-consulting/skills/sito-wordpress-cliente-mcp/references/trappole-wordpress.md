@@ -16,13 +16,14 @@ solo dopo, il database. Togliendo la cartella la pagina WP torna a rispondere.
    la pagina resta ferma sul caricamento. Lo stesso dentro gli `<style>` se restano righe vuote.
 2. **wptexturize** trasforma `&` in `&#038;` negli script inline: `&&` e le query string si rompono in
    silenzio. Succede anche con template a blocchi (non solo page builder) e perfino sulla pagina
-   **grezza** (`/raw/{id}`): il menu ☰ resta bloccato e un modulo si invia come GET (dati
+   **grezza** del bridge 1.4.0 (`/raw/{id}`): il menu ☰ resta bloccato e un modulo si invia come GET (dati
    nell'indirizzo, nessuna mail). `node --check` sul sorgente locale non lo vede, perché la riscrittura
    avviene lato server alla pubblicazione. Rimedi: mai `&&` negli script della pagina (usa
    `(x||[]).length` o `if` annidati); blocca la pubblicazione nello script che pubblica se nello
    script compare `&&`; dopo ogni pubblicazione scarica la pagina pubblica (non fidarti della console
    del browser interno, può mostrare errori di un caricamento precedente) e rilancia `node --check` su
-   ogni `<script>`. *(contributo di Leo Franco, 2026-10-31, caso Cipriano Catering)*
+   ogni `<script>`. Il bridge 1.5.0 (`sito-wordpress-ristorante/references/pagina-intera-e-bridge.md`) inserisce il
+   codice dopo questo passaggio e `&&` resta intatto (provato in Playground). *(contributo di Leo Franco, 2026-10-31)*
 3. `€`, `—`, `·` scritti nel PHP escono come entità HTML (`&#8364;`) se finiscono in un `textContent`:
    nelle stringhe JS usa gli escape unicode (`€`).
 4. Nel **CSS mai caratteri non-ASCII dentro `content:`** (`content:"·"` diventa `&#183;` a schermo): usa
@@ -70,6 +71,13 @@ POST. Gli URL nel JSON hanno gli slash escapati (`https:\/\/`). Dopo il salvatag
 svuotamenti: Elementor → Strumenti → "Cancella file e dati", poi "Cancella cache" nella barra admin.
 Le pagine Elementor non si modificano via API: si clonano.
 
+**Kit globale**: gli stili `.elementor-kit-N h1/a/button/body` vincono su una pagina HTML nostra anche col template
+Canvas (titoli in un altro font, testo rosso su bottone rosso). Avvolgi il contenuto in `<div id="rbr">` e metti `#rbr`
+davanti a ogni selettore. (contributo di Leo Franco, 19/10/2026)
+
+**Far vedere il sito nuovo senza toccare quello attuale**: pagina `anteprima-nuovo-sito` col template Canvas, in
+`noindex`, senza tag Ads. La home resta la vecchia finché il cliente non approva. (contributo di Leo Franco, 19/10/2026)
+
 (contributo per Elementor: Luciano Purpi, skill sistema-locale-completo)
 
 ## Pubblicare PHP e file via FTP
@@ -112,6 +120,15 @@ sapere cosa vede il cliente, controlla l'header `wpo-cache-status` su una richie
 Dopo ogni modifica lato server (menu, pagine, snippet, head, PHP), home compresa, svuota la cache prima
 di concludere che "non ha preso". Via FTP si cancellano `wp-content/cache/wpo-cache/<dominio>/<slug>/index.html`
 e il `.gz`, lasciando `index.php`. Può esistere una seconda cache (es. plugin di ottimizzazione diverso).
+
+## Scritture via API che «riescono» ma non salvano
+- `BASE_URL` senza `www` (o in http) su un sito che risponde con `www`: il 301 trasforma il POST in GET e torna un elenco.
+  Usa l'indirizzo esatto di `site_url`.
+- Contact Form 7: salva solo con `"context":"save"` nel body.
+- Python di python.org su macOS: `CERTIFICATE_VERIFY_FAILED` → `export SSL_CERT_FILE=$(python3 -c 'import
+  certifi;print(certifi.where())')`.
+- Alcuni hosting lasciano appesa la chiamata senza User-Agent.
+Dopo ogni scrittura rileggi il dato. (contributo di Leo Franco, 12-28/10/2026)
 
 ## Moduli e pagine che parlano con GHL
 Un mu-plugin espone `/wp-json/<cliente>/v1/…`, valida, normalizza il telefono in `+39` e chiama GHL lato

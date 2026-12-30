@@ -1,6 +1,6 @@
 ---
 name: onboarding-cliente-ghl
-description: Procedura completa RBR per onboardare un nuovo cliente ristoratore su GoHighLevel — crea sub-location, applica lo Snapshot "RBR Blueprint v1", installa l'app OAuth v2, registra l'istanza MCP ghl2-[cliente], personalizza Custom Values e subject email, collega Resmio/sito/cassa al router Make e testa end-to-end. Usala quando il consulente dice "nuovo cliente su GHL", "onboarding [nome cliente]", "crea il sub-account per [cliente]", "applica il blueprint", "attiva il CRM per il cliente", "il cliente parte con la piattaforma". Tempo target 30-60 min (escluso WhatsApp + DNS).
+description: Procedura completa RBR per onboardare un nuovo cliente ristoratore su GoHighLevel — crea sub-location, applica lo Snapshot "RBR Blueprint v1", installa l'app OAuth v2, registra l'istanza MCP ghl2-[cliente], personalizza Custom Values e subject email, collega Resmio/sito/cassa al router Make e testa end-to-end. Usala quando il consulente dice "nuovo cliente su GHL", "onboarding [nome cliente]", "crea il sub-account per [cliente]", "applica il blueprint", "attiva il CRM per il cliente", "il cliente parte con la piattaforma", "come strutturiamo il sotto-account", "quali campi e tag servono", "ho ereditato un conto GHL". Tempo target 30-60 min (escluso WhatsApp + DNS).
 ---
 
 # Onboarding nuovo cliente RBR su GoHighLevel
@@ -119,12 +119,14 @@ Con email test identificabili (`test-onboard-XXX@rbr-test.local` — cleanup fac
 5. **Avvisi allo staff**: fai l'inventario dei nodi "Notifica interna". Se il sotto-account non ha Sistema telefonico, i nodi SMS risultano "Eseguito" ma non partono → sostituiscili con Notifica interna EMAIL all'utente titolare (dettagli `suite/memory/gohighlevel.md`)
 6. ⚠️ **"Test your agent" (simulatore del bot) esegue le azioni come in produzione**: una prova può creare una prenotazione VERA su Resmio se il contatto di prova ha il numero del locale. Usa sempre un contatto di prova dedicato (mai il numero del locale), prepara prima il giro di annullo, e ripulisci alla fine. Per il collaudo della catena completa (bot → API/webhook → gestionale → conferma) vedi `references/conversation-ai.md`, sezione Collaudo. *(contributo di Andrea Chirivì + Luciano Purpi, 2026-10-12)*
 
-Se i test passano → onboarding completato ✅. Aggiorna il calendario clienti in `suite/quality/ghl_procedura_team_rbr.md` §17.
+Se i test passano, chiudi col collaudo di consegna di `references/avvio-e-collaudo-conto.md` → onboarding completato ✅. Aggiorna il calendario clienti in `suite/quality/ghl_procedura_team_rbr.md` §17.
 
 ## Modello base del conto e conti ereditati
 Struttura target da montare uguale su ogni locale (tre strati Fondamenta → Servizio → Crescita,
 nove flussi standard con nomi fissi, campi standard e tipi, famiglie di etichette, segnali da leggere
 nella lista flussi, ordine di riordino di un conto ereditato): **`references/modello-base-locale.md`**.
+Ordine di avvio, richieste da fare il primo giorno, convenzioni di nome e **collaudo di consegna**:
+**`references/avvio-e-collaudo-conto.md`**.
 Due regole da non dimenticare mai:
 - **Tag per segmentare, campo per innescare**: i tag che arrivano dal ponte del gestionale si sommano
   → "tag aggiunto" scatta solo alla prima visita. Innesco ripetibile = Contact Changed sul campo di stato.

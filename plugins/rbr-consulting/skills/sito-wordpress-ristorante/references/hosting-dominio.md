@@ -23,6 +23,10 @@
 - **Aruba HiSpeed Cache** (Impostazioni): attivare cache di pagina + object cache + cache browser → TTFB da
   2-3 s a 0,3 s. Dopo ogni modifica: «Cancella cache». In bozza il tema deve mandare `no-store` (sennò la
   cache serve a tutti le pagine viste in anteprima).
+- La cache non si svuota da sola quando si scrive via API, e `curl -X PURGE` non serve: svuotala dal pannello o col
+  bridge (`/cache/purge`). Tiene **copie diverse per user-agent**: `curl -A "Mozilla/5.0"` può ricevere una copia vecchia
+  (`x-aruba-cache: HIT`) mentre i browser veri vedono la nuova. Controlla con lo user-agent completo di Chrome e
+  `--compressed`. (contributo di Leo Franco, 28/10/2026)
 - Cache di pagina con durata < 12 h (il gettone dei moduli vale 12-24 h).
 - Pannello admin lento: se una pagina wp-admin non finisce di caricare, `window.stop()` e procedi.
 - Email: SMTP `smtps.aruba.it` porta 465 SSL con la casella del dominio (plugin gratuito tipo WP Mail SMTP).
@@ -40,7 +44,8 @@
 ## Plugin ammessi (gratuiti, del cliente)
 TranslatePress (lingue) · un plugin SMTP · un banner cookie (Complianz / CookieYes free o quello dell'hosting) ·
 un plugin SEO solo se serve (Yoast/Rank Math free) · cache dell'hosting · WooCommerce solo se vende online ·
-`rbr-moduli` (della skill, codice aperto, nessuna licenza). Niente page builder, niente plugin «nulled», niente
+`rbr-moduli` (della skill, codice aperto, nessuna licenza) · `rbr-bridge-sito` solo per la pagina intera ·
+Contact Form 7 + Flamingo solo come copia di sicurezza (`crm-e-moduli.md` §1). Niente page builder, niente plugin «nulled», niente
 abbonamenti a nome RBR. Ogni plugin in più è una cosa che il cliente deve aggiornare.
 
 ## Manutenzione dopo la consegna

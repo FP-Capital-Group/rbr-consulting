@@ -14,6 +14,7 @@
 ## Grafica
 - Prezzi grandi, in colonna, in rosso, in bold, con €, con ",00", con un altro font, lontani dalla descrizione.
 - Formato cambiato di testa propria (Giurgés/Antipapa 10-11/09); pagine di misure diverse; sezioni che sforano.
+- Blocchi neri, o blocchi pieni fuori dalla categoria premium.
 - Riquadri enormi o troppo larghi; asticelle più alte del testo; più evidenze nella stessa categoria.
 - Occhielli/sottotitoli/badge sopra le categorie; nomi/descrizioni "invadenti"; testo ruotato.
 - "Troppo schematico e senza emozione" (03/10) — ma anche "spiritoso" invadente: equilibrio.

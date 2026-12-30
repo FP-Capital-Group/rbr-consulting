@@ -50,7 +50,7 @@ Installate da `/rbr-setup` a scope utente con le chiavi private (`rbr-chiavi.jso
 (PIT agency: misterpizza, personalg, democliente, dirigi, redmike, cipriano, barresi —
 cliente nuovo = una riga con il suo locationId in `rbr-chiavi.json`, la aggiunge Marco).
 
-### Skill operative (49)
+### Skill operative (54)
 
 **Cervello condiviso**
 - `contribuisci-conoscenza` — esporta procedure/fix imparati nello Sheet contributi (fusi ogni lunedì)
@@ -88,7 +88,7 @@ cliente nuovo = una riga con il suo locationId in `rbr-chiavi.json`, la aggiunge
 
 **Web & presenza locale**
 - `market-discovery-ristorante` — analisi di mercato della zona: domanda, competitor, gap di posizionamento → scheda 1 pagina
-- `sito-landing-ristorante` — sito completo (metodo siti-ristoranti) + landing di campagna, con DoD di pubblicazione
+- `sito-landing-ristorante` — landing di campagna + regole comuni a siti e landing (moduli, tracciamento, pop-up)
 - `sito-wordpress-ristorante` — sito NUOVO su WordPress sull'hosting e dominio del cliente (modello Cartabianca): tema a blocchi, plugin rbr-moduli → GHL del cliente, TheFork, IT/EN, in costruzione + anteprima. Mai server RBR
 - `sito-wordpress-cliente-mcp` — sito WordPress esistente via connettore MCP: Prenota TheFork senza commissioni, pagine SEO, JSON-LD
 - `risposte-recensioni-ai-ghl` — Reviews AI di GHL: risposte automatiche multilingua e SEO, blocco sensibili, Drip per l'arretrato
@@ -97,7 +97,13 @@ cliente nuovo = una riga con il suo locationId in `rbr-chiavi.json`, la aggiunge
 
 **Prodotto & contenuti**
 - `menu-engineering` — matrice Kasavana-Smith + menu grafico
-- `menu-grafica-rbr` — menu engineering avanzato + creazione grafica carte da stampare (casi Cartabianca, Luna Blu)
+- `menu-grafica-rbr` — la carta del ristorante: artifact a doppia vista, grafica, foto, PDF di stampa, listino cassa (dal 30/12/2026 contiene anche `carta-menu-rbr`)
+- `piano-marketing-clienti-rbr` — guida ufficiale v2.1 di Roberto: le 15 mosse in ordine
+- `percorso-cliente-rbr` — avvio e regia del rapporto col cliente, dalla prima riunione al rinnovo
+- `thefork-locale` — TheFork: conto, lancio, misura, uscita
+- `social-locale` — Instagram e Facebook del locale: brief, controllo, palinsesto dal Social Planner
+- `controllo-cassa` — controllo del mattino, ammanchi, conti cancellati
+- `consiglio-di-amministrazione` — mette alla prova un'idea prima di proporla al cliente
 - `traduci-pdf` — PDF EN→IT reimpaginato per la stampa (logica agente rbr-translate)
 - `relazione-rbr` — relazioni Word brandizzate RBR (logo, filetti rossi, tabelle, firma) per ogni consegna al cliente
 

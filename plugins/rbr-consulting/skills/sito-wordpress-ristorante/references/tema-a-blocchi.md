@@ -105,6 +105,13 @@ add_action( 'template_redirect', function () {
 Più una casella in *Impostazioni → Lettura* (`register_setting( 'reading', 'pfx_in_costruzione' )` +
 `add_settings_field`) che mostra anche il link di anteprima: il cliente/consulente la spegne al go-live.
 
+**Se il sito usa già il plugin WP Maintenance** e serve un link segreto: pagina con slug casuale + `noindex` con lo
+stesso contenuto; il plugin esclude le pagine per ID (`wp_maintenance_settings_options` → `id_pages`), ma l'opzione non
+si raggiunge da `/wp/v2/settings`: aggiungi l'ID con uno snippet (Code Snippets) sul filtro
+`option_wp_maintenance_settings_options`, che lascia intatte le impostazioni salvate. Verifica: link 200, home 503. Limiti:
+il link si può inoltrare e lo slug si legge in `/wp-json/wp/v2/pages`, quindi niente di riservato. Ogni modifica va fatta su
+tutte e due le pagine; al go-live disattiva lo snippet e cestina la pagina. (contributo di Leo Franco, 31/10/2026)
+
 ### Carosello (in testa alla home)
 Un blocco **Gruppo** con classe `pfx-carosello` che contiene una **Copertina** per foto: nell'editor si
 vedono una sotto l'altra e si modificano come copertine normali; sul sito scorrono (scroll-snap + frecce +
@@ -118,8 +125,8 @@ miniatura da 768 px e la sgrana.
 ### Pop-up del sito
 Pattern sincronizzato (`wp_block`) con slug `popup-del-sito`, modificabile da *Aspetto → Editor → Pattern*,
 acceso/spento da una casella in *Impostazioni → Lettura*. Il tema lo stampa nel footer dentro un `<dialog>`;
-il JS lo apre a metà pagina o dopo 20 s, max una volta ogni 7 giorni (localStorage), mai su privacy, carrello,
-cassa e sulla pagina che ha già lo stesso modulo; chi si iscrive non lo rivede; un link che finisce in
+il JS segue la regola unica di `sito-landing-ristorante/references/pagine-form-tracciamento.md` A7 (12 secondi o uscita
+del mouse, 60 giorni a chi l'ha chiuso, mai su Prenota e landing); mai nemmeno su privacy, carrello, cassa e sulla pagina che ha già lo stesso modulo; chi si iscrive non lo rivede; un link che finisce in
 `#popup` lo apre. Dentro: modulo `[rbr_modulo tipo="novita"]` con un regalo (mai uno sconto come leva
 principale: `strategia-marketing-rbr`).
 

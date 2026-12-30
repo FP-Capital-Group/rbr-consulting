@@ -39,7 +39,11 @@ def parse_amount(val):
 
 csv['Imponibile'] = csv['Imponibile/Importo (totale in euro)'].apply(parse_amount)
 csv['Iva']        = csv['Imposta (totale in euro)'].apply(parse_amount)
-csv.loc[csv['Tipo documento'].str.lower().str.contains('nota di credito', na=False), 'Imponibile'] *= -1
+# Note di credito SEMPRE negative, imponibile e IVA. Alcune arrivano dal CSV già col segno meno:
+# si usa -abs() e non *= -1, che le farebbe tornare positive.
+is_nc = csv['Tipo documento'].str.lower().str.contains('nota di credito', na=False)
+for col in ('Imponibile', 'Iva'):
+    csv.loc[is_nc, col] = -csv.loc[is_nc, col].abs()
 
 # --- Carica master categorie (Google Sheet condiviso) ---
 cat_map = ms.load_master_map()
@@ -112,4 +116,7 @@ for col_idx, header in enumerate(headers, 1):
 ws.freeze_panes = 'A2'
 wb.save(OUTPUT_FILE)
 
-print(f"\nFATTURE.xlsx generato: {len(result)} righe, {(result['Imponibile'] < 0).sum()} note di credito")
+print(f"\nFATTURE.xlsx generato: {len(result)} righe, {int(is_nc.sum())} note di credito")
+nc_non_negative = int((is_nc & ~(csv['Imponibile'] < 0)).sum())
+if nc_non_negative:
+    print(f"ATTENZIONE: {nc_non_negative} note di credito con imponibile non negativo (importo a zero o non letto): controllale nel CSV.")

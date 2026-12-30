@@ -1,18 +1,17 @@
 ---
 name: checklist-marketing-rbr
 description: >-
-  La checklist master del sistema marketing RBR: dalla fonte di traffico al cliente che torna.
-  Tre modi d'uso: (1) SETUP di un cliente nuovo (accessi → CRM GHL → servizio → tracciamento →
-  coupon → fonti di traffico → recensioni → crescita → collaudo); (2) CONTROLLO RICORRENTE
-  settimanale/mensile/trimestrale che chiude con max 3 azioni; (3) STATO: verifica cosa è attivo
-  e cosa manca su un cliente e aggiorna il foglio "RBR - Stato marketing clienti". Mappa 21 fonti
-  di traffico (Meta, Google Ads, Profilo Google, sito, telefono DeepAgent, bot WhatsApp/IG, TheFork,
-  Wi-Fi con portale, QR in cassa, walk-in, database, gift card, partner, delivery, social…) con
-  dove atterrano, come firmano il canale e cosa parte dopo. Usala quando il consulente dice
-  "checklist marketing", "cosa manca a X", "fammi il giro di verifica di X", "controllo mensile",
-  "setup marketing del cliente nuovo", "quali fonti di traffico attiviamo", "stato marketing
-  clienti", "aggiorna il foglio di stato", "wi-fi marketing", "cosa compro per il wi-fi",
-  "perché il cliente non ha contatti nel CRM". Richiama le skill operative invece di riscriverle.
+  La checklist master del sistema marketing RBR: cosa controllare e come si monta, dalla fonte di
+  traffico al cliente che torna. Tre modi d'uso: (1) SETUP di un cliente nuovo (accessi, CRM GHL,
+  servizio, tracciamento, coupon, fonti di traffico, recensioni, crescita, collaudo); (2)
+  CONTROLLO settimanale, mensile e trimestrale che chiude con max 3 azioni; (3) STATO: cosa è
+  attivo e cosa manca su un cliente, con aggiornamento del foglio "RBR - Stato marketing clienti".
+  Mappa 21 fonti di traffico: dove atterrano, come firmano il canale, cosa parte dopo. L'ordine
+  delle mosse sta in piano-marketing-clienti-rbr. Usala quando il consulente dice "checklist
+  marketing", "cosa manca a X", "fammi il giro di verifica di X", "controllo mensile", "setup
+  marketing del cliente nuovo", "quali fonti di traffico attiviamo", "stato marketing clienti",
+  "aggiorna il foglio di stato", "wi-fi marketing", "sondaggio clienti", "perché il cliente non ha
+  contatti nel CRM".
 ---
 
 # Checklist marketing RBR
@@ -20,8 +19,9 @@ description: >-
 > v1.0, 03/10/2026: bozza Claude (memorie + skill) fusa con la checklist di Luciano Purpi (verifiche sul
 > campo su Mister Pizza, Dirigì, Barresi, Red Mike, Noolas, Duilio, Geb Garden, Love), approvata da Marco.
 > Il documento completo è in `references/checklist-master.md`: **leggilo prima di lavorare**.
+> **Ordine delle mosse e criterio per passare alla successiva:** `piano-marketing-clienti-rbr` (guida ufficiale v2.1, 15 mosse). Questa checklist dice **cosa controllare e come è montato**, la guida dice **cosa viene prima**. Se si contraddicono vale la guida.
 > **Offerte pubblicizzate su Meta** (degustazioni, menù, serate, coupon): segui `references/regola-offerte-meta.md` — modulo Meta → WhatsApp + email subito → 3 promemoria, offerta da prenotare ≠ coupon (regola Marco 07/12/2026).
-> Versione PDF impaginata RBR (da girare a colleghi o mostrare al cliente): `references/Sistema_Marketing_RBR_Checklist_v1.pdf`.
+> Versione PDF impaginata RBR (da girare a colleghi o mostrare al cliente): `references/Sistema_Marketing_RBR_Checklist_v1.pdf` (⚠️ è la v1.0 di ottobre: su TheFork, sondaggi, offerte e fidelity vale questa skill, non il PDF).
 > Migliorie integrate il 12/10/2026 da verifica sul campo di Andrea Chirivì (con contributi di
 > Roberto Falcon, Luciano Purpi e Leo) — vedi nota in testa a `references/checklist-master.md`.
 
@@ -38,9 +38,9 @@ Se una delle tre manca, quella è spesa, non marketing.
 - **% di coperti con un contatto nel CRM**;
 - **imbuto del coupon**: consegnati → scaricati → riscattati.
 
-CPC, CTR e like non sono risultati.
+CPC, CTR e like non sono risultati. Sopra a tutte c'è il **MOLD diretto**: è il numero con cui si giudica ogni mossa.
 
-**L'ordine non si salta:** accessi → CRM → servizio → tracciamento → coupon provato → fonti gratuite → pubblicità. Mai comprare traffico prima che CRM e servizio reggano.
+**L'ordine tecnico non si salta:** accessi → CRM → servizio → tracciamento → coupon provato → fonti gratuite → pubblicità. Mai comprare traffico prima che CRM e servizio reggano. Vale dentro l'ordine commerciale delle 15 mosse, e il marketing parte solo col cancello chiuso (conto economico, turni, food cost, menu nuovo, KPI).
 
 ## Il foglio di stato
 [RBR - Stato marketing clienti](https://docs.google.com/spreadsheets/d/1CeZDWC3kyyof9N0bLuO0gaWghmWO8IgfMIHP82OoqGo/edit) (ID `1CeZDWC3kyyof9N0bLuO0gaWghmWO8IgfMIHP82OoqGo`). Ha tre tab:
@@ -73,15 +73,19 @@ si dimostra il risultato. Per ogni blocco usa la skill operativa:
 | 3.1 CRM: sub-account, ponte, campi, tag, flussi 01–09, dominio mail | `onboarding-cliente-ghl` |
 | 3.1 WhatsApp + 3.2 Servizio: conferma, promemoria, orecchio, STOP | `whatsapp-ghl-locale` |
 | 3.3 Tracciamento | `sistema-tracciamento-locale`, `google-ads-conversione-controllo`, `analytics-ristorante` |
+| 3.4 TheFork (mossa 1: conto, lancio al 50%, misura, sync) | `thefork-locale` |
 | 3.4 Meta + Google Ads | `adv-ristorante` (strategia: `strategia-marketing-rbr`, mercato: `market-discovery-ristorante`) |
 | 3.4 Profilo Google | `google-business-ristorante` |
 | 3.4 Sito / SEO / landing | `sito-wordpress-ristorante` (sito nuovo), `sito-landing-ristorante`, `sito-wordpress-cliente-mcp`, `seo-local-ristorante` |
 | 3.4 Agente vocale | `agenti-vocali-deepagent` |
-| 3.4 Bot Conversation AI | `onboarding-cliente-ghl` → `references/conversation-ai.md` |
+| 3.4 Bot Conversation AI | `bot-risposte-ghl` |
 | 3.4 Wi-Fi con portale | `references/wifi-portale.md` (in questa skill) |
-| 3.4 Coupon / QR / campagne | `campagna-locale` |
+| 3.4 Coupon / QR / campagne | `campagna-locale`; quale promo: `strategia-marketing-rbr/references/scrigno-promo.md` |
+| Guide / lead magnet (mossa 15) | `strategia-marketing-rbr/references/lead-magnet.md` |
+| Social del locale (mossa 6) | `social-locale`; analisi del profilo: `strategia-marketing-rbr/references/analisi-profilo-instagram.md` |
 | 3.5 Reputazione | `risposte-recensioni-ai-ghl`, `analisi-reputazione-locale` |
-| 3.6 Catenaria | `funnel-email-crm` (tre binari di default) + `mail-funnel-ghl`; Pienissimo: `catenaria-pienissimo` |
+| 3.5 Sondaggi di soddisfazione e profilazione (mosse 12 e 13) | `references/sondaggi-standard.md` (in questa skill) |
+| 3.6 Benvenuto, newsletter, lancio (mossa 10) e catenaria | `funnel-email-crm` + `mail-funnel-ghl`; Pienissimo: `catenaria-pienissimo` |
 | 3.6 Segmentazione / riattivazione | `segmentazione-rfm` |
 | Problemi tecnici | `diagnosi-suite` |
 
@@ -139,15 +143,15 @@ schema **CHECK → ACTION → CONTROL → NEXT**. Le azioni vanno in «Prossime 
 **Variante estesa** (contributo di Andrea Chirivì), quando il giro standard sulle 39 voci del
 foglio non basta: 1) requisiti presi da tutte le fonti (Roberto, Leo, Marco, Luciano, Mastermind,
 chat consulenti, skill); 2) mancanze grezze; 3) mancanze distinte; 4) verifica su file e dal vivo;
-5) priorità P1/P2/P3. Esce: a che mossa del piano siamo, dove siamo nella roadmap, il cancello che
+5) priorità P1/P2/P3. Esce: a che mossa della guida v2.1 siamo (la prima il cui «È fatta quando» non è vero), dove siamo nella roadmap, il cancello che
 blocca, 3-4 leve. Si ricontrolla a 30 giorni.
 
 ## Regole che valgono per tutti (sez. 6 del master)
 **Offerte**
-- Racconto a tutti, premio a chi viene spesso, offerta/sconto **solo a chi ha smesso di venire**.
-- 90 giorni di silenzio promozionale dalla visita.
-- Riaggancio in due tempi: giorno 91 un invito senza sconto (giovedì alle 11:30), giorno ~110 l'offerta.
-- Al massimo 3 gesti all'anno a testa, di cui al massimo 1 sconto.
+- A tutta la lista: newsletter settimanale senza sconti e **un solo lancio al mese**, sulla sera più debole, con il conto fatto prima (mossa 10).
+- Fidelity a soglie di visita dichiarate: 3ª, 6ª, 10ª (mossa 11).
+- **Sconto individuale automatico solo a chi ha smesso di venire**, e mai prima di 90 giorni dalla visita. A 30 e 60 giorni si manda un motivo per tornare, senza sconto.
+- Tetto delle offerte individuali automatiche: 3 gesti all'anno a testa, di cui al massimo 1 sconto. Il lancio mensile e i premi della fidelity non contano.
 - Freno: chi torna 3 volte di fila solo con lo sconto esce dalle offerte per 12 mesi.
 
 **Messaggi di prenotazione**
@@ -157,7 +161,7 @@ blocca, 3-4 leve. Si ricontrolla a 30 giorni.
 
 **Contenuti e destinatari**
 - Nei messaggi automatici solo cose sempre vere.
-- Il premio ai fedeli non è uno sconto e non nomina il numero di visite.
+- Il premio **a sorpresa** ai fedeli non è uno sconto e non nomina il numero di visite; quelli della fidelity invece sono dichiarati prima.
 - Campagne solo a chi ha il `consenso-marketing`.
 - Anteprima al cliente prima di qualunque invio.
 
@@ -172,10 +176,11 @@ blocca, 3-4 leve. Si ricontrolla a 30 giorni.
   - SMS alla sala senza sistema telefonico;
   - richiesta recensione mai partita.
 - **Coupon:** riscatto senza meccanismo in sala (Noolas 646 → 60).
+- **Recensioni:** premio e link a Google nello stesso messaggio = incentivo vietato.
 - **TheFork:** sync lanciato nel browser, invece che come attività programmata.
 
 ## Wi-Fi con portale
-È la leva che porta la copertura dei contatti dal ~40% all'85–90% (insieme al QR in cassa).
+È la leva che porta la copertura dei contatti dal ~40% all'85–90% (insieme al QR in cassa). Rende col tempo: nella guida è la mossa 14, non si anticipa alle prime.
 - **Kit:** EAP650 (amazon.it/dp/B09TYX13F2, ~100 €) + controller OC200 (amazon.it/dp/B07GX6GVB6, ~110 €, **obbligatorio**) + switch se servono porte.
 - **Cosa non funziona:** i router degli operatori (Vodafone Station, Optima ADB).
 - **Setup completo, domini pre-accesso e trappole:** `references/wifi-portale.md`.

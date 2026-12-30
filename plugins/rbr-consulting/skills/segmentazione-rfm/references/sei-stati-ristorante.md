@@ -11,12 +11,15 @@ con un nome che dice già cosa fare. Un contatto sta in UNO stato solo; il tag s
 | Stato | Criterio (soglie = ipotesi da tarare) | Trattamento |
 |---|---|---|
 | **Non misurato** | zero visite registrate | Niente di automatico, una campagna sola a blocchi. Non è un segmento, è una lista: su un locale che ha appena acceso il gestionale è quasi tutto il database — va fatto passare per la porta almeno una volta |
-| **Nuovo** | 1 visita, ultima ≤ 60 gg | Racconto completo + invito alla seconda visita **ENTRO 30 GIORNI** dalla prima, senza sconto (Roberto Falcon, Piano Marketing RBR v1.0, mossa 8 "riattivazioni per sempre"); l'offerta a sconto parte solo dal giorno 91, per restare compatibile col silenzio promozionale |
-| **Abituale** | 2-3 visite, ultima ≤ 90 gg | Racconto, NIENTE offerte, un premio all'anno a sorpresa |
-| **Affezionato** | 4+ visite, ultima ≤ 90 gg | Racconto + precedenza, due premi all'anno |
+| **Nuovo** | 1 visita, ultima ≤ 60 gg | Racconto completo + invito alla seconda visita **ENTRO 30 GIORNI** dalla prima, senza sconto (Roberto Falcon, guida v2.1, mossa 11: riattivazioni a 30, 60 e 90 giorni); lo sconto individuale parte solo dal giorno 91 |
+| **Abituale** | 2-3 visite, ultima ≤ 90 gg | Racconto, NIENTE sconti individuali; premi della fidelity, o uno all'anno a sorpresa dove la fidelity non c'è |
+| **Affezionato** | 4+ visite, ultima ≤ 90 gg | Racconto + precedenza; premi della fidelity, o due all'anno a sorpresa |
 | **Abituale fermo** | 2+ visite, ultima 91-180 gg | **Qui stanno i soldi**: riaggancio in due tempi. Roberto: chi non viene da 90 giorni riceve un motivo concreto per tornare, non solo uno sconto (tempi del riaggancio: `funnel-email-crm/references/tre-binari.md`) |
 | **Dormiente** | ultima 181-365 gg | Una sola offerta forte con scadenza vera, poi silenzio 6 mesi |
 | **Perso** | ultima > 365 gg | Fuori dagli invii ricorrenti, solo le stagionali |
+
+Il **lancio mensile** a tutta la lista (guida v2.1, mossa 10) è a parte: lo ricevono tutti gli stati col
+consenso tranne Dormiente e Perso, che hanno il loro trattamento. La tabella regola i messaggi individuali.
 
 ## Le soglie vanno tarate, e va detto al cliente
 60/90/180/365 sono un'**ipotesi** ragionevole, non una misura: dipendono dal ritmo con cui si va

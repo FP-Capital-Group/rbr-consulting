@@ -45,6 +45,14 @@ punto solo.
   esce dalla rotazione offerte per 12 mesi (le restano racconto e stagionali). Se torna da sola, il
   contatore si azzera.
 
+## Rimandare la stessa offerta il giorno dopo? No
+
+Jay Abraham consiglia di rimandare la stessa offerta alla stessa lista il giorno dopo e di non fermare
+mai ciò che funziona. Va contro i tetti e gli stati di questa pagina: **vince la catenaria**. Se si vuole
+provare, solo con un gruppo escluso del 10% per misurare la differenza. Le cifre dette nei suoi video
+cambiano da un video all'altro: di Abraham si usano le formule, le cifre non si citano ai clienti.
+*(contributo di Luciano Purpi, 2026-11-16)*
+
 ## Tempi
 
 - Il silenzio promozionale dura **90 giorni** e parte dalla VISITA (non dalla promo): vale uguale se
@@ -93,12 +101,11 @@ La newsletter settimanale è la forma concreta del binario RACCONTO, finora solo
 - Orario: **giovedì alle 18:00**, a tutta la lista (diverso dal giovedì 11:30 del riaggancio al
   singolo contatto, sopra).
 
-⚠️ **Il lancio mensile con offerta a tutta la lista (mossa 9 del Piano Marketing di Roberto) NON è
-ancora stato integrato**: confligge con i tetti di questa skill (max 3 gesti/anno a persona, di cui
-1 solo sconto; silenzio 90 giorni; offerte solo a chi si è fermato). Va deciso con Roberto e
-Luciano come conciliarlo prima di scriverlo come regola — non è una decisione che si può prendere
-da soli compilando questo file.
-*(contributo di Roberto/RBR — Piano Marketing RBR v1.0, mossa 9, settembre 2026)*
+**Lancio mensile a tutta la lista (mossa 10 della guida v2.1)**: è un binario a parte. Uno solo al mese,
+sulla sera più debole, col conto fatto prima; lo ricevono tutti i contatti col consenso. I tetti di questa
+skill (3 gesti l'anno, silenzio di 90 giorni) valgono per le offerte **individuali**, non per il lancio né
+per i premi fedeltà. Dettagli in `piano-marketing-clienti-rbr`.
+*(Roberto Falcon, guida v2.1; tetti di Luciano Purpi, confermati da Marco il 30/12/2026)*
 
 ## Regola della verità
 
@@ -108,6 +115,9 @@ fornitore): "è arrivata la Rubia Gallega" mandato a 30 persone è una bugia il 
 Forma sicura: l'automatico parla del banco/della cucina e cita i prodotti come REPERTORIO, non come
 stock del giorno. Stessa regola sui premi: non promettere "ti ho messo da parte X" in automatico,
 promettere un GESTO ("dimmelo prima e il taglio te lo scelgo io") che è vero sempre.
+
+Il pezzo specifico, mandato a mano dal titolare due o tre volte l'anno quando arriva davvero, è il
+messaggio più redditizio del sistema. *(contributo di Luciano Purpi, 2026-10-18)*
 
 Trucco che tiene viva l'automazione per anni: una riga `{{custom_values.novita_del_mese}}` dentro
 l'email, che il titolare aggiorna in un punto solo senza entrare nel funnel.

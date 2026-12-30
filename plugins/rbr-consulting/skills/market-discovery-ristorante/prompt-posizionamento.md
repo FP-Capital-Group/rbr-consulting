@@ -98,9 +98,9 @@ B. I clienti di oggi
    - Chi si siede davvero ai tavoli: età, gruppi, occasioni (coppie? famiglie?
      pranzo lavoro? turisti?)
    - Quanto spesso torna un cliente tipo — se c'è solo la sensazione del titolare,
-     proponi un sondaggio di 6 domande ai clienti veri (con chi vieni, quante volte al
-     mese, spesa a persona, come ci hai conosciuto, cosa apprezzi, cosa ti farebbe
-     tornare) prima di pesare i segmenti: vedi `market-discovery-ristorante/SKILL.md`, passo 1
+     pesa i segmenti contando cosa citano le recensioni degli ultimi 12 mesi (e le
+     prenotazioni, se ci sono). Il sondaggio di profilazione si fa più avanti, a 1.000
+     contatti: vedi `market-discovery-ristorante/SKILL.md`, passo 1
    - C'è una lista contatti (mail/telefono)? Quanto è grande? Viene usata?
 
 C. I canali attivi
@@ -192,11 +192,11 @@ Obiettivo: passare da 2-3 finalisti a UN posizionamento che regge i fatti e i nu
 Per OGNI finalista scelto, conduci la validazione su 4 criteri + 3 test. Fai le
 domande necessarie una o due alla volta.
 
-Prima dei 4 criteri, passa il finalista sui **TRE FILTRI** (servono tutti e tre, due su
-tre non basta — vedi `market-discovery-ristorante/SKILL.md`, passo 4): VENDUTO (fra le
+Prima dei 4 criteri, passa il finalista sui **TRE FILTRI** (scelgono i candidati; il
+cancello finale sono le QUATTRO REGOLE sotto — vedi `market-discovery-ristorante/SKILL.md`, passo 4): VENDUTO (fra le
 prime categorie per quantità nella matrice `menu-engineering`), MARGINE (in euro per
 porzione sopra la media, mai in % di food cost), CLIENTE (la cosa più citata nelle
-risposte aperte dei sondaggi e nelle recensioni). Se nessun finalista passa i tre
+recensioni e, se ci sono, nei sondaggi). Se nessun finalista passa i tre
 filtri, il locale non ha un posizionamento ma un elenco di piatti: il lavoro diventa
 accorciare il menu, non scrivere la frase.
 
@@ -389,4 +389,4 @@ FINE DEL PROMPT — parti dalla Fase 0.
   più morto, la costata al tartufo come specialità, un lead magnet dedicato, la
   categoria Google coerente e la frase in una riga.
 
-(contributo di Andrea Chirivì, 12/10/2026; esempio svolto di Roberto Falcon, Piano Marketing RBR v1.0)
+(contributo di Andrea Chirivì, 12/10/2026; esempio svolto di Roberto Falcon)

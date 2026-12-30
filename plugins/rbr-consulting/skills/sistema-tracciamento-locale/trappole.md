@@ -52,6 +52,15 @@ principale di Google Ads, che contava l'apertura di una pagina che nessuno caric
 👉 *Quando cambi un percorso, controlla subito quale conversione stava sopra il passaggio
 che hai rimosso.*
 
+**La conversione «prenotazione» col widget di terzi è un clic, non una cena.** Scatta appena la
+persona tocca l'iframe, senza sapere se prenota, in quanti e se si presenta. Il pixel è a posto, è
+il segnale a essere sbagliato. Controllo in cinque minuti e rimedio:
+`references/ponte-conversioni.md`. *(contributo di Luciano Purpi, 06/12/2026)*
+
+**Il codice di test di Meta dimenticato acceso scarta tutti gli eventi veri**, in silenzio e per
+sempre. Si fa scadere nel codice, non con un promemoria (`references/ponte-conversioni.md` §4).
+*(contributo di Luciano Purpi, 06/12/2026)*
+
 **Un pixel dentro il contenuto di una pagina è un pixel che sparirà.** Basta che qualcuno
 rifaccia la home.
 

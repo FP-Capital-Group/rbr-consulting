@@ -28,7 +28,10 @@ Una promo è pronta solo se ha TUTTI questi elementi:
 6. **Percorso di ritorno** (il coupon entra nel CRM → catenaria → prossima visita)
 
 Gli sconti nudi (X% su tutto, sempre) sono vietati: abbassano il posizionamento e
-attirano cacciatori di sconti che non tornano.
+attirano cacciatori di sconti che non tornano. Eccezione dichiarata: il lancio su TheFork
+(mossa 1), che è a termine e si paga in visibilità (`thefork-locale`).
+
+Quale promo per quale obiettivo: `references/scrigno-promo.md`.
 
 ## Il conto della promo prima di lanciarla
 
@@ -84,17 +87,20 @@ misurato e da conciliare con le offerte Meta del Piano Marketing di Roberto)*
 
 ## Lead magnet per ristoranti
 
-Il coupon promo È il lead magnet: valore percepito alto, costo marginale basso
-(food cost della cosa regalata), e cattura il contatto. Alternative testate:
-menu segreto/anteprima, evento degustazione a posti limitati, giveaway con estrazione.
-Sempre: contatto → CRM → catenaria. Un lead senza follow-up è un costo, non un asset.
+Coupon e lead magnet sono due cose diverse. Il **coupon o l'esperienza** è l'offerta di
+acquisizione (mossa 7): serve a far entrare chi è pronto, e cattura il contatto. Il **lead
+magnet** è un contenuto utile, una guida o un ricettario, per chi oggi non prenota: dimostra
+la promessa e si fa per ultimo (mossa 15). Mai quiz. Tipi, produzione, sequenza e misura:
+`references/lead-magnet.md`.
+Sempre: contatto → CRM → sequenza. Un lead senza follow-up è un costo, non un asset.
 
 ## Economia dell'acquisizione
 
-- **CAC** (costo per acquisire un cliente) va confrontato con il **profitto LTV**,
-  mai con lo scontrino della prima visita. Un costo/prenotazione di 8€ su uno scontrino
-  medio di 25€ sembra caro — su un LTV di 300€ è regalato.
-- Obiettivo RBR: LTV : CAC ≥ 3:1 a regime.
+- **Per decidere se una campagna resta accesa** vale il tetto della guida v2.1: coperti per
+  prenotazione × margine per coperto, ricalcolato sul margine dell'offerta. Mai lo scontrino.
+- **Per giudicare il canale nel tempo** il CAC si confronta col profitto LTV. Obiettivo RBR:
+  LTV : CAC ≥ 3:1 a regime. L'LTV non autorizza a sforare il tetto finché il ritorno non è
+  misurato.
 - Se il locale può permettersi di pagare più degli altri per acquisire un cliente
   (perché lo fa tornare), vince la zona. È il motivo per cui catenaria e frequenza
   vengono prima dello scaling delle ads.

@@ -15,7 +15,12 @@ output strategico o di copy, passa dai riferimenti giusti:
 | `merenda.md` | Posizionamento del locale, focus, catenaria, vendita al tavolo |
 | `perry-marshall.md` | Lente 80/20 (dove guardare per primo: clienti, piatti, keyword, annunci), scala dei prezzi verso l'alto, triangolo traffico-conversione-economia, diagnosi in 10 domande per audit e clienti nuovi |
 | `circolo-imprenditori.md` | Sintesi mensili del Circolo degli Imprenditori (Merenda): il pensiero più recente su acquisizione, back end, preminenza, AI — si aggiorna ogni mese in automatico |
+| `references/scrigno-promo.md` | Scegliere quale promo fare: catalogo per obiettivo, destinatario e canale |
+| `references/lead-magnet.md` | Guide e ricettari da regalare per raccogliere contatti (mossa 15) |
+| `references/analisi-profilo-instagram.md` | Analizzare il profilo Instagram del locale prima del brief social (mossa 6) |
 | `tono-rbr.md` | SEMPRE, prima di scrivere qualsiasi testo rivolto a ristoratori o clienti finali |
+
+**L'ordine delle mosse** (cosa si accende prima e cosa dopo) non sta qui: è in `piano-marketing-clienti-rbr`, la guida ufficiale v2.1. Qui c'è il criterio con cui si progettano strategia, offerte e testi. Per farsi smontare un'idea prima di proporla: `consiglio-di-amministrazione`.
 
 ## Il sistema RBR in una pagina
 
@@ -28,7 +33,8 @@ Dove Perry contraddice una regola RBR vince la regola RBR (sezione 12 del file).
 **1. Diagnosi — i 3 moltiplicatori (Abraham).** Ogni ristorante cresce solo in 3 modi:
 più clienti, scontrino medio più alto, più frequenza di ritorno. Prima di proporre
 qualsiasi azione, misura dove il cliente è più debole (dati iPratico/CDG/KPI sheet) e
-attacca il moltiplicatore con più leva. Un +10% su tutti e tre = +33% di fatturato.
+attacca il più debole **fra quelli gratis e veloci**. Un +10% su tutti e tre = +33% di
+fatturato, ma solo dove c'è posto in sala (`abraham.md`).
 
 **2. Posizionamento (Merenda).** Prima dell'offerta viene l'identità: il locale deve
 essere "il numero 1 di qualcosa" nella testa del cliente della sua zona — non "buono per
@@ -52,17 +58,19 @@ schiaccia il prezzo. Value equation: (risultato sognato × probabilità percepit
 (tempo × sforzo). Nella ristorazione: esperienza concreta + zero rischio + facilità di
 prenotazione.
 
-**4. Acquisizione e nurturing.** Lead da Meta/Google → catenaria (57 mail, skill
-`funnel-email-crm`) → coupon → tavolo → dati nel CRM → riattivazione. Il funnel non
+**4. Acquisizione e nurturing.** Lead da Meta/Google → coupon e sequenza breve → tavolo →
+dati nel CRM → benvenuto, newsletter settimanale e lancio mensile (mossa 10, skill
+`funnel-email-crm`) → fidelity e riattivazione. Il funnel non
 finisce alla prenotazione: la macchina RBR lavora sulla frequenza di ritorno.
 
-**5. Misura.** KPI unico dell'adv per ristoranti: **costo per prenotazione** (non CPM,
-non CPC). Tutto si riconcilia nel CDG e nel KPI sheet settimanale.
+**5. Misura.** Ogni mossa si giudica dal **MOLD diretto**; il KPI dell'adv è il **costo per
+prenotazione** (non CPM, non CPC) contro il suo tetto. Tutto si riconcilia nel CDG e nel KPI
+sheet settimanale.
 
 ## Regole d'oro trasversali
 
 - Mai proporre "più visibilità" generica: ogni azione va agganciata a uno dei 3 moltiplicatori.
-- Mai sconto nudo: ogni promo ha un motivo, una scadenza, una condizione e un percorso di ritorno.
+- Mai sconto nudo: ogni promo ha un motivo, una scadenza, una condizione e un percorso di ritorno. Unica eccezione: lo sconto di lancio su TheFork, che compra visibilità e ha un piano di uscita (`thefork-locale`).
 - Il database clienti è l'asset numero 1 del ristorante: ogni campagna deve alimentarlo.
 - Ogni testo passa dal filtro `tono-rbr.md` prima della consegna.
 
@@ -71,10 +79,9 @@ Se il cliente chiede marketing ma numeri (CDG/MOLD) o menu (food cost, menu engi
 non sono a posto, glielo si dice e si torna indietro — non è un rifiuto, è l'ordine
 corretto. Le campagne ads partono solo dopo che prenotatore e CRM misurano il costo per
 prenotazione. Checklist delle leve da passare prima di consegnare un piano (e se una leva
-resta fuori, va scritto il motivo, non taciuto): numeri → clienti in ordine di ROI
-(TheFork/delivery, passaparola con QR+incentivo staff, ads sotto il margine della prima
-visita, social, partnership) → spesa media (menu engineering, upsell) → frequenza
-(serate, catenaria, fidelity) → cliente target.
+resta fuori, va scritto il motivo, non taciuto): numeri → spesa media (menu engineering,
+upsell) → clienti (nell'ordine delle 15 mosse) → frequenza (newsletter, lancio, fidelity,
+serate) → passaparola e partnership.
 
 **Perimetro della consulenza:** la consulenza presidia strategia, campagne e misura in
 coperti; non produce foto/video. Se il cliente ha già un'agenzia di contenuti che lavora

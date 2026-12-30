@@ -278,3 +278,41 @@ file **vuoto**, senza errori visibili a valle. Usa `--ftp-skip-pasv-ip` e verifi
 remota dopo ogni caricamento, ritentando finché coincide.
 *(contributo di Andrea Chirivì, 2026-10-12 — FTP confermato; la parte HTTP è prudenza generale,
 non ancora isolata a una causa singola)*
+
+### 6. Prima di modificare guarda il contesto, dopo verifica che il vecchio funzioni
+Vale per GHL, siti, fogli e agenti vocali. **Prima**:
+1. chi altro usa questa cosa: flussi sulla stessa etichetta o campo, attività programmate, link nei
+   modelli, formule che puntano a quella cella;
+2. c'è una decisione già presa nelle note o in altre chat dello stesso cliente?
+3. un'altra chat ci sta lavorando adesso? Allora ci si coordina prima;
+4. se non è reversibile: anteprima e ok del consulente.
+
+**Dopo** si verificano la parte nuova **e** quella vecchia: deploy → le funzioni rispondono 200; flusso →
+gli altri flussi sulla stessa etichetta; foglio → zero `#REF!` e quadrature a posto.
+Casi veri: un deploy dichiarativo che cancella le funzioni non elencate; tre chat che danno lo stesso
+numero a flussi diversi; il corpo di un template WhatsApp modificato che azzera le variabili.
+*(contributo di Luciano Purpi, 2026-10-18)*
+
+### 7. Codice in produzione dentro un editor web: impronta, sostituzioni mirate, prova
+Vale per Code Snippets di WordPress e builder vari. Il rischio è coprire modifiche fatte da altri dopo
+la tua ultima copia.
+1. **Impronta**: confronta il testo dell'editor con la tua copia su tre numeri: lunghezza, somma dei
+   codici dei caratteri, `x = (x*31 + codice) % 1000000007`. Coincidono tutti e tre → la tua copia è la
+   base giusta. Se no, riparti dalla versione online. I numeri tornano sempre leggibili, uno SHA-256
+   può essere oscurato dalle estensioni di sicurezza.
+2. **Sostituzioni mirate**, mai riscrivere tutto: ogni stringa da cambiare deve comparire **esattamente
+   una volta**, e si applica solo se vanno a segno tutte.
+3. **Dopo il salvataggio**: la home risponde 200, gli endpoint pubblici rispondono, una chiamata
+   volutamente sbagliata dà l'errore controllato e non una pagina di crash.
+
+I due conti danno lo stesso risultato anche con emoji e accenti (si contano le unità UTF-16):
+```js
+let x=0,s=0; for (let i=0;i<t.length;i++){const c=t.charCodeAt(i); s+=c; x=(x*31+c)%1000000007;} [t.length,s,x]
+```
+```python
+u = t.encode('utf-16-le'); c = [u[i] | u[i+1] << 8 for i in range(0, len(u), 2)]
+x = 0
+for k in c: x = (x*31 + k) % 1000000007
+print(len(c), sum(c), x)
+```
+*(contributo di Luciano Purpi, 2026-12-06)*

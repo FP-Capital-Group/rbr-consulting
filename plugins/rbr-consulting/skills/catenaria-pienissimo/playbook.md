@@ -15,7 +15,8 @@ Procedura operativa completa. Ordine consigliato: leggi le trappole, poi segui l
 9. [Modificare una catenaria già attiva](#9-modificare-una-catenaria-già-attiva)
 10. [Coupon e WhatsApp](#10-coupon-e-whatsapp)
 11. [Account ereditato: promo e catenarie della gestione precedente](#11-account-ereditato-promo-e-catenarie-della-gestione-precedente)
-12. [Primo controllo di resa](#12-primo-controllo-di-resa)
+12. [Primo controllo di resa](#12-primo-controllo-di-resa-a-catenaria-attiva)
+13. [Importare contatti](#13-importare-contatti-date-consensi-tag)
 
 ---
 
@@ -81,6 +82,7 @@ accettano l'intera struttura in una chiamata sola.
 | `/marketing/workflows/saveWorkflow` | POST, salva la struttura |
 | `/marketing/promo/getProMarketing` | elenco promozioni (coi parametri scritti a mano risponde 500: vedi §9) |
 | `/clienti/getTags` | elenco tag |
+| `/clienti/getClienti`, `/clienti/addTags`, `/clienti/saveCliente` | anagrafica, tag in blocco, singolo cliente (§13) |
 
 **Il token non è leggibile direttamente.** Intercetta l'header `Authorization` da una
 chiamata che la pagina fa comunque, e riusalo senza mai stamparlo.
@@ -546,3 +548,38 @@ prima di costruire va fatta pulizia.
 🟡 Un riferimento numerico di resa coupon (quota distribuiti/usati) è in verifica su un caso
 cliente: prima di usarlo come benchmark RBR va riletto sul pannello Promozioni e confermato quale
 promo rappresenti davvero.
+
+---
+
+## 13. Importare contatti: date, consensi, tag
+
+(contributi di Leo Franco, 02/12/2026)
+
+`Clienti → Importazione`, modello `esempio_importazioni.xlsx`. L'import è **asincrono** (arriva una mail
+a fine operazione). Il backoffice si slogga a ogni ricaricamento: ci si muove solo coi clic.
+
+**1. Prima: salva i consensi di chi c'è già.** L'import **sovrascrive**: se nel file la profilazione è
+vuota o 0, la **spegne** a chi l'aveva attiva, e lo stesso vale per il marketing.
+- Scarica i clienti con `GET /clienti/getClienti?pageSize=5000&currentPage=N` (più i parametri comuni
+  del §2) e tieni una copia come backup.
+- Per ogni riga del file che è già cliente, metti nel file **i consensi che ha già**, non altri. Un
+  consenso che non risulta dato non si accende.
+
+**2. Le date.** La colonna «data di nascita» vuole il formato cella `yyyy"-"mm"-"dd`. Con `gg/mm/aaaa`
+l'anteprima si carica ma il pulsante **Importa resta grigio senza nessun messaggio**.
+
+**3. La conferma GDPR** prima dell'invio è obbligatoria: è una dichiarazione del locale, si spunta solo
+con l'ok del consulente o del titolare.
+
+**4. Dopo: i tag si mettono via API.** L'import li **ignora**, sia nella colonna `tags` sia in «Aggiungi
+tag» del passo Privacy e Marketing, per contatti nuovi ed esistenti.
+- Riscarica i clienti, abbina per telefono e prendi gli `id_cliente_lista`; `id_tag` da `getTags`.
+- `POST /clienti/addTags` con
+  `{clients:"[id,…]", tagsToAdd:"[id_tag]", id_multi:["<locale>"], utente_modifica:"admin", schema, localiSelezionati, tipo_utente:"master", cod_univoco_login}`.
+- Aggiunge senza togliere gli altri tag, si può ripetere senza danni, blocchi da 200.
+- ⚠️ Se quel tag è l'**ingresso di una catenaria attiva**, metterlo fa partire mail vere: prima l'ok.
+
+**5. Se qualcuno ha perso un consenso che aveva** (es. abbinato per email): `POST /clienti/saveCliente`
+con `{cliente:{…oggetto da getClienti con profilazione:true}, utente_modifica, schema, localiSelezionati, tipo_utente, cod_univoco_login}`.
+Solo per chi risulta attivo nel **backup** del punto 1. Poi verifica che tag e anagrafica siano rimasti
+uguali.

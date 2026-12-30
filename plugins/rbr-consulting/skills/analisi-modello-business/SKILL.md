@@ -1,6 +1,6 @@
 ---
 name: analisi-modello-business
-description: Il "File 03" RBR — analisi del modello di business del ristorante con conto economico per fasce orarie e per reparto, per scoprire fasce/reparti in perdita e ridimensionare i turni. Usala quando un consulente dice "facciamo l'analisi modello di business", "il pranzo perde?", "conto economico per fasce orarie", "quanto rende il delivery/la sala", "ottimizziamo i turni sul venduto", "compila il file 03". Metodo: fatturato e ore per fascia → CE per fascia (ATTUALE vs OTTIMIZZATO) → KPI di produttività → proposta turni e saving annuo.
+description: Il "File 03" RBR — analisi del modello di business del ristorante con conto economico per fasce orarie e per reparto, per scoprire fasce/reparti in perdita e ridimensionare i turni. Usala quando un consulente dice "facciamo l'analisi modello di business", "il pranzo perde?", "conto economico per fasce orarie", "quanto rende il delivery/la sala", "ottimizziamo i turni sul venduto", "compila il file 03". Metodo, fatturato e ore per fascia → CE per fascia (ATTUALE vs OTTIMIZZATO) → KPI di produttività → proposta turni e saving annuo.
 ---
 
 # Analisi modello di business (File 03)
@@ -33,7 +33,8 @@ Nel prodotto una tantum RBR ("perché fatturi tanto e non guadagni"), il File 03
 
 ### 1. Definisci fasce e periodi
 - Fasce orarie standard File 03: **11-16 / 16-19 / 19-24** (pranzo / pomeriggio-aperitivo / cena). Variante Dirigì: 11:30-15:30 / 15:30-18:30 / 18:30-23:30. ⛔ Regola RBR: **non modificare la struttura fasce/reparti del template — solo i valori**.
-- Reparti standard: **Pizzeria / Cucina / Sala** (adattare le etichette al locale: nei ristoranti Sala può includere bar/lavaggio come colonna separata).
+- Reparti standard: **Pizzeria / Cucina / Sala** (adattare le etichette al locale: nei ristoranti Sala può includere il lavaggio come colonna separata). I reparti sono specifici del singolo locale: si verificano caso per caso.
+- **Il reparto BAR non si ottimizza nei turni** nel ristorante classico senza addetti bar dedicati, anche se bevande e vini fatturano molto: resta a 0, fuori dalla tabella REPARTI e dagli scenari ATTUALE/OTTIMIZZATO. Non è un dato mancante né un'anomalia. Si analizza come gli altri reparti solo se: (1) il locale è un lounge/cocktail bar, dove il bar è il core business; (2) è un ristorante grande con bar aperto al pubblico e uno o più addetti fissi al bar. *(contributo di Leo Franco, 2026-09-04)*
 - Se il business è stagionale, dividi l'anno in **blocchi di ricavo omogeneo** e costruisci un CE per blocco (metodo Jacopo su Dirigì: bassa stagione a 2 fasce · spalla estate a 3 fasce · alta estate a 3 fasce con volumi 2×): turni stabili per blocco, senza assumere/licenziare di continuo.
 
 ### 2. Costruisci il CE per fascia (blocco ATTUALE)
