@@ -13,7 +13,7 @@ Le skill di ads generiche (`cla-ads-*`, `aia-ads-*`) sono ottime per audit, keyw
 > - **Keyword Google**: `aia-ads-keywords`, `cla-ads-google`
 > - **Funnel Meta**: `aia-ads-funnel`, `cla-ads-plan`
 > - **Budget/ROI**: `aia-ads-budget`, `cla-ads-budget`, `cla-ads-math`
-> - **Copy/creatività**: `aia-ads-copy`, `aia-ads-hooks`, `aia-ads-video`, `cla-ads-creative`, `cla-ads-create`
+> - **Copy/creatività**: `aia-ads-copy`, `aia-ads-hooks`, `aia-ads-video`, `cla-ads-creative`, `cla-ads-create`. Per locandine di eventi/offerte (brief al grafico, regole visive, Canva via connettore): `references/creativita-eventi-offerte.md`
 > - **Landing/tracciamento**: `cla-ads-landing`, `aia-ads-landing`, `cla-ads-attribution`
 >
 > Il compito di questa skill è **calarle sul ristorante**: sostituire i loro KPI di default col costo per prenotazione e aggiungere i vincoli RBR sotto.
