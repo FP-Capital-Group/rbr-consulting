@@ -2,7 +2,8 @@
 
 (contributo di Roberto Falcon — Mastermind e guida v1.0 — e Andrea Chirivì — piattaforma GHL, 12/10/2026)
 
-Richiamato da `checklist-master.md` sez. 2 e sez. 3.5.
+Richiamato da `checklist-master.md` sez. 2 e sez. 3.5. Quando si fanno: mosse 12 e 13 di
+`piano-marketing-clienti-rbr` (guida v2.1).
 
 ## Piattaforma
 Sondaggio nativo GHL, trigger «Sondaggio inviato», foglio Google scritto dal workflow. Si
@@ -10,7 +11,7 @@ riportano **parola per parola** i modelli RBR sotto (titolo, blocchi, scala, dom
 si cambiano solo colori e nome del locale, così i numeri restano confrontabili fra locali.
 Un'altra piattaforma (es. Cooperto) si propone prima di costruire, mai da soli.
 
-## Profilazione (mossa 3)
+## Profilazione (mossa 13, quando la lista arriva a 1.000 contatti, una volta sola)
 Le 8 domande standard (sostituiscono vecchie versioni a 6 domande, superate):
 1. Con chi vieni?
 2. Quante volte al mese vieni in un ristorante come questo?
@@ -23,9 +24,17 @@ Le 8 domande standard (sostituiscono vecchie versioni a 6 domande, superate):
 
 Si manda a tutta la lista con un regalo sulla prossima visita, con un richiamo dopo 4-5 giorni.
 
-## Soddisfazione (mossa 4)
-9 voci votate da 1 a 10, **una alla volta, mai a gruppi**. In coda tre domande non votate: come
-migliorare, come ci hai conosciuto, mese di nascita. Bonus di 5 € sulla visita dopo.
+## Soddisfazione (mossa 12)
+9 voci votate da 1 a 10, **una alla volta, mai a gruppi**: gentilezza, attenzione e cura,
+velocità, comfort, qualità del piatto, presentazione, porzione, varietà, rapporto
+qualità-prezzo. In coda, non votate: come possiamo migliorare, come ci hai conosciuto, CAP, mese
+di nascita. Nome, email e WhatsApp obbligatori. Buono di 5 € con codice sulla visita dopo; QR
+consegnato col conto, su tavolo, menu e scontrino.
+
+⚠️ **Nessun link a Google in questo sondaggio, nemmeno nella pagina finale.** Buono e richiesta di
+recensione nello stesso flusso sono un incentivo, vietato dalle regole Google (aprile 2026). La
+recensione si chiede in un messaggio separato, a tutti e senza alcun premio.
+*(contributo di Nicola, 27/11/2026)*
 
 ## Lettura
 Si contano le parole che si ripetono nelle risposte aperte, mai un riassunto a sensazione. Sotto

@@ -42,7 +42,7 @@ LC_ALL=C grep -aL 'href="http' audit/*.html     # chi non ha una via d'uscita
    DND in blocco su una lista si imposta con un **import CSV**. (contributo di
    Luciano Purpi e Andrea Chirivì, 2026-10-12)
 4. Indirizzo e telefono giusti (a Barresi il civico era sbagliato).
-5. Le foto mostrano persone che ci sono ancora (turnover alto: una squadra di due anni fa smentisce il testo).
+5. **Ogni email ha la sua foto in alto**, remind compresi, e le foto mostrano persone che ci sono ancora (turnover alto: una squadra di due anni fa smentisce il testo).
 6. Nessuna email o pagina linkata cita un dominio che il cliente non controlla più (quello storico
    di Barresi era stato ripreso da altri e riempito di spam: nominarlo trascina giù la reputazione del mittente).
 7. La lingua è quella del destinatario (un ramo "turisti" in italiano non serve a niente).
@@ -103,6 +103,11 @@ mappa il percorso alla campagna e inietta la nota nel widget di prenotazione. La
 in sala CON LA NOTA GIÀ SCRITTA ("Tartare in omaggio"): il cliente non esibisce niente, lo staff non
 discute, i riscatti si contano dal gestionale senza integrazioni. Salva sempre una copia dello
 snippet prima di toccarlo: è l'unico punto da cui passa tutto il tracciamento del locale.
+⚠️ Se la nota è visibile al cliente nel riepilogo della prenotazione, non scriverci cose di servizio.
+
+Già che sei nel sito guarda il **robots.txt**: se blocca `/wp-admin/` senza l'eccezione
+`Allow: /wp-admin/admin-ajax.php`, molti widget e tracciamenti risultano non caricabili ai crawler.
+*(contributo di Luciano Purpi, 2026-10-18)*
 
 ## È pronto quando
 

@@ -1,6 +1,15 @@
 ---
 name: ottimizzazione-tavoli-resmio
-description: Riorganizza l'assegnazione dei tavoli di una serata su Resmio per liberare capacità reale — ricompatta le prenotazioni già prese, sblocca le fasce che il sistema dà per esaurite e tiene sgombri i tavoli giusti per i walk-in. Usa questa skill quando l'utente manda un link alla timeline o al piano sala di Resmio, chiede di analizzare o ottimizzare l'organizzazione dei tavoli di stasera o di una data, dice che una fascia oraria non dà disponibilità o che un gruppo non entra, chiede dove incastrare una prenotazione, parla di combinazioni o accostamenti di tavoli, di walk-in, di coperti persi, di turni e rotazione dei tavoli, oppure nomina un locale cliente insieme a Resmio, timeline, piano sala, prenotazioni serali. Vale anche quando la richiesta sembra piccola ("mi trovi un tavolo per 10 alle 21?"): la risposta utile arriva quasi sempre da un riassetto, non da una ricerca.
+description: >-
+  Riorganizza l'assegnazione dei tavoli di una serata su Resmio per liberare capacità reale — ricompatta le
+  prenotazioni già prese, sblocca le fasce che il sistema dà per esaurite e tiene sgombri i tavoli giusti
+  per i walk-in. Usa questa skill quando l'utente manda un link alla timeline o al piano sala di Resmio,
+  chiede di analizzare o ottimizzare l'organizzazione dei tavoli di stasera o di una data, dice che una
+  fascia oraria non dà disponibilità o che un gruppo non entra, chiede dove incastrare una prenotazione,
+  parla di combinazioni o accostamenti di tavoli, di walk-in, di coperti persi, di turni e rotazione dei
+  tavoli, oppure nomina un locale cliente insieme a Resmio, timeline, piano sala, prenotazioni serali. Vale
+  anche quando la richiesta sembra piccola ("mi trovi un tavolo per 10 alle 21?"): la risposta utile arriva
+  quasi sempre da un riassetto, non da una ricerca.
 ---
 
 # Ottimizzazione dei tavoli su Resmio

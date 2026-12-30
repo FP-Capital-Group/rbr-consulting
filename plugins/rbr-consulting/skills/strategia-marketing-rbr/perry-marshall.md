@@ -155,8 +155,9 @@ Esempio pinseria senza glutine: l'interesse caldo non è «pinsa» ma «celiachi
 ## 8. Una fonte di traffico e un metodo di conversione, prima di tutto il resto
 
 Padroneggia una fonte e un metodo di conversione meglio del 95% dei concorrenti, poi aggiungi.
-Locale nuovo con poco budget: Google Ads ricerca locale + widget prenotazione, costo per
-prenotazione stabile per 60 giorni, solo dopo Meta. Coincide con il Core Four di Hormozi (prima il caldo, poi il freddo).
+Per Perry, su un locale nuovo: Google Ads ricerca locale + widget prenotazione, costo per
+prenotazione stabile per 60 giorni, poi la fonte successiva. In RBR quale fonte viene prima lo
+decide `piano-marketing-clienti-rbr` (§12): di Perry si tiene «una alla volta, finché è stabile». Coincide con il Core Four di Hormozi (prima il caldo, poi il freddo).
 
 ## 9. Copy ed email — far leggere la frase successiva
 
@@ -195,6 +196,7 @@ prenotazione stabile per 60 giorni, solo dopo Meta. Coincide con il Core Four di
 7. **CPC e casi dei video** [Certo]: altri anni e mercati, mai citati ai clienti come attesi.
 8. **Polarizzare** [Probabile]: nel messaggio e nell'offerta, non nel tono (`tono-rbr.md`).
 9. **Tagliare il menu** [Certo]: compatibile con `menu-engineering`, con la cautela dei clienti del 4%.
+10. **Ordine dei canali** [Certo]: Perry parte da Google Ads e poi Meta; l'ordine RBR è quello delle 15 mosse di `piano-marketing-clienti-rbr` (Google sul nome alla mossa 4, Meta alla 7, Google sulla categoria alla 8).
 
 ## 13. Diagnosi Perry Marshall in 10 domande (cliente nuovo o audit)
 

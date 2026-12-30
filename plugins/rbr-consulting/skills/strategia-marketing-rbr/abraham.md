@@ -15,8 +15,17 @@ quale moltiplicatore attacca:
 3. **Più frequenza di ritorno** — catenaria email, promo a ciclo (skill `campagna-locale`),
    eventi ricorrenti, fidelity.
 
-Effetto composto: +10% × +10% × +10% = +33,1%. Nella pratica RBR: si parte SEMPRE dal
-moltiplicatore più debole nei dati (CDG/KPI sheet), perché è quello con più leva.
+**Conti giusti** *(contributo di Luciano Purpi, 16/11/2026)*
+- Le leve si **moltiplicano**: +10% su tre = +33,1%; aggiungendo il margine come quarta, +46%;
+  con cinque, +61%. Il «+61% con 4 leve» che gira nei materiali è sbagliato.
+- I **canali** di acquisizione invece si **sommano** dentro la leva clienti: 8 canali da +8%
+  fanno +64% di clienti, che poi si moltiplica con scontrino e frequenza.
+- Vale solo **dove c'è posto**: il sabato pieno non cresce né in clienti né in visite. Si
+  calcola sui coperti veri, fascia per fascia.
+- Le leve si influenzano: chi arriva da un amico spende e torna di più, uno sconto
+  d'ingresso abbassa lo scontrino.
+- Si parte dal moltiplicatore più debole **fra quelli gratis e veloci** (dati CDG/KPI sheet).
+  La pubblicità a pagamento viene dopo, anche quando i clienti nuovi sono la leva più debole.
 
 ## Strategy of Preeminence
 
@@ -49,8 +58,8 @@ Ogni ristorante ha asset sottoutilizzati. Checklist da passare in ogni consulenz
   infrasettimanale da riempire, e una promo lì regala margine a chi verrebbe comunque: la
   leva va cercata altrove (scontrino medio, posti/giri non usati).
 - **TheFork e piattaforme a sconto**: si giudicano col margine di contribuzione
-  (fatturato − costi variabili, commissioni incluse) nei periodi acceso/spento, mai a
-  sensazione. Se il margine regge e copre i costi fissi, restano accese. Ogni ospite
+  (fatturato − costi variabili, commissioni incluse) e con le persone in più, mai a
+  sensazione né col test «spegniamolo e vediamo» (`thefork-locale`). Se il margine regge e copre i costi fissi, restano accese. Ogni ospite
   TheFork va portato nel CRM (QR fidelity al tavolo): il vantaggio della prenotazione
   diretta deve valere almeno quanto quello del portale, usato solo come riaggancio, non
   su chi torna già da solo.
@@ -61,12 +70,12 @@ Ogni ristorante ha asset sottoutilizzati. Checklist da passare in ogni consulenz
   persona ad aziende/associazioni/circoli.
 - **Partnership locali** (host beneficiary): palestre, cinema, uffici, hotel vicini —
   il loro pubblico diventa tuo con un'offerta dedicata, costo di acquisizione ≈ 0.
-- **Referral sistematico**: il passaparola non si spera, si progetta ("porta un amico
-  che non è mai stato qui → per lui X, per te Y").
+- **Referral sistematico**: il passaparola non si spera, si progetta. Biglietto fisico da
+  passare, premio a chi segnala **solo quando l'invitato si presenta**, tracciamento di chi
+  segnala. Premiare tutti e due fra persone vicine va deciso, non dato per scontato.
 
-*(contributo di Andrea Chirivì, 2026-10-12; "TheFork" anche di Roberto Falcon e Mastermind
-settembre 2026 — le fasce di sconto e i limiti ai giorni specifici sono ancora in
-discussione nel team, non integrati qui)*
+*(contributo di Andrea Chirivì, 2026-10-12; "TheFork" anche di Roberto Falcon — sconti per
+fase in `piano-marketing-clienti-rbr`, mossa 1; referral: Luciano Purpi, 16/11/2026)*
 
 ## Domande di diagnosi Abraham-style (da usare nelle consulenze)
 
@@ -74,3 +83,42 @@ discussione nel team, non integrati qui)*
 2. Cosa succede a un cliente dopo la prima visita? (Se la risposta è "niente" → catenaria.)
 3. Chi ha già la fiducia del pubblico che vogliamo? (partnership)
 4. Quale asset esistente è fermo? (lista, spazi, orari, competenze dello chef)
+
+## Altre tecniche da usare al ristorante
+
+- **Prova prima dell'impegno, a prezzo più alto** (nel suo caso 750 $ con la prova battono
+  600 $ prendere o lasciare). Banchetti e matrimoni: prova del menu, tre referenze da
+  chiamare, caparra restituibile, qualche punto in più a persona. Si misura il margine totale.
+- **Specializzare i ruoli**: si misura il migliore per ogni fase. Se fa +20% si copia il suo
+  modo; se fa 5-10 volte tanto lo si mette solo lì (chi vende 5 volte le bottiglie diventa il
+  riferimento del vino).
+- **Domanda d'ingresso al telefono**: «cosa vi ha portati da noi?» al posto di «posso
+  aiutarvi?». Dà la fonte e il bisogno. Si prova a turni alterni.
+- **La cifra come la pensa il cliente**: «per bloccare il sabato in 12 bastano 10 € a testa»,
+  non «caparra del 30%».
+- **Una tantum o ricorrente**: riattivare un database fermo è un picco che capita una volta;
+  upsell e telefonate convertite si ripetono. Nelle proiezioni vanno su righe separate.
+- **Rischio tolto nei tre momenti**: prima, durante e dopo la cena, sul timore vero di quel
+  cliente.
+- **Prova a numero chiuso per i clienti passati** (raccontata da Tony Robbins, non misurata da
+  noi): lettera, prova a spese nostre senza obbligo, pochi posti, risposta entro 48 ore, un
+  10% di lista tenuto fuori come controllo.
+
+**Audit dei dieci errori**: non testare · pubblicità d'immagine senza codice né invito · non
+differenziarsi · niente vendita dopo la prima · non conoscere i clienti · scontare invece di
+educare · rendere difficile comprare · non dire il perché · fermare ciò che funziona · nessuna
+nicchia.
+
+## Fonti: cosa vale e cosa non è suo
+
+- Più utili: *Becoming an Exponential Entrepreneur* (bozza v1) e *Il farmaco miracoloso*
+  (referral, 23 tecniche). *Levers* è in gran parte ripetizione. *Profitto Polymath* riporta
+  casi che il libro stesso dichiara inventati: non si citano. *Crescita esponenziale azienda*
+  è un opuscolo per vendere una call. Sul canale YouTube molti video sono ritagli delle stesse
+  lezioni.
+- Il menu engineering stelle/cavalli/rompicapi/cani è di **Kasavana-Smith** (1982).
+- Nel playbook RBR «Diventare un Ristoratore Esponenziale» l'appendice operativa (97 aree,
+  matrice, piano 90 giorni) è materiale **nostro**, non di Abraham: si presenta così. Due punti
+  di margine su 10 milioni sono 200.000 €, non 250.000.
+
+*(contributo di Luciano Purpi, 16/11/2026)*

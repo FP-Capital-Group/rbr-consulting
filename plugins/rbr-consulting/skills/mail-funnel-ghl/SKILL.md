@@ -1,6 +1,11 @@
 ---
 name: mail-funnel-ghl
-description: Crea in batch i template email del funnel catenaria su GoHighLevel via API (GHL v3, PIT + location ID) partendo dal PDF delle mail — shell HTML riutilizzabile, CTA per tipo mail, mail coupon post-form, test singolo prima del batch, verifica finale. Usa quando l'utente vuole caricare/creare le mail del funnel su GHL, replicare il lavoro Cipriano su un nuovo cliente, o creare template email GHL in massa. NB: le automazioni/workflow GHL non si creano via API — solo i template.
+description: >-
+  Crea in batch i template email del funnel catenaria su GoHighLevel via API (GHL v3, PIT + location ID)
+  partendo dal PDF delle mail — shell HTML riutilizzabile, CTA per tipo mail, mail coupon post-form, test
+  singolo prima del batch, verifica finale. Usa quando l'utente vuole caricare/creare le mail del funnel su
+  GHL, replicare il lavoro Cipriano su un nuovo cliente, o creare template email GHL in massa. NB: le
+  automazioni/workflow GHL non si creano via API — solo i template.
 ---
 
 # Playbook: creazione template email funnel su GoHighLevel (GHL)
@@ -54,6 +59,8 @@ per ogni promo** — è uno step standard della procedura, non va richiesto ogni
 5. **Costruire uno "shell" HTML riutilizzabile**: tenere intatte le sezioni fisse
    (logo, foto generiche, footer con indirizzo), sostituire con placeholder il blocco
    di testo del corpo e il bottone CTA (`__BODY_HTML__`, `__CTA_HREF__`, `__CTA_TEXT__`).
+   La **foto in alto c'è in ogni mail**, remind compresi: se il template base non ce l'ha, si aggiunge
+   allo shell (regola in `funnel-email-crm`). *(contributo di Nicola Marra, 2026-11-14)*
 6. **Regola CTA per tipo mail**:
    - Posizionamento → bottone "Prenota il tuo tavolo" (link di prenotazione esistente).
    - Promo / Remind → bottone "Scarica il coupon" (link form/landing specifico di quella promo).
@@ -141,8 +148,8 @@ Body creazione minimo:
   non presidiata** (task programmato, `/loop`, script lasciato girare): un caso
   reale ha generato un loop da 575 messaggi.
   Trappole del builder (scheda visibile, canvas, condizioni e rami, editor HTML,
-  tendine, attesa ricorrente, campi personalizzati, copia propria del nodo Email,
-  backend interno): `references/builder-ghl.md`.
+  tendine, attesa ricorrente, rientro, webhook, campi personalizzati, copia propria
+  del nodo Email, backend interno): `references/builder-ghl.md`.
 - Mai riusare grafiche/coupon specifici di una promo per altre senza verificarne il
   contenuto reale (rischio di mostrare un'offerta sbagliata a un cliente finale).
 - Attenzione ai comandi distruttivi in sequenza (es. DELETE su più id in un unico blocco

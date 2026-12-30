@@ -33,7 +33,17 @@ legge i blocchi, modifica, traduce e verifica.
 
 (contributo di Andrea Chirivì, 12/10/2026)
 
+## Sito gestito da un'agenzia, senza accessi
+La regia resta nostra, la produzione è dell'agenzia. (contributo di Andrea Chirivì, 07/12/2026)
+1. Audit da fuori: title, description, Tag Manager, Pixel, menu scritto in pagina, telefono cliccabile.
+2. Elenco numerato per l'agenzia, una voce per riga: SEO, Tag Manager, Pixel, scritte da togliere, colori.
+3. Il consulente lo manda **dopo il sì del titolare**.
+4. Alla consegna si ricontrolla ogni voce sul sito e si segna fatta o no.
+5. Se il sito non si può toccare, si chiede almeno **una pagina dedicata** alle nostre proposte, da usare come landing.
+
 ## Procedura
+0. **Tag Manager e Pixel si guardano per primi**, prima di qualsiasi campagna →
+   `sito-landing-ristorante/references/pagine-form-tracciamento.md` A6.
 1. **Leggi prima di scrivere**: design system del tema, pagine esistenti, template di header/footer,
    pattern già pronti (galleria, fisarmonica, card) — usare quelli invece di scrivere HTML nuovo. Prima
    di creare pop-up, snippet o pagine nuove, tre chiamate obbligatorie: snippet attivi
@@ -51,8 +61,8 @@ legge i blocchi, modifica, traduce e verifica.
    (scegli locale → Deliveroo/Glovo). Con `<details name="gruppo">` se ne apre uno solo alla volta.
    Header: «Ordina» (outline) + «Prenota» (pieno). Via carrello/account/preferiti se il sito non vende online.
 4. **Pagine SEO**: una per sede (`/locali/<via>/`: H1, info, mappa, foto, FAQ, link incrociati) + una per
-   il piatto firma (`/tacos-de-birria-firenze/`), tutte tradotte EN/ES. Title della home con la
-   categoria + il piatto («Ristorante messicano a Firenze: tacos de birria»). Link interni dalla home.
+   il piatto firma (`/tacos-de-birria-firenze/`), tutte tradotte EN/ES. Title con la formula
+   unica di `seo-local-ristorante` §2. Link interni dalla home.
    Se più pagine condividono un foglio sorgente e nascono da script (es. pagine ricorrenti, `/eventi/`
    da un file dati): vedi `references/trappole-wordpress.md`, sezione «Pagine generate da script».
    Il lato tecnico del blog (copertine, autore, paginazione) è nella stessa reference, sezione «Blog»
@@ -125,4 +135,6 @@ sia nei contenuti sia nei template. Soluzione verificata:
 - [ ] Crawl link 0 rotti (voci di menu, redirect e `tel:` controllati), mobile ok, widget ok con cookie rifiutati
 - [ ] Cache di pagina svuotata dopo ogni modifica lato server e verificata senza query string
 - [ ] Ogni modulo che scrive nel CRM collaudato dalla pagina vera fino al contatto creato in GHL
+- [ ] Tag Manager e Pixel controllati (ID del cliente, un solo contenitore, tag dopo il consenso) ed esito scritto nella scheda cliente
+- [ ] Menu scritto in pagina, nessun link al PDF
 - [ ] Memoria cliente aggiornata con id pagine, URL widget e cosa resta allo sviluppatore

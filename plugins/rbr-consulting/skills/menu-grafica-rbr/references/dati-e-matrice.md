@@ -30,10 +30,15 @@ La carta invernale si costruisce sulla matrice invernale.
 - Piatti senza ricetta: stima per analogia, marcata "stima" / "STIMA RBR".
 - Controlla le unità sul listino (bar Cartabianca usava articoli da ristorante: cotto 11,26 vs 7,94).
 - **Margine = prezzo/1,1 − FC** (IVA esclusa su entrambi). Coperto/servizio fuori dal food cost.
+- **Due colonne di prezzo**: listino di cassa per matrice, carta e aumenti; incassato medio (valore ÷ pezzi)
+  per il food cost reale e il margine dei piatti molto scontati.
+- **Sfrido = maggiorazione sul peso netto**: costo riga = peso/1000 × prezzo × (1 + D/100). Se hai lo scarto
+  sul lordo `s`, converti: `D = s/(1−s)` (20% di scarto → D 25). I valori di `plan.py` sono già D.
 - Split food/drink: il drink cost può superare il food cost (bibite 33 cl, birre in bottiglia).
 
 ## Matrice (per categoria)
-- Soglia popolarità = `Q/n × 0,7` (70% della media pezzi); soglia margine = media pesata sui pezzi.
+- **Standard RBR**: soglia popolarità = `Q/n × 0,7` (70% della media pezzi); soglia margine = media pesata sui
+  pezzi. Non si usano le mediane.
 - Soglie solo sui piatti in carta della stagione; fuori carta/estivi classificati ma non spostano le soglie.
 - Prezzo dei fuori carta = prezzo medio di cassa arrotondato a 0,5.
 - Script: `scripts/matrici.py` → `matrici.json`. Classi interne STAR/PLOWHORSE/PUZZLE/DOG; **al cliente in

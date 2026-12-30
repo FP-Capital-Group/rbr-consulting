@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RBR – Moduli ristorante
  * Description:       Moduli del sito (prenotazione, evento, contatto, novità/club) che scrivono il contatto DIRETTAMENTE nel CRM GoHighLevel del ristorante, con tag e nota. Nessun server esterno: tutto gira su questo WordPress. Se il CRM non risponde arriva una email di riserva e l'invio resta salvato in bacheca (Moduli → Invii). Uso: blocco «Shortcode» con [rbr_modulo tipo="prenotazione"].
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Restaurant Business Revolution
@@ -138,7 +138,7 @@ add_shortcode(
 			if ( 'prenotazione' === $tipo ) {
 				$o = '';
 				foreach ( rbrm_righe( 'orari' ) as $h ) {
-					$o .= '<option>' . esc_html( $h ) . '</option>';
+					$o .= '<option value="' . esc_attr( $h ) . '">' . esc_html( $h ) . '</option>'; // value fisso: il traduttore del browser cambia il testo («19:30» → «7:30 PM»)
 				}
 				$f[] = $c( 'ora', rbrm_t( 'Ora', 'Time' ), '<select name="ora" required>' . $o . '</select>' );
 			}
@@ -180,7 +180,7 @@ add_shortcode(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_register_script( 'rbr-moduli', false, array(), '1.0.0', array( 'in_footer' => true ) );
+		wp_register_script( 'rbr-moduli', false, array(), '1.0.1', array( 'in_footer' => true ) );
 		wp_add_inline_script(
 			'rbr-moduli',
 			'window.rbrModuli=' . wp_json_encode(
@@ -192,7 +192,7 @@ add_action(
 				)
 			) . ';' . file_get_contents( __DIR__ . '/rbr-moduli.js' ) // phpcs:ignore WordPress.WP.AlternativeFunctions
 		);
-		wp_register_style( 'rbr-moduli', false, array(), '1.0.0' );
+		wp_register_style( 'rbr-moduli', false, array(), '1.0.1' );
 		wp_add_inline_style(
 			'rbr-moduli',
 			'.rbrm-form{display:grid;gap:12px;max-width:640px}.rbrm-campo{margin:0}.rbrm-campo label{display:grid;gap:6px;font-weight:600}'

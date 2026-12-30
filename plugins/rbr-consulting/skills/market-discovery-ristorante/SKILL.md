@@ -54,9 +54,9 @@ Definisci il **raggio reale di attrazione** del locale (o del punto candidato):
   fisico fra il polo e il locale — un polo a 100-200 m può non portare quasi nessuno se nel mezzo c'è
   un ostacolo anche piccolo.
 
-Output del passo: mappa mentale del bacino con 2-4 **segmenti cliente della zona** (es. "coppie 30-45 del quartiere", "impiegati pranzo feriale", "turisti EN mag-set") e peso stimato di ciascuno. **Se il locale esiste già**, prima del posizionamento lancia un sondaggio di 6 domande ai clienti veri (con chi vieni, quante volte al mese, spesa a persona, come ci hai conosciuto, cosa apprezzi, cosa ti farebbe tornare — montato su GHL): le risposte pesano i segmenti reali invece di una stima "a sensazione" del titolare, e le domande aperte alimentano il filtro CLIENTE del passo 4.
+Output del passo: mappa mentale del bacino con 2-4 **segmenti cliente della zona** (es. "coppie 30-45 del quartiere", "impiegati pranzo feriale", "turisti EN mag-set") e peso stimato di ciascuno. **Se il locale esiste già**, i segmenti si pesano sui clienti veri e non a sensazione del titolare: si leggono e si **contano** le recensioni Google e TheFork degli ultimi 12 mesi (piatti, tipo di cucina, luogo, persone), che alimentano il filtro CLIENTE del passo 4. Il sondaggio di profilazione non è un prerequisito del posizionamento: si fa quando la lista arriva a 1.000 contatti (mossa 13 di `piano-marketing-clienti-rbr`, otto domande in `checklist-marketing-rbr/references/sondaggi-standard.md`). Se le risposte ci sono già, si usano.
 
-(contributo di Andrea Chirivì, 12/10/2026; sondaggio 6 domande da Roberto Falcon, Mastermind RBR settembre 2026)
+(contributo di Andrea Chirivì, 12/10/2026; ordine aggiornato alla guida v2.1 di Roberto Falcon)
 
 ### 2. Domanda: cosa cerca la gente della zona
 - **Keyword local**: "ristorante/pizzeria/<cucina> + <città/quartiere>", "migliore <piatto> a <città>", "<piatto> vicino a me", varianti EN se c'è componente turistica ("best pizza in <city>"). Volumi da keyword planner (via MCP Google Ads) o Google Trends; se stimati, dichiaralo con ⚠️.
@@ -92,10 +92,10 @@ Costruisci la **matrice categoria × zona**: righe = categorie/specializzazioni 
 
 - Cerca le celle **vuote o presidiate male**: categoria con domanda (passo 2) ma senza un "numero 1" riconoscibile → lì il cliente può essere primo.
 - **Matematica della nicchia** (validazione): la nicchia scelta deve reggere i numeri. Stima: bacino × % segmento interessato × frequenza plausibile × scontrino di zona → confronta col fatturato che il locale deve fare (coperti × servizi). Una nicchia "libera" ma da 50 coperti/mese non è un posizionamento, è un hobby. Se la nicchia è stretta, verifica che sia il **cavallo di battaglia** di un locale che serve anche il resto, non l'unico prodotto. **Per una tribù** (celiaci, vegani, famiglie con bimbi) la domanda si conta in persone, non in ricerche: il volume della keyword di nicchia dice quale canale usare, non se la nicchia esiste. Prima di scartarla per poche ricerche guarda i filtri delle directory di categoria (es. quanti locali compaiono nel filtro "senza glutine" di TripAdvisor della zona, e se il cliente c'è) e le community di settore.
-- Il posizionamento candidato deve superare **i tre filtri e le quattro regole**, non bastano due su tre.
+- Il posizionamento candidato deve superare **le quattro regole** (guida v2.1, mossa 3: se ne salta una, non regge). I **tre filtri** servono prima, a scegliere i candidati dai dati del locale.
   **I TRE FILTRI**: (1) VENDUTO — fra le prime categorie per quantità nella matrice di
   `menu-engineering`; (2) MARGINE — in euro per porzione sopra la media del menu, mai in % di food
-  cost; (3) CLIENTE — la cosa più citata nelle risposte aperte dei sondaggi e nelle recensioni. I
+  cost; (3) CLIENTE — la cosa più citata nelle recensioni (e nei sondaggi, se ci sono). I
   PUZZLE (margine alto, venduto basso) sono candidati di "serie B": prima si spingono, poi si guarda se
   il venduto sale. Se nessun candidato passa tutti e tre, il locale non ha un posizionamento ma un
   elenco di piatti: il lavoro diventa accorciare il menu (→ `menu-engineering`), non scrivere la frase.
@@ -126,7 +126,7 @@ Costruisci la **matrice categoria × zona**: righe = categorie/specializzazioni 
   gratuita.
 
 (contributo di Andrea Chirivì, 12/10/2026; i tre filtri e le quattro regole sono di Roberto Falcon,
-Piano Marketing RBR v1.0)
+aggiornati alla guida v2.1)
 
 ### 5. Sintesi: la scheda market discovery (1 pagina)
 Produci la **scheda market discovery** — 1 pagina, questa struttura fissa:
@@ -134,7 +134,7 @@ Produci la **scheda market discovery** — 1 pagina, questa struttura fissa:
 1. **Bacino** — raggio, segmenti cliente con peso, stagionalità (3 righe)
 2. **Posizionamento raccomandato** — LA frase (formato Merenda) + 2 alternative scartate e perché
 3. **3 angoli di attacco** — i 3 difetti/gap di zona più sfruttabili, ognuno agganciato a un moltiplicatore Abraham (più clienti / scontrino / frequenza)
-4. **Pricing di zona** — fascia dei competitor + dove si colloca il cliente (mai "il più economico": il prezzo segue il posizionamento). Questo pricing passa a `menu-engineering` e `carta-menu-rbr`: ogni ritocco di prezzo dei menu fissi del cliente si riconcilia col mercato di zona, non solo coi costi — si confronta col mercato PRIMA di proporre; se il consulente decide diversamente, il rischio si annota e non si ripropone.
+4. **Pricing di zona** — fascia dei competitor + dove si colloca il cliente (mai "il più economico": il prezzo segue il posizionamento). Questo pricing passa a `menu-engineering` e `menu-grafica-rbr`: ogni ritocco di prezzo dei menu fissi del cliente si riconcilia col mercato di zona, non solo coi costi — si confronta col mercato PRIMA di proporre; se il consulente decide diversamente, il rischio si annota e non si ripropone.
 5. **Canali prioritari** — dove sta l'attenzione del bacino (Google local, Meta, delivery, GBP, partnership host-beneficiary con poli del passo 1) in ordine di leva. Se la nicchia è stretta, separa i canali di massa (motore) da quelli di tribù (cavallo di battaglia) — vedi passo 4.
 6. **Fonti** — elenco numerato URL + data rilevazione
 

@@ -1,6 +1,12 @@
 ---
 name: contribuisci-conoscenza
-description: Condivide col team RBR quello che questo Claude ha imparato — nuove procedure, fix, trucchi, pattern sui clienti — scrivendolo nello Sheet "RBR - Contributi conoscenza" (senza chiavi: funziona appena installato il plugin). Marco li legge ogni settimana e decide cosa entra nel plugin di tutti. Usa quando l'utente dice "condividi quello che ho imparato", "salva questa procedura per il team", "questo va nel cervello comune", quando risolvi qualcosa di non documentato nelle skill, e SEMPRE PRIMA di aggiornare il plugin a una nuova versione (per non perdere gli apprendimenti locali).
+description: >-
+  Condivide col team RBR quello che questo Claude ha imparato — nuove procedure, fix, trucchi, pattern sui
+  clienti — scrivendolo nello Sheet "RBR - Contributi conoscenza" (senza chiavi: funziona appena installato
+  il plugin). Marco li legge ogni settimana e decide cosa entra nel plugin di tutti. Usa quando l'utente
+  dice "condividi quello che ho imparato", "salva questa procedura per il team", "questo va nel cervello
+  comune", quando risolvi qualcosa di non documentato nelle skill, e SEMPRE PRIMA di aggiornare il plugin a
+  una nuova versione (per non perdere gli apprendimenti locali).
 ---
 
 # Contribuisci conoscenza (il cervello condiviso RBR)
@@ -33,8 +39,10 @@ contributi; Marco li legge ogni settimana e decide cosa entra nel plugin di tutt
    (nessuna chiave sul Mac, nessuna libreria da installare; funziona anche senza /rbr-setup
    e su Windows). Se il webhook non risponde prova il service account, altrimenti salva un
    backup locale e lo dice.
+   In alternativa il consulente può mettere il file (Word, .md, .zip di una skill) nella sua cartella
+   Drive «Skill <Nome>»: il lunedì entra nella stessa coda. Una strada sola per contributo, non due.
 4. **Conferma** all'utente: ✅ contributo inviato, verrà integrato nel plugin col
-   prossima lettura settimanale di Marco (che riceve il digest su Telegram).
+   prossima lettura settimanale di Marco. L'esito (entrato, in attesa, scartato) arriva nella Conoscenza live.
 
 ## Regole
 

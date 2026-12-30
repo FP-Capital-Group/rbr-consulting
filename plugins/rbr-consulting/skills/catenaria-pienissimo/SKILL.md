@@ -1,6 +1,6 @@
 ---
 name: catenaria-pienissimo
-description: Costruisce una catenaria email completa (funnel posizionamento + promo + remind) nel backoffice Pienissimo Pro, creando promozioni, tag e i nodi del workflow via API. Usa questa skill ogni volta che l'utente parla di catenaria, workflow o funnel email su Pienissimo, deve caricare in piattaforma un file di mail già scritte, chiede di creare promozioni o coupon su Pienissimo, o nomina un locale cliente insieme a Pienissimo — anche se non dice esplicitamente "catenaria". Vale anche per "promo vecchie", "spegnere/pulire le promozioni su Pienissimo", "account Pienissimo ereditato".
+description: Costruisce una catenaria email completa (funnel posizionamento + promo + remind) nel backoffice Pienissimo Pro, creando promozioni, tag e i nodi del workflow via API. Usa questa skill ogni volta che l'utente parla di catenaria, workflow o funnel email su Pienissimo, deve caricare in piattaforma un file di mail già scritte, chiede di creare promozioni o coupon su Pienissimo, o nomina un locale cliente insieme a Pienissimo — anche se non dice esplicitamente "catenaria". Vale anche per "promo vecchie", "spegnere/pulire le promozioni su Pienissimo", "account Pienissimo ereditato", "importa i contatti su Pienissimo", "l'import non ha messo i tag".
 ---
 
 # Catenaria su Pienissimo Pro
@@ -72,5 +72,8 @@ funnel dopo che hai sistemato solo l'inizio.
   "marketing" dal numero WhatsApp: spegne tutto il marketing WA → `playbook.md` §10 (contributo di
   Andrea, 10/09/2026). Per questo, su una catenaria con coupon, l'impostazione di default è
   PR1/PR2/PR3 = E-mail.
+- **Importare una lista di contatti** (prima di mettere il tag di ingresso): l'import **ignora i tag**,
+  può **spegnere i consensi** di chi è già cliente e si blocca senza errori sulle date →
+  `playbook.md` §13 (contributi di Leo Franco, 02/12/2026).
 - **Account ereditato da una gestione precedente**: prima di costruire, censisci e valuta se
   spegnere promo e catenarie già attive → `playbook.md` §11 (contributo di Andrea, 12/10/2026).

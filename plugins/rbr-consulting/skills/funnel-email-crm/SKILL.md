@@ -1,6 +1,6 @@
 ---
 name: funnel-email-crm
-description: Genera il PDF (e il .txt gemello) del funnel email CRM (catenaria) per un cliente ristorante/pizzeria — 57 mail (posizionamento + 5 promo + 30 remind), la variante a tre binari, la variante breve "catenaria alla lista esistente → fidelity" e la newsletter settimanale di racconto, tutte sulla regola della promessa d'oro (apre con la promessa, offerta solo in fondo). PDF ReportLab con pagina di riepilogo. Usa quando l'utente chiede di scrivere la catenaria, il funnel email, le mail CRM di un locale, "genera i testi catenaria", "catenaria alla lista", "riattiva la lista", "porta la lista nella fidelity", "newsletter", "mail settimanale alla lista". Il file prodotto è l'input delle skill mail-funnel-ghl (caricamento su GoHighLevel) e catenaria-pienissimo (caricamento su Pienissimo Pro).
+description: Genera il PDF (e il .txt gemello) del funnel email CRM (catenaria) per un cliente ristorante/pizzeria — 57 mail (posizionamento + 5 promo + 30 remind), la variante a tre binari, la variante breve "catenaria alla lista esistente → fidelity" e la newsletter settimanale di racconto, tutte sulla regola della promessa d'oro (apre con la promessa, offerta solo in fondo). PDF ReportLab con pagina di riepilogo. Usa quando l'utente chiede di scrivere la catenaria, il funnel email, le mail CRM di un locale, "genera i testi catenaria", "catenaria alla lista", "riattiva la lista", "porta la lista nella fidelity", "newsletter", "mail settimanale alla lista", "catenaria su Plateform". Il file prodotto è l'input delle skill mail-funnel-ghl (caricamento su GoHighLevel) e catenaria-pienissimo (caricamento su Pienissimo Pro).
 ---
 
 # Prompt: Genera il PDF del Funnel Email CRM per un cliente ristorante
@@ -116,6 +116,12 @@ I 10 controlli prima della consegna di ogni mail (se uno non passa, si riscrive)
 
 Un remind senza posizionamento è troppo scarno: con le 2 foto nel template la mail diventa quasi solo immagini, con rischio spam alto.
 
+**Ogni mail della catenaria ha la foto, anche i remind**: quella indicata nel brief, in alto, che
+faccia venire voglia di andare al locale domani stesso. Se la piattaforma sembra non accettare
+immagini prova l'HTML; se davvero non si può, fermati e chiedi, non consegnare mail senza foto.
+Su Plateform: `references/plateform-catenarie.md`, che spiega anche come reinviare una catena a chi
+l'ha persa perché era spenta. *(contributo di Nicola Marra, 2026-11-14)*
+
 **Foto nei remind: solo 1 immagine in alto (header). Nessuna foto nel body o in fondo.**
 Le mail di posizionamento e promo possono avere 2 foto se il testo è adeguato.
 Ratio testo/immagine bassa = penalità antispam.
@@ -150,15 +156,17 @@ RIAGGANCIO a chi si è fermato (l'unico con offerte). Regola: la promozione è u
 non viene, non un premio per chi viene. Tetti: max 3 gesti/anno a persona, di cui max 1 sconto;
 silenzio promozionale 90 giorni dalla visita; invio giovedì 11:30. Il testo automatico dice solo
 cose sempre vere (prodotti come repertorio, non come stock del giorno).
-Dettagli, freno anti-cliente-da-sconto e tempi del riaggancio: `references/tre-binari.md`
-(contributo di Luciano Purpi, 13/09/2026).
+Dettagli, freno anti-cliente-da-sconto e tempi del riaggancio: `references/tre-binari.md`. Testi già
+approvati da adattare (riaggancio, premio, condizioni): `references/testi-tre-binari.md`. Chi sta in
+quale stato e con che soglie: `segmentazione-rfm`, `references/sei-stati-ristorante.md`
+(contributi di Luciano Purpi, 13/09 e 18/10/2026).
 
 ---
 
-## VARIANTE BREVE: catenaria alla lista esistente → fidelity (mossa 8 di Roberto)
+## VARIANTE BREVE: catenaria alla lista esistente → fidelity (mosse 10 e 11)
 
 Da usare quando il locale ha una **lista ferma** (contatti senza automazioni attive) e la
-mossa scelta dal Piano Marketing RBR è la 8.
+il piano (`piano-marketing-clienti-rbr`, v2.1) è arrivato alla lista: mosse 10 e 11.
 
 - Prima si pulisce e si segmenta la lista: fonte, zona di residenza, ultima visita.
 - Una sola idea per messaggio, e ogni messaggio apre con la promessa:
@@ -177,7 +185,7 @@ mossa scelta dal Piano Marketing RBR è la 8.
 
 Trigger per riconoscere quando usarla: "catenaria alla lista", "riattiva la lista", "porta
 la lista nella fidelity".
-*(contributo di Roberto/RBR — Piano Marketing RBR v1.0, mossa 8, settembre 2026)*
+*(contributo di Roberto/RBR — Piano Marketing RBR, settembre 2026; numeri delle mosse aggiornati alla v2.1)*
 
 ---
 

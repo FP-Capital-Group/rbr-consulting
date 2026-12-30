@@ -3,8 +3,8 @@
 (contributo di Luciano Purpi, 13/09/2026 — corretto dallo stesso il 14/09/2026 sul flusso 01;
 regole su etichette e conti ereditati: contributo di Luciano Purpi, 13/09/2026)
 
-Nasce dal confronto fatto il 13/09/2026 sui tre conti più avanti dell'agenzia: Mister Pizza
-(`MF9NMKJn2givlRrTq3gw`), Barresi (`eFE9eUM30l0IVXim3xYn`), Noolas Pub (`KisUjQ6csrLVcYPIueLT`).
+Nasce dal confronto fatto il 13/09/2026 sui tre conti più avanti dell'agenzia: Mister Pizza,
+Barresi e Noolas Pub.
 La struttura è UGUALE su ogni locale: cambia il contenuto (offerta, testi, tempi), non la struttura.
 È la struttura target oltre lo Snapshot `RBR Blueprint v1` (che oggi porta 14 campi e 2 workflow):
 usala per completare un conto nuovo o riordinarne uno ereditato.
@@ -35,6 +35,7 @@ con un tag di lotto `recupero-<data>` → filtro per tag → azione di massa. L'
 ## I nove flussi standard
 
 Nomi uguali su ogni cliente, convenzione `<nn> · <nome> — <canale>`. Mai lasciare "New Workflow: 1788…".
+Prima di numerarne uno nuovo leggi il numero più alto in elenco (`avvio-e-collaudo-conto.md`).
 
 | # | Flusso | Note |
 |---|---|---|
@@ -189,7 +190,8 @@ part of this workflow" + If/Else sul tag `recensione-richiesta`.
 - Attesa 12 ore con finestra 10-20 su 7 giorni: il messaggio cade la mattina dopo.
 - Condizione lingua in OR: Phone contiene "+39" OPPURE Phone non contiene "+" (sul canvas il nodo
   mostra "contiene 39" senza il +: è solo l'etichetta, apri il nodo).
-- Template con rami attivi e timeout di 2 giorni. Undelivered → tag "non su whatsapp" → fine. Stop →
+- Template con rami attivi e timeout di 2 giorni. Undelivered → tag "non su whatsapp" → fine (⚠️ i
+  "Failed" non passano di qui e non finiscono in nessun ramo: vedi `whatsapp-ghl-locale/SKILL.md` §5). Stop →
   DND WhatsApp → fine. Time Out → attesa 60 giorni → toglie `recensione-richiesta` (lo sblocco sta
   SOLO sul Time Out).
 - Rientro ON: la guardia contro il doppio è la condizione in testa, e GHL salta comunque chi è ancora
@@ -240,7 +242,8 @@ end-to-end non è ancora verificato, vedi sotto)
 - **Visita:** `nprenotazionicliente`, `ncancellazionicliente`, `nnoshowscliente`, `data_ultima_presenza`,
   `numerodipersone`, giorno/orario prenotazione, `statoprenotazione`, `fonteresmio`
 - **Riscatto:** `coperti_riscatto`, `scontrino_riscatto`, `codicesconto`, `linkqr_offerta`
-- **Consenso:** `gdpr_email`, `gdpr_whatsapp`, `marketing_consent`, `privacy_policy`
+- **Consenso:** `gdpr_email`, `gdpr_whatsapp`, `marketing_consent`, `privacy_policy`. Uno per canale; la
+  casella del modulo deve scrivere davvero il campo (`whatsapp-ghl-locale`, `references/consenso-che-converte.md`)
 - **Persona:** `compleanno_gg_mm` (giorno e mese SENZA anno: l'anno quasi nessuno lo dà), `lingua`, `area`, `pv`
 - **Calcolato:** `stato_cliente`
 

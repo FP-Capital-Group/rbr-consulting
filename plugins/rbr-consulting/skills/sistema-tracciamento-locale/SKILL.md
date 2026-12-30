@@ -95,7 +95,8 @@ verificata su un dato vero.** Ogni volta che quest'ordine è stato invertito si 
 
 ### Fase C — La macchina dell'offerta
 
-- **C1** Modulo di cattura: nome, email, telefono. Niente altro
+- **C1** Modulo di cattura: nome, email, WhatsApp, CAP e data di nascita, più la casella del
+  consenso. Niente altro (guida v2.1, `piano-marketing-clienti-rbr` mossa 7)
 - **C2** **Un modulo di riscatto per offerta**, tutti duplicati dallo stesso originale
   (stessi campi, stesso aspetto): campi anagrafici precompilabili più **coperti** e
   **scontrino** obbligatori. In cassa il gesto resta uno — è il QR a sapere di quale
@@ -120,6 +121,10 @@ riletti nel CRM.
   dove c'è già coda
 - **D3** L'anagrafica esistente si **esclude** dal pubblico
 - **D4** Si giudica su persone entrate ed euro incassati
+
+**La conversione deve essere la visita, non il clic.** Come riportarla alle piattaforme quando
+il gestionale sta su un dominio di terzi (gettone opaco, consenso, ora vera, codice di test):
+`references/ponte-conversioni.md`.
 
 ## Regole che non si violano
 

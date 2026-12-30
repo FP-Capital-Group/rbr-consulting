@@ -6,7 +6,8 @@
 2. **Foto generate su ChatGPT partendo dalla foto VERA del piatto** (telefono/cucina), stesso piatto,
    stessi ingredienti, stessa porzione. Tutte nella stessa chat per avere lo stesso stile.
 3. Se manca: impagina senza foto, oppure illustrazione fine line monocolore. **Mai la foto di un altro
-   piatto, mai stock, mai riquadro "FOTO" in stampa.** Elenco "foto da fare" nella consegna.
+   piatto, mai stock, mai riquadro "FOTO" in stampa** (il segnaposto con cosa fotografare vive solo nelle
+   bozze). Elenco "foto da fare" nella consegna.
 
 ⚠️ I titolari diffidano delle foto AI "inventate" (Salvo a Luna Blu dopo la call 09/10; scottona
 Cartabianca bocciata finché non rifatta da foto vera; Giurgés: tolte tutte le ChatGPT il 07/10).

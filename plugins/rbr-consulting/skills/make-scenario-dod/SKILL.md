@@ -1,6 +1,13 @@
 ---
 name: make-scenario-dod
-description: Standard RBR per creare o modificare scenari Make — payload universale 8 campi, router unico RBR-Clienti con Data Store, pattern moduli (returnWrapped, onerror, ifempty), Definition of Done con test pre-deploy, e attivazione post-fix (dopo ogni PATCH blueprint: start + verifica isPaused=false E isinvalid=false). Usala quando il consulente dice "nuovo scenario Make", "modifica lo scenario", "aggiungi un canale al router", "collega il form del sito a Make", "PATCH del blueprint", "lo scenario non si attiva", "aggiungi un cliente/coupon al Data Store". Preferisci sempre i tool MCP mcp__make__* alle chiamate curl.
+description: >-
+  Standard RBR per creare o modificare scenari Make — payload universale 8 campi, router unico RBR-Clienti
+  con Data Store, pattern moduli (returnWrapped, onerror, ifempty), Definition of Done con test pre-deploy,
+  e attivazione post-fix (dopo ogni PATCH blueprint: start + verifica isPaused=false E isinvalid=false).
+  Usala quando il consulente dice "nuovo scenario Make", "modifica lo scenario", "aggiungi un canale al
+  router", "collega il form del sito a Make", "PATCH del blueprint", "lo scenario non si attiva", "aggiungi
+  un cliente/coupon al Data Store", "i lead non arrivano più al CRM". Preferisci sempre i tool MCP
+  mcp__make__* alle chiamate curl.
 ---
 
 # Scenari Make — standard RBR (Definition of Done)
@@ -67,6 +74,21 @@ Ogni canale non-Resmio (form sito, cassa POS, fidelity, landing, app) POSTa JSON
 - **Fallback dati persona**: `{{ifempty(3.data.X; 1.X)}}` (Resmio se c'è, altrimenti payload originale). E ogni riferimento a `3.data.X` va guardato sull'esistenza del booking (`if(1.id; 3.data.X; "")`) — un GET graceful che riceve HTML mette la stringa grezza in `.data` e inquina tutti i campi
 - **⚠️ `handleErrors: true` senza `onerror` è una bomba**: un singolo 4xx fa fallire l'esecuzione e Make disattiva+invalida lo scenario, accodando i webhook di TUTTI i clienti (incident 2026-07-12). Ogni modulo HTTP con handleErrors DEVE avere un handler onerror
 - **Error handling standard RBR (Sentinel V4)**: ogni modulo HTTP critico ha onerror = AddRecord in `rbr_error_log` (Data Store `131753`) + `builtin:Break` con retry=true, count=3, interval=5 min. Al 4° fallimento → DLQ permanente (intervento manuale). Vedi `suite/memory/rbr_error_sentinel.md`
+- **⚠️ Errori sui DATI: riprovare non serve, si salta e si registra** (contributo di Nicola Marra,
+  2026-11-07). Un contatto con dati sbagliati fa rispondere **400** al CRM o al gestionale e, senza
+  gestore, Make **disattiva lo scenario**: i lead successivi restano in coda e nessuno se ne accorge
+  (caso reale Meta Lead Ads → Plateform: fermo 30 ore, 42 lead in coda). Ogni modulo HTTP che
+  **scrive** nel CRM o nel gestionale del cliente ha quindi un gestore errori: tasto destro sul modulo
+  → Add error handler → **Skip** (ex Ignora) → Save, poi Save dello scenario. Skip da solo tiene vivo
+  lo scenario ma **perde quel contatto in silenzio**: dove c'è il Sentinel prima si registra in
+  `rbr_error_log`, altrimenti si guarda lo storico. Il Break con tentativi resta giusto per gli errori
+  temporanei (429, 5xx, rete).
+  - Proteggi i campi obbligatori: `last_name` =
+    `ifempty(join(slice(split(trim(nome_e_cognome); space); 1); space); -)`.
+  - Codici Plateform visti: 10102 cognome mancante; 10104 telefono non valido; 10106 cliente già
+    esistente (in realtà **aggiornato**, non è un errore).
+  - Alla riattivazione Make chiede cosa fare della coda: **Process old data**, mai Delete. Poi controlla
+    nello storico che non ricompaia "Deactivated".
 - **PATCH blueprint via API**: il campo `blueprint` va passato come **stringa JSON** (`json.dumps`), non oggetto raw
 - **Prima di ogni PATCH: backup del blueprint** in `data/make_backups/scenario_<id>_pre_<motivo>_<data>.json` (pattern consolidato in `suite/memory/make_scenarios.md`)
 
@@ -127,6 +149,7 @@ Se l'automazione scrive su sistemi vivi, prima di riattivarla vale il punto 7 de
 | `filterRoot.map is not a function` | Filter SearchRecord con sintassi non-array | Usa `[[{...}]]` |
 | `Validation failed for 1 parameter(s)` | Campo mandatory mancante nel mapper | `validate_module_configuration` per scoprirlo |
 | `Function 'and' not found!` | `and(x; y)` usato come funzione | if annidati |
+| Scenario "Deactivated" dopo un 400 del CRM, lead in coda | Un contatto con dati non validi e nessun gestore errori sul modulo che scrive | Skip sul modulo + `ifempty` sui campi obbligatori, poi Process old data |
 | Flow si ferma a 2-3 ops | Filter blocca il branch lineare | Router o handleErrors/ifempty |
 | `isinvalid: true` dopo update | Riferimenti mapper rotti o messages stale | Verifica `{{N.X}}` + pulisci designer.messages |
 | `Record is locked by the scenario` / esecuzione ferma a poche ops, bundle in DLQ | GetRecord+AddRecord sulla stessa key con eventi ravvicinati dello stesso record | Togli il Data Store se basta lo stato finale, altrimenti record separati |

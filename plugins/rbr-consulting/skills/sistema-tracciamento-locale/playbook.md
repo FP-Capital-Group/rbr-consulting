@@ -147,6 +147,16 @@ l'hostname. Vedi SKILL.md regola 3 per lo snippet che riscrive l'iframe su una p
    (`if(!u.searchParams.get('utm'))`), così un'etichetta messa a mano in un link di
    campagna sopravvive.
 
+**Su Plateform le UTM non arrivano sulla prenotazione** se il link punta alla pagina generica
+(`/welcome?utm_…`). Si usa **una Esperienza nascosta per ogni promo**: Gestione → Esperienze →
+tipologia Ricorrente con data di inizio e fine, «Sincronizza con disponibilità del locale» ON,
+Prenotabile ON, visibile in elenco e a calendario OFF, tipo Libera, minimo ospiti, condizioni di
+prenotazione compilate (obbligatorie). Poi gli **orari** giorno per giorno, con Copia/Incolla: la
+Duplica di un'esperienza **non** li copia, e in elenco compare un avviso. Da azioni → Link si
+prende l'URL diretto, che funziona anche se è nascosta: va nei pulsanti Prenota delle promozioni,
+nelle email e nel modulo Meta, con le UTM in coda. La prenotazione arriva col nome
+dell'esperienza, cioè della promo. *(contributo di Nicola Marra, 07/11/2026, fatto su un cliente)*
+
 ### B3 · L'evento di conversione
 
 Due livelli da non confondere:
@@ -195,7 +205,9 @@ negativi).**
 
 ### C1 · Modulo di cattura
 
-Nome, email, telefono. Nient'altro: ogni campo in più è gente che abbandona.
+Nome, email, WhatsApp, CAP e data di nascita, più la casella del consenso (guida v2.1, mossa 7).
+Il CAP dice chi abita vicino, la data di nascita alimenta il compleanno. Nient'altro: ogni campo
+in più è gente che abbandona.
 
 Se la campagna è su Meta, usa il **modulo istantaneo** dentro la piattaforma, tipo
 «intenzione più elevata» (aggiunge un passaggio di conferma: è il filtro contro i tocchi
@@ -512,7 +524,7 @@ avviene su un dominio del gestionale, quel dato non è mai stato visto: **27 rig
 0 riconosciute**, comprese quelle di persone che venivano davvero da Google Ads.
 
 Non è un errore di formato. Non riproporre questa strada senza aver prima risolto il punto
-di raccolta.
+di raccolta: si fa col gclid, portato fino al gestionale (`references/ponte-conversioni.md`).
 
 ⚠️ **E non pubblicare mai un file di hash su un URL aperto**: un SHA-256 di numero di
 telefono italiano si inverte con una rainbow table in pochi minuti.

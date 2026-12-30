@@ -52,8 +52,8 @@ Controlla: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/rbr_chiavi.py"`. Se dice «ch
 Come funziona: il plugin porta con sé le chiavi CIFRATE (`rbr-chiavi.enc`, AES-256); la passphrase sta
 solo nella **Competenza personale «rbr-chiavi»** del consulente. Il modo standard, uguale su Mac, Windows e cloud:
 1. Il consulente scarica `rbr-chiavi-skill.zip` dalla cartella Drive **"RBR - Chiavi consulenti"**
-   (Clienti RBR → Consulenti → Tutorial, Skill & Prompt; link: drive.google.com/drive/folders/1kaZwv-MZIVhfmuU807kw3T-BN4HiAhkN).
-   Se non ha accesso alla cartella → deve chiederlo a Marco.
+   (Clienti RBR → Consulenti → Tutorial, Skill & Prompt).
+   La cartella è riservata: se non ha accesso lo chiede a Marco. Mai condividere lo zip con un link pubblico.
 2. In Cowork: **Personalizza → Competenze → Aggiungi → carica lo zip**. Compare la competenza «rbr-chiavi».
 3. Chat nuova. Il plugin trova la passphrase in `~/.claude/skills/rbr-chiavi/` (Mac) o
    `~/mnt/.claude/skills/rbr-chiavi/` (Windows/cloud), decifra le chiavi e le installa da solo, a ogni

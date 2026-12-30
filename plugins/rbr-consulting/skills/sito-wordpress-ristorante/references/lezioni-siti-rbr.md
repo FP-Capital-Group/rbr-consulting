@@ -32,6 +32,10 @@ metodo su server di Marco — **metodo dismesso per i clienti**), Mister Pizza /
 - Fidelity/club: premi = regali, mai sconti. Niente leve «prezzo basso / porzioni XL / consegna gratis».
 - Niente disclaimer «sito dimostrativo», niente dati interni o numeri che il cliente non vuole pubblici.
 
+- Riconoscimenti: cerca conferma online, chiedi anno e livello. Un premio scaduto in home è una promessa falsa.
+- Offerta di una sola sede: guarda chi firma il listino prima di attribuirla a tutte (`multi-sede.md`).
+- Campi dei moduli: messaggio che nomina il campo sbagliato, bordo rosso, e il campo mai nascosto sotto la barra fissa.
+
 ## Prenotazioni
 - TheFork: widget **senza commissione** (TheFork Manager → Marketing → Widget → «Incorporalo nel sito»); le
   prenotazioni da thefork.it la pagano. Un widget per locale. Lo stesso URL va come link «preferito» nella
@@ -60,7 +64,10 @@ metodo su server di Marco — **metodo dismesso per i clienti**), Mister Pizza /
   sessione admin (dettagli in `sito-wordpress-cliente-mcp`).
 
 ## SEO
-- Pagina per ogni locale + pagina del piatto firma; title ≤ 60 caratteri (col suffisso!), una H1, FAQ.
+- Pagina per ogni locale + pagina del piatto firma; title con la formula di `seo-local-ristorante` §2, una H1, FAQ.
+- WordPress nuovo: la «Pagina di esempio» finisce nella sitemap (mettila in bozza); la Privacy è in bozza, quindi il link
+  nel footer dà 404 finché non la pubblichi; il logo rettangolare come icona del sito viene tagliato (quadrato 512 px).
+  (contributo di Leo Franco, 14-19/10/2026)
 - JSON-LD Organization + Restaurant (o Bakery/Cafe) per locale.
 - Noindex durante la costruzione e tolto al go-live: un noindex dimenticato ha tenuto fuori da Google la home di
   Red Mike per mesi. Landing promo/QR restano noindex.

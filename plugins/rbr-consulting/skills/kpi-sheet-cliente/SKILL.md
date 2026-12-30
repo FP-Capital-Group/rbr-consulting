@@ -15,7 +15,7 @@ Il **05 KPI Manager** è il file operativamente più importante: si aggiorna ogn
 - Controllo automatico del lunedì: PDF con incasso e coperti vs stessa settimana anno prima (Z su Z), personale %, sconti %, distanza dal pareggio, sulla settimana lun-dom appena chiusa.
 
 ## Prerequisiti
-- Dati riconciliati (skill `riconciliazione-dati-cliente`) se stai caricando un nuovo periodo.
+- Dati riconciliati (skill `riconciliazione-dati-cliente`) se stai caricando un nuovo periodo. Se la cassa è iPratico, tutto in modalità training (`estrai-dati-ipratico`, Passo 3): con training spento la settimana esce più bassa e non è confrontabile. *(contributo di Luciano Purpi, 2026-10-18)*
 - Accesso Drive: connettore OAuth di Marco per copiare + service account `rbr-bot@rbr-ai` (Editor sul file) per scrivere. Se manca l'accesso, chiedi a Marco.
 - Python con `openpyxl`. Token/credenziali dal `.env` o `shared/credentials/` — mai incollarli nel repo.
 - ID template `05 KPI Manager`: `1YFxdKPeJuer9I-Y_fc3NsvN8brHPvkZETERFleg3pjI` (in cartella `_TEMPLATE`). In alternativa clona un KPI cliente già pulito (es. `005 KPI Barresi`) e ripulisci i residui.

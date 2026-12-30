@@ -36,8 +36,9 @@ linea o famiglia di prodotti** (es. tre panini di una stessa selezione, ognuno c
 a un piatto singolo: così non cade quando un piatto esce di carta. Ogni nome, abbinamento e prezzo
 citato si legge dal menu vivo del cliente prima di scriverlo, mai da un'offerta di un altro locale.
 
-(contributo di Andrea Chirivì, 12/10/2026; metodo "da dove parte l'offerta" di Roberto Falcon, Piano
-Marketing RBR v1.0 — a chi mandarla resta da allineare col resto del plugin)
+(contributo di Andrea Chirivì, 12/10/2026; metodo "da dove parte l'offerta" di Roberto Falcon.
+Quale promo scegliere: `strategia-marketing-rbr/references/scrigno-promo.md`. A chi mandarla e quando:
+`piano-marketing-clienti-rbr` — ai nuovi con Meta, mossa 7; a tutta la lista una volta al mese, mossa 10)
 
 Fissa: tipo sconto (€, %, prodotto gratis), target (italiani / turisti EN / riattivazione / hotel…), canale (facebook-adv, google-adv, instagram, riattivazione, hotel). Genera un `code` **parlante**: a vista deve dire offerta + target (es. `10euroturistaeng1`, `BRO10EU`, `10eurosett2`). Formato libero ma chiaro, con due vincoli di cassa (contributo di Luciano Purpi, 2026-09-03): **niente trattini** (iPratico li mangia: `amico-portato` diventa `AMICOPORTATO`) e **una sola grafia** (iPratico distingue le maiuscole: `10wifiprenotazione` e `10WIFIPRENOTAZIONE` sono due codici diversi). Registra il `code` nello Sheet master — **è lui la chiave di tutta la catena**.
 

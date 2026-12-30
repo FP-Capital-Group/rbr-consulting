@@ -138,6 +138,7 @@ campi personalizzati: clic sul textbox "Search" del selettore → trova il
 `form_input` col nome del campo → clic sul risultato (hover + clic sul riferimento;
 il clic per coordinate spesso non salva) → rileggi sempre il `value` dopo. La voce
 `{{contact.id}}` è "ID" in fondo al ramo Contact. I campi creati dopo l'apertura
-della pagina non compaiono: ricarica. Il selettore tipo campo / lingua **non prende
+della pagina non compaiono, nemmeno cercandoli: serve ricaricare e si perde il template in corso.
+Ordine giusto: **prima i campi, poi il template** (contributo di Luciano Purpi, 2026-10-17). Il selettore tipo campo / lingua **non prende
 Invio**: si clicca l'opzione (diverso dalle tendine dei workflow, dove clic poi
 Invio funziona — vedi SKILL.md "Trappole d'ambiente").

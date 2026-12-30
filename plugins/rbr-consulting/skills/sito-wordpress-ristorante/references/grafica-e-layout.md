@@ -45,7 +45,10 @@ Il sito deve sembrare **il locale**, non un template: colori, logo, foto e parol
 - Card: angoli 6 px, foto in alto, titolo, 1 riga, link/bottone. Foto con angoli 16 px.
 - Foto: originali ≥ 1600 px, caricate in webp (~1600 px lato lungo, qualità ~78); copertine solo con foto ≥ 1200 px;
   card ≥ 400 px. Alt descrittivo IT/EN. Mai foto con persone riconoscibili senza consenso (es. foto di clienti prese da
-  Google: vietate).
+  Google: vietate). Volti: `object-position` per non tagliare le teste.
+- Foto del titolare scontornata (persona + piatto in mano), su Mac senza programmi: script Swift con Vision
+  (`VNGenerateForegroundInstanceMaskRequest` → `generateMaskedImage(ofInstances: allInstances)`), PNG trasparente →
+  WebP. In copertina: fondo scuro, ombra leggera, e su mobile subito sotto l'H1. (contributo di Leo Franco, 31/10/2026)
 - Hero e prima foto: **mai** `loading="lazy"`; tutto il resto sì.
 
 ## 5. Spazi e griglia
@@ -75,6 +78,10 @@ scheda) + telefono `tel:` + orari; social; link Privacy, Cookie, «Preferenze co
 ### Home
 1. **Copertina / carosello** (100% larghezza, foto vera del locale): H1 = cosa + dove («Pizzeria napoletana a
    Parma»), sottotitolo di 1 riga col perché, bottone «Prenota un tavolo» (+ «Vedi il menu» contorno).
+   **Questo testo dice perché fermarsi qui**: oltre alla promessa mette il motivo di passaggio, se esiste ed è vero («a 5
+   minuti dal casello»): lo trova chi cerca dove mangiare in viaggio. Accanto a «Prenota» un tasto **«Come arrivare»**
+   col percorso stradale (al posto di «Vedi il menu», che resta nella nav: sempre 2 bottoni).
+   (contributo di Andrea Chirivì, 07/12/2026)
 2. **Prenota subito** (sezione `#prenota`): widget, a schede se più locali (`prenotatore.md`). È la seconda cosa
    che si vede, prima di qualsiasi storia.
 3. **Perché venire da noi**: 3 punti concreti con icona o foto (il piatto firma, l'ingrediente, l'esperienza). Niente
@@ -85,7 +92,10 @@ scheda) + telefono `tel:` + orari; social; link Privacy, Cookie, «Preferenze co
    guide) come wordmark/logo con link alla fonte.
 7. **Eventi e feste**: 1 foto + 2 righe + bottone verso `/eventi/`.
 8. **Club / fidelity** (se c'è): cosa si riceve (regali), modulo `novita` o bottone.
-9. **Dove siamo**: indirizzo, orari, telefono, «Indicazioni».
+9. **Dove siamo**: indirizzo, orari, telefono, «Indicazioni» e le informazioni pratiche **scritte**: parcheggio, spazio
+   bimbi e menu per i piccoli, spazio esterno, percorso dal casello o dalla stazione. Sono ricerche vere: contano per la SEO.
+
+Più sedi → ordine della home in `multi-sede.md`.
 
 ### Pagina locale `/locali/<nome>/` (una per sede)
 Testata con foto del locale e H1 «<Nome> – <tipo> a <città/quartiere>» → riga info (indirizzo, orari, telefono,
@@ -94,10 +104,12 @@ cosa trovi qui → foto (galleria 3-6) → menu di quel locale → FAQ (parchegg
 altri locali». Stagionali: fuori stagione avviso «riapre a …» e niente prenotazione.
 
 ### Menu `/menu/`
-HTML vero (indicizzabile, traducibile), non PDF né foto del menu. Categorie nell'ordine del menu stampato, indice a
+Scritto in pagina (indicizzabile, traducibile): piatti, prezzi, descrizioni e carta dei vini. **Il PDF del menu non si
+mette online e non si linka**, nemmeno accanto al testo: Google vede solo un link, e chiunque lo scarica e lo copia. Serve
+per la stampa o per mandarlo a chi lo chiede. (contributo di Andrea Chirivì, 07/12/2026) Categorie nell'ordine del menu stampato, indice a
 chip in alto che resta visibile; per piatto: nome, descrizione breve, prezzo piccolo a destra senza «€» e senza «,00»,
 icone allergeni/veg opzionali. Foto di categoria solo se coerente. In fondo: nota allergeni + coperto + «Prenota».
-Più locali con menu diversi: una sezione per locale o pagina per locale. Il PDF stampabile → skill `carta-menu-rbr`.
+Più locali con menu diversi: una sezione per locale o pagina per locale. Il PDF stampabile → skill `menu-grafica-rbr`.
 
 ### Prenota `/prenota/`
 H1 «Prenota un tavolo» → schede/widget per locale con ancore `#<locale>` → piano B (telefono + modulo richiamami) →

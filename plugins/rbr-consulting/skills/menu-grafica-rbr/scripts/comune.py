@@ -3,7 +3,8 @@
 
 Regole applicate (da Cartabianca, decise da Marco):
 - max 7 voci per categoria; ordine per margine: n.2 primo, n.1 secondo, poi a scendere, n.3 IN FONDO
-- evidenziato solo il n.1 (cornice sottile) e foto solo sul n.1
+- evidenziato un solo piatto per categoria (cornice sottile): il margine € più alto TRA QUELLI CHE VENDONO;
+  ordina() guarda solo il margine, quindi se il n.1 vende poco il segno si sposta a mano; foto solo su quel piatto
 - prezzo piccolo, stesso carattere della descrizione, «descrizione | 14,5»: niente €, niente ,00, max un decimale
 - abbinamento (birra/vino) solo sui primi due della lista
 - niente occhielli, sottotitoli, badge; testo legale piccolo su ogni pagina

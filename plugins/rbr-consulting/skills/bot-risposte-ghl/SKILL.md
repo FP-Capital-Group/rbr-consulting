@@ -1,6 +1,13 @@
 ---
 name: bot-risposte-ghl
-description: Metodo RBR per costruire e accendere un bot AI di prima risposta su WhatsApp/Instagram/Facebook con Conversation AI 2.0 di GoHighLevel (AI Agents), per un ristorante che vuole rispondere a ogni messaggio senza vivere al telefono. Usala quando il cliente dice "voglio un'automazione di risposta ai messaggi", "un bot su WhatsApp", "rispondere in automatico ai social", "alleggerirmi dal telefono". Copre tutto il percorso verificato sul campo (Noolas, 04/09/2026): analisi delle chat reali, prompt nel tono del posizionamento, build dell'agente, LA TRAPPOLA DEL DEPLOY, Human Handover, spegnimento delle risposte automatiche Meta, avviso WhatsApp al responsabile di sala (ponte tag Make+workflow), collaudo e costi.
+description: >-
+  Metodo RBR per costruire e accendere un bot AI di prima risposta su WhatsApp/Instagram/Facebook con
+  Conversation AI 2.0 di GoHighLevel (AI Agents), per un ristorante che vuole rispondere a ogni messaggio
+  senza vivere al telefono. Usala quando il cliente dice "voglio un'automazione di risposta ai messaggi",
+  "un bot su WhatsApp", "rispondere in automatico ai social", "alleggerirmi dal telefono". Copre tutto il
+  percorso verificato sul campo (Noolas, 04/09/2026): analisi delle chat reali, prompt nel tono del
+  posizionamento, build dell'agente, LA TRAPPOLA DEL DEPLOY, Human Handover, spegnimento delle risposte
+  automatiche Meta, avviso WhatsApp al responsabile di sala (ponte tag Make+workflow), collaudo e costi.
 ---
 
 # Bot risposte GHL (Conversation AI 2.0) — il metodo

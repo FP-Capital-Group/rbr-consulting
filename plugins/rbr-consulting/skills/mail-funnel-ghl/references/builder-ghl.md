@@ -24,7 +24,12 @@ index` sull'**ULTIMO** indice con quell'URL (le schede vecchie con lo stesso URL
 ingannano) — poi ricarica da visibile; Escape pulisce l'overlay scuro. Soluzione
 stabile se il consulente lavora su altro: sposta Chrome su un **secondo schermo**
 (`set bounds of front window to {...}`) e tieni il builder come scheda attiva;
-`activate` da solo non regge. Il canvas si sbianca anche passando per Impostazioni e
+`activate` da solo non regge. Se la finestra è **minimizzata** va prima riaperta
+(`set value of attribute "AXMinimized" of w to false` in System Events), poi `activate`, poi si
+alza la finestra giusta: nell'ordine inverso torna davanti l'ultima usata. La scheda si attiva
+**prima** di portare la finestra a indice 1 (altrimenti errore -10006). Nelle sessioni lunghe
+ricapita da sola: il segnale è lo screenshot che va in timeout mentre il JS risponde ancora.
+Rialza la finestra, non ricaricare *(contributo di Luciano Purpi, 2026-10-18)*. Il canvas si sbianca anche passando per Impostazioni e
 tornando indietro; se nulla funziona, logout/login del titolare (lo fa lui).
 Reputation e Conversation AI si caricano anche da nascoste: non provano che la
 scheda sia a posto. Se uno screenshot mostra l'iframe bianco, uno zoom sulla stessa
@@ -39,8 +44,8 @@ campo 22/09/2026 — superata la regola precedente osservata a scheda nascosta)
 modifica via API). Ma **nel browser il builder SI PILOTA a screenshot + clic se la
 scheda è visibile** (vedi sopra "trappola n.1"): montati e pubblicati workflow
 interi lavorando così. Restano **non pilotabili**: Form Builder v2, page builder dei
-funnel e Brizy, il pulsante "Crea un flusso di lavoro" (si clona, vedi sotto), la
-casella Cerca, lo scroll e il menu ⋮ della lista. Se i clic non arrivano, **prima la
+funnel e Brizy, il pulsante "Crea un flusso di lavoro" (si clona, vedi sotto), lo
+scroll e il menu ⋮ della lista. La **casella Cerca invece funziona** (vedi sotto). Se i clic non arrivano, **prima la
 diagnosi `visibilityState`**, poi si dichiara il blocco — non il contrario.
 
 Restano valide le regole commerciali e di sicurezza: **non si promette al cliente
@@ -72,13 +77,18 @@ testi si incollano dopo nei nodi.
 
 Se l'utente entra dal pannello dell'agenzia, prima "Click here to switch" sul
 sub-account, altrimenti ogni URL diretto rimbalza alla dashboard dell'agenzia; poi ci
-si muove coi clic del menu (es. Sites → Forms). L'URL del singolo workflow è
-`/automation/workflow/<id>` al **SINGOLARE**: col plurale la pagina resta bianca. Il
-primo ingresso conviene dalla lista `automation/workflows` con l'icona "Open in new
-tab" accanto al nome. La lista compare dopo circa 15 secondi (prima schermata
-bianca) e non scorre con rotella o PagGiù; la casella Cerca dentro l'iframe non
-riceve clic sintetici: per un workflow preciso usa l'URL singolare con l'id letto
-via API (`GET /workflows/?locationId=`).
+si muove coi clic del menu (es. Sites → Forms). **Un workflow si apre dalla lista**
+`automation/workflows`: scrivi il nome nella **casella Cerca** in alto a destra e clicca
+il link del nome (o l'icona "Open in new tab"). La lista compare dopo circa 15 secondi
+(prima schermata bianca) e non scorre con rotella o PagGiù: si cerca, non si scorre.
+⚠️ La casella **conserva il testo cercato prima**, anche cambiando pagina: triplo clic
+per selezionare tutto prima di scrivere, altrimenti escono ricerche incollate tipo
+"45Gift Card" che non trovano nulla e sembrano un guasto. Funzionano anche il filtro
+data e "Cerca contatto" nei Registri di esecuzione. L'**URL diretto** del singolo
+workflow (`/automation/workflow/<id>`, al singolare) dà spesso pagina bianca con
+caricamento infinito: usalo solo come ripiego.
+*(contributo di Luciano Purpi, verifica del 2026-12-06: corregge la nota che dava la
+casella Cerca per non pilotabile)*
 
 ## Canvas dei workflow
 
@@ -120,6 +130,11 @@ era osservata a scheda nascosta, corretta sotto)
   `nurture-locale-finito`).
 - La riga sotto il riquadro del nodo è **troncata** (es. "Phone contiene 39" era
   "+39"): apri sempre il nodo prima di dichiarare un difetto.
+- ⚠️ **"Consenti rientro" è ACCESO di default.** Se il trigger si ripete (un tag riapplicato
+  dal ponte, un portale Wi-Fi a ogni collegamento) il contatto rientra ogni volta e riceve di
+  nuovo gift card, buono o messaggio. Per tutto ciò che deve capitare **una volta sola** per
+  persona si spegne; resta acceso dove il giro è ripetibile (orecchio, conferme, visite).
+  *(contributo di Luciano Purpi, 2026-10-17)*
 (Punti 5-6 valgono anche nei controlli di collaudo per i conti ereditati, vedi
 `collaudo-catenaria.md`.)
 
@@ -155,6 +170,28 @@ l'API pubblica `POST /locations/{id}/tags`. La pubblicazione resta di una person
 (Draft/Publish). ⚠️ Endpoint non documentati, possono cambiare senza preavviso; i
 campi via `customFields` sono stati creati una volta sola: riprova su un secondo
 conto prima di farne il metodo standard.
+
+## GHL non calcola "oggi + N giorni" (contributo di Luciano Purpi, 2026-10-17)
+
+In "Aggiorna il campo del contatto" un campo Data accetta solo data attuale, personalizzata o
+specifica, e la personalizzata offre `{{right_now.date}}` senza spostamento. Restano il **Codice
+personalizzato** (premium, a consumo) o un'app di terzi. Spesso conviene cambiare la regola: in un
+caso la gift card è stata lasciata senza data di scadenza e il problema è sparito.
+
+## Nodo Webhook: i dati personalizzati arrivano dentro `customData` (contributo di Luciano Purpi, 2026-12-06)
+
+Il JSON che GHL manda ha al primo livello solo i campi standard (`contact_id`, `first_name`, `email`,
+`tags`, `workflow`, `triggerData`, `customData`): i dati di personalizzazione del nodo stanno
+**dentro `customData`**. **Sintomo**: l'endpoint risponde "parametro mancante" o "segreto non valido"
+col valore giusto scritto nel nodo, e nei registri è tutto verde.
+
+Rimedio lato ricevente, in PHP (l'operatore `+` aggiunge solo le chiavi assenti, quindi non copre i
+campi standard; `array_merge($b, $b['customData'])` invece li sovrascriverebbe):
+```php
+if (isset($b['customData']) && is_array($b['customData'])) { $b = $b + $b['customData']; }
+```
+**Diagnosi**: fai rispondere all'endpoint i **nomi** delle chiavi ricevute, mai i valori, perché
+finiscono nei log. Un webhook si dà per buono solo dopo una prova dall'inizio alla fine.
 
 ## Catene che partono da un modulo Meta (Lead Ads) (contributo di Andrea Chirivì, 2026-10-12)
 

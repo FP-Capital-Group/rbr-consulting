@@ -109,8 +109,8 @@ La conversione primaria (vedi passo 1) si costruisce così:
   avviene sul dominio del gestionale (Resmio) l'aggancio è quasi sempre a zero righe. La strada
   è l'**Importazione dai clic col gclid**: colonne Google Click ID / Conversion Name /
   Conversion Time / Conversion Value / Conversion Currency (modello standard di Google, da
-  confermare sul file scaricato dal pannello al primo caricamento), più `Parameters:TimeZone=+0200`.
-  In alternativa l'MCP `upload_google_ads_click_conversions`.
+  confermare sul file scaricato dal pannello al primo caricamento). Il fuso va **dentro la data**
+  (`2026-11-30 01:15:03+01:00`), così regge anche il cambio d'ora. In alternativa l'MCP `upload_google_ads_click_conversions`.
 - **Categoria "Lead convertito"**, non "Prenotazione appuntamento" (che guida già le offerte e
   si inquinerebbe). Nome azione identico alla colonna Conversion Name. **Conteggio "Ogni
   conversione"**: ogni visita è un evento vero, è un'eccezione motivata alla regola "una per
@@ -120,8 +120,22 @@ La conversione primaria (vedi passo 1) si costruisce così:
   2; e le colonne esatte del CSV del gclid.
 - Un'azione in stato "Inattivo" con 0 conversioni non ha una casella da spuntare: non le è mai
   arrivato un dato, si sistema solo col primo caricamento vero.
-- **Fogli Google è l'unica origine programmata sicura** (mai un hash su un URL HTTPS aperto). Il
-  foglio va condiviso con l'account di servizio di Google Ads
+- **L'import non è sparito, è annidato**: Data Manager → HTTPS → Conversioni avanzate →
+  conversioni OFFLINE. Prima di dire a un cliente che non esiste più, cerca sotto ogni voce.
+- **Due origini programmate possibili**: Fogli Google, oppure un file via HTTPS **protetto con HTTP
+  Basic** che contiene solo gclid, importo e data, mai dati personali né hash. Trappole del file
+  HTTPS, nell'ordine in cui compaiono *(contributo di Luciano Purpi, 06/12/2026)*:
+  1. l'URL deve finire con `.csv`, altrimenti «Impossibile leggere il formato file»;
+  2. niente riga `Parameters:TimeZone`: viene letta come intestazione;
+  3. serve almeno una riga di dati quando si crea la connessione, altrimenti «Impossibile
+     determinare lo schema»;
+  4. lo schema si congela nella connessione: se cambi le colonne, annullala e rifalla;
+  5. un'azione nuova resta «In attesa di conversioni» per 24-48 ore: non è un difetto.
+- **Ora e consenso**: si manda l'ora vera della cena, non quella del cambio di stato; GRANTED si
+  dichiara solo dopo aver letto nel codice del sito che il gclid si salva col consenso marketing.
+  Un gclid mancante può essere un rifiuto: non si recupera da altre fonti. Se il gclid non arriva
+  al gestionale, gettone opaco. Tutto in `sistema-tracciamento-locale/references/ponte-conversioni.md`.
+- **Con Fogli Google** il foglio va condiviso con l'account di servizio di Google Ads
   `987223412-100000002-account@partnercontent.gserviceaccount.com` (compare con una barra
   rovesciata davanti, è un artefatto dell'interfaccia): senza condivisione l'anteprima dice
   "File non trovato", e il connettore Drive non basta — condivide il titolare del foglio. Le
@@ -143,6 +157,7 @@ La conversione primaria (vedi passo 1) si costruisce così:
   conteggio e falsa il CPA).
 
 ## Regole RBR & trabocchetti
+- Il periodo non si eredita da una pagina all'altra di Google Ads e una negativa vale solo sulla campagna dove la metti: dettagli in `adv-ristorante` (§5 «Lettura dei dati Google» e §2 «Negativi»).
 - Il nome account nell'MCP può uscire «Unknown»: identifica sempre per customer ID.
 - Il gruppo «conquest» sui competitor: il nome del concorrente mai nei testi degli annunci.
 - Sitelink e callout coerenti col sito: se il sito non ha WhatsApp, nessun sitelink WhatsApp.

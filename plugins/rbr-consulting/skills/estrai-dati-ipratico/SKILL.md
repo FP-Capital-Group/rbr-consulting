@@ -1,6 +1,6 @@
 ---
 name: estrai-dati-ipratico
-description: Estrae i numeri di un cliente da iPratico Cloud (incassi Z giornalieri, coperti, scontrino medio, prodotti venduti, margini, canali, fasce orarie, sconti, storni) senza API key, usando il backend del portale con la sessione già loggata nel browser, più l'API pubblica ufficiale dove serve. Usala quando il consulente dice "tira giù gli incassi da iPratico", "estrai le chiusure di [cliente]", "quanto ha fatturato [cliente] a [mese] su iPratico", "prodotti venduti da iPratico per il menu engineering", "dati cassa iPratico nel CDG", "food cost da iPratico", "fasce orarie da iPratico", "endpoint iPratico". Metodo verificato RBR (training=1, dedup per zNumber, cutoff 06:00). Gli archivi di `statistics/orders` durano solo ~3 giorni: salvali subito se servono.
+description: Estrae i numeri di un cliente da iPratico Cloud (incassi Z, coperti, scontrino medio, prodotti venduti, canali, fasce orarie, sconti, storni) senza API key, dal backend del portale con la sessione già aperta nel browser, e configura il portale (operatori, PIN, listini, menu componibili, tasti sconto) solo con anteprima e ok esplicito. Usala per "tira giù gli incassi da iPratico", "estrai le chiusure di [cliente]", "quanto ha fatturato [cliente] a [mese]", "prodotti venduti da iPratico", "dati cassa iPratico nel CDG", "fasce orarie da iPratico", "endpoint iPratico", "crea gli operatori in iPratico", "cambia i PIN", "togli un cameriere dal tablet", "sistema il menu componibile", "listino evento", "tasti sconto", "varianti obbligatorie". Metodo RBR verificato (training=1, dedup per zNumber, cutoff 06:00). Gli archivi di statistics/orders durano solo circa 3 giorni.
 ---
 
 # Estrarre i numeri da iPratico Cloud (metodo RBR verificato)
@@ -61,7 +61,15 @@ Header obbligatori:
 - `Referer: https://www.ipraticocloud.com/`
 - `Accept: application/json, text/javascript, */*; q=0.01`
 
-⚠️ **`training=1` è regola RBR**: include anche l'"extra" nel fatturato. Mai `0`.
+⚠️ **`training=1` è regola RBR, per TUTTI i clienti e per ogni dato** (Z, ricavi del CDG, KPI, coperti,
+canali, prodotti, food cost): include anche l'"extra". Mai `0`.
+- **API**: `training=1` su `statistics/closures`, `statistics/data`, `closed-payment-sessions`.
+- **Pagine report**: accendi la modalità training **prima** di leggere. Alcune partono spente: la
+  pagina *Virtual Brand* chiama `statistics/data` con `training=0`.
+- **In consegna** scrivi sempre "estratto con training=1". Un numero ereditato da un CDG o da un KPI
+  di cui non si sa la modalità si ricalcola prima di usarlo (caso reale: una settimana di KPI con
+  training spento dava 28.329,81 € invece di 30.506,64 €).
+*(contributo di Luciano Purpi, 2026-10-18)*
 
 Come eseguire, in ordine di preferenza:
 - **A)** `fetch()` nel contesto della pagina (stessa origine autorizzata) → JSON.
@@ -92,6 +100,24 @@ con l'extra contro una baseline di sole Z (confonde la lettura della crescita re
 restituisce `closures` con `training=1` esattamente è da verificare con chi ha scritto la
 procedura, prima di contarci sopra in automatico.
 *(contributo di Andrea Chirivì, 2026-10-12)*
+
+**Fatture emesse e non riscosso: il doppione.** Uno scontrino lasciato aperto (non riscosso) può
+finire comunque nelle chiusure; se a fine mese su quello stesso conto si emette una fattura, il valore
+si conta due volte.
+- Se il ricavo si costruisce come "Z + fatture emesse", per ogni fattura verifica se nasce da
+  scontrini già nelle Z: riepilogativa o differita di fine mese, sessione `outstanding`, stesso
+  cliente e stesso importo di uno scontrino chiuso.
+- Il non riscosso si conta **una volta sola**: o resta nelle Z del mese in cui lo scontrino è aperto
+  (e la fattura non si somma), o lo si toglie da quelle Z ed entra nel mese della fattura. Toglierlo
+  da tutti e due fa sparire il ricavo.
+- **Come si misura** (`statistics/data`, `training=1`): `documentTypeChart` separa `fiscal.bill`
+  (scontrini, circa il `DGFETotal` delle Z), `invoice` (fatture) e `training.bill` (extra);
+  `totalSold` è la somma dei tre, quindi **contiene il doppione**. Il `DGFETotal` non contiene le
+  fatture. Il doppione è `moneyTypeChart` → `money_type:outstanding` (non riscosso, lordo).
+  `totalInvoicesFromBill` vale 0 e non serve.
+- Ricavi presi dal cassetto fiscale (imponibile dei corrispettivi, che esclude il non riscosso) più
+  fatture emesse: il doppione non c'è.
+*(contributo di Luciano Purpi, 2026-10-18)*
 
 ## Passo 5 — Pulizia (obbligatoria)
 - **Deduplica per `zNumber`**: a volte arrivano 2 record con stesso `zNumber` e stesso
@@ -256,6 +282,13 @@ compilabile da iPratico) e per altre trappole di lettura verificate sul campo (t
 ribattuti, riga subtotale, nomi campo che cambiano da un endpoint all'altro): vedi
 `references/ordini-preconto-magazzino.md`. Per chi legge gli ordini **in diretta** (monitor
 reparti/pass, non estrazione storica): `references/statistics-orders-live.md`.
+
+## Scrivere sul portale (operatori, PIN, listini, menu componibili)
+Questa skill legge; quando serve **configurare** il portale (operatori e PIN, togliere un operatore dal
+tablet, menu componibili, listini e menu evento, tasti sconto, varianti obbligatorie, prodotti vecchi)
+apri `references/scritture-portale.md`. Regole fisse: account giusto verificato, valore vecchio salvato,
+**anteprima e ok esplicito del cliente o del consulente prima di ogni scrittura, mai cancellare**.
+Per ammanchi, conti spariti e cruscotto di cassa: skill `controllo-cassa`.
 
 ## closed-payment-sessions, /rooms, /tables, permanenza ai tavoli
 

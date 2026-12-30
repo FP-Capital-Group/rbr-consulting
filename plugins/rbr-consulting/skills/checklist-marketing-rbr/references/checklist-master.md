@@ -2,6 +2,7 @@
 
 > **v1.0, approvata da Marco il 03/10/2026.** Unisce la bozza di Claude (memorie e skill del plugin) con il PDF di Luciano «Sistema_Marketing_RBR_Checklist» (verifiche sul campo). Dove le due fonti si contraddicevano ha vinto la verifica sul campo.
 > **12/10/2026:** integrate le migliorie di Andrea Chirivì dalla verifica completa su clienti e sistemi reali (con contributi di Roberto Falcon, Luciano Purpi e Leo).
+> **30/12/2026:** allineata alla guida ufficiale v2.1 di Roberto Falcon (`piano-marketing-clienti-rbr`, 15 mosse): sondaggi, TheFork, offerte, fidelity e raggio. L'ordine delle mosse sta lì.
 > **Skill:** `checklist-marketing-rbr` (plugin rbr-consulting). **Foglio di stato:** [RBR - Stato marketing clienti](https://docs.google.com/spreadsheets/d/1CeZDWC3kyyof9N0bLuO0gaWghmWO8IgfMIHP82OoqGo/edit) (tab Stato, Controllo mensile, Prossime mosse).
 
 **Come si usa.** Il documento ha tre pezzi:
@@ -22,7 +23,7 @@ Ogni voce si segna con: ✅ attiva · 🟡 a metà · ⬜ da fare · ❓ mai ver
 
 Se manca una delle tre, quella è spesa e non marketing.
 
-**Il numero che giudica tutto** è il **costo per prenotazione** (onorata). Poi vengono la **% di coperti con un contatto nel CRM** e l'**imbuto del coupon** (consegnati → scaricati → riscattati → **tornati**, cioè chi rientra senza offerta entro una finestra fissa, es. il mese dopo o i 90 giorni del silenzio promozionale: è il numero che giudica davvero una promo). CPC, CTR e like non sono risultati.
+**Il numero che giudica ogni mossa** è il **MOLD diretto**; quello che giudica ogni canale è il **costo per prenotazione** (onorata). Poi vengono la **% di coperti con un contatto nel CRM** e l'**imbuto del coupon** (consegnati → scaricati → riscattati → **tornati**, cioè chi rientra senza offerta entro una finestra fissa, es. il mese dopo o i 90 giorni del silenzio promozionale: è il numero che giudica davvero una promo). CPC, CTR e like non sono risultati.
 
 **L'ordine conta.** Mai comprare traffico prima che CRM e servizio reggano: CRM → tracciamento → servizio → coupon provato → fonti gratuite → pubblicità.
 
@@ -105,7 +106,7 @@ risultato e non ci si fa pagare:
 - [ ] Chi fa cosa oggi, agenzie e contratti
 
 **Kickoff di un'ora col titolare** e con chi gestirà la sala, tre messaggi:
-1. il marketing a pagamento non parte questa settimana (prima si ascoltano i clienti e si scrive la promessa);
+1. il marketing a pagamento non parte questa settimana (prima si scrive la promessa e si sistemano Google e il sito);
 2. il primo mese produce coperti da TheFork e decisioni, non campagne;
 3. ci sono cose che deve fare lui (dare gli accessi, far consegnare il QR col conto, far dire la promessa al personale).
 
@@ -130,6 +131,11 @@ risultato e non ci si fa pagare:
   mail dell'account. Se il cliente è su un prenotatore come Cooperto o Plateform, chiedi alla sala
   di segnare la nota del canale (es. "TF" per TheFork) e controlla serata per serata la cassa
   contro il CRM: senza nota, le prenotazioni di un canale esterno non si distinguono nel CRM.
+  I numeri si prendono dalla piattaforma, mai dagli screenshot dell'agenzia; sull'API di Cooperto
+  solo letture (GET), perché le POST creano dati veri *(contributo di Andrea Chirivì, 12/10/2026)*.
+- [ ] **Il cliente vuole comprare un'app «con l'AI»**: apri la scheda Rete del browser mentre «genera»
+  (nessuna chiamata = nessun motore) e chiedi se cattura il contatto, firma il canale e fa partire
+  qualcosa dopo *(contributo di Andrea Chirivì, 12/10/2026)*.
 
 ### 3.0b Uscita da un'agenzia marketing esterna (se presente)
 *(contributo di Andrea Chirivì + Roberto Falcon)*
@@ -199,7 +205,8 @@ risultato e non ci si fa pagare:
 - [ ] Ripartizione indicativa: 30% freddo locale · 10% freddo turisti · 20% tiepido · 40% caldo.
 
 **Google Ads**
-- [ ] Search IT + EN turisti (presenza fisica, raggio 8–10 km) + **difesa del nome** (TheFork e Just Eat comprano il nostro brand).
+- [ ] Search IT + EN turisti (presenza fisica, raggio di partenza ~20 km, più stretto in centro storico) + **difesa del nome** (TheFork e Just Eat comprano il nostro brand).
+- [ ] Tre gruppi separati: nome, generiche, posizione (`adv-ristorante` §2).
 - [ ] Concorrenti solo come keyword, mai nel testo.
 - [ ] Smart campaign in pausa, `ONE_PER_CLICK`.
 - [ ] gclid fino a Resmio.
@@ -233,9 +240,9 @@ risultato e non ci si fa pagare:
 
 **TheFork**
 - [ ] Sync verso Resmio come **attività programmata** — routine cloud, cron sul server o GitHub Actions, mai come ciclo nel browser o task locale che parte solo ad app aperta: quando il Mac dorme (o l'app è chiusa) si ferma (Dirigì: 41 ore ferme, metà prenotazioni perse in un giorno).
-- [ ] **Mossa d'ingresso** (contributo di Roberto Falcon), non solo il sync:
+- [ ] **Mossa 1 del piano** (contributo di Roberto Falcon), non solo il sync — tutto in `thefork-locale`:
   - scheda controllata: categoria e tipo di cucina giusti, almeno 15 foto vere, menu completo coi prezzi, tutti gli slot aperti;
-  - sconto di lancio al **50% su tutto, weekend compreso, di default** — si esclude il weekend solo quando i numeri del locale dicono che è già pieno;
+  - sconto di lancio al **50% su tutto, tutti i giorni e tutte le fasce**; quando il locale si riempie, 30% a inizio e fine servizio e 20% nelle fasce centrali;
   - risposta automatica alla conferma che invita a iscriversi alla lista CRM;
   - risposta a ogni recensione entro 48 ore.
 
@@ -243,13 +250,13 @@ risultato e non ci si fa pagare:
 - [ ] Sono le due leve che portano la copertura dei contatti dal ~40% all'**85–90%**. Vedi sez. 7.
 
 **Delivery**
-- [ ] Promo solo sul portale (es. 2x1), menu aggiornato, volantino con QR nel sacchetto.
+- [ ] Solo se piatti e cucina lo reggono (mossa 2). Promo solo sul portale: 2x1 sul più venduto **con il prezzo ritoccato** per coprire il secondo pezzo, mai allo stesso prezzo. Menu aggiornato, volantino con QR nel sacchetto.
 
 ### 3.5 Reputazione
-- [ ] **Un solo WhatsApp alle 10:00 del mattino dopo**, a tutti gli entrati con nome e telefono su Resmio (i «Seduto» senza nome sono walk-in e restano fuori), con **link personale**: con un link statico tutte le risposte risultano dello stesso cliente (Mister Pizza). Modelli standard in `references/sondaggi-standard.md`.
-- [ ] **Il sondaggio sostituisce la richiesta di recensione, non si aggiunge.** In fondo al sondaggio Google viene proposto a tutti, mai solo a chi ha dato un voto alto.
+- [ ] **Richiesta di recensione**: un solo WhatsApp alle 10:00 del mattino dopo, a tutti gli entrati con nome e telefono su Resmio (i «Seduto» senza nome sono walk-in e restano fuori). Nessun premio, nessun accenno al buono, mai solo a chi è contento.
+- [ ] **Sondaggio di soddisfazione** (mossa 12): percorso separato, QR consegnato col conto, buono di 5 € con codice. **Dentro non c'è nessun link a Google**: premio e recensione nello stesso flusso rientrano nel divieto di incentivi di Google (aprile 2026) *(contributo di Nicola, 27/11/2026)*. Se lo si manda per messaggio serve un **link personale**: con un link statico tutte le risposte risultano dello stesso cliente (Mister Pizza). Modelli in `references/sondaggi-standard.md`.
 - [ ] **Al massimo un messaggio ogni 60 giorni**: rientro spento nel workflow e un If/Else sul tag della richiesta come secondo controllo. Va **verificato che parta davvero**: a Mister Pizza e Noolas il motore era configurato ma non è mai partita nessuna richiesta.
-- [ ] La profilazione va **a parte**, con un premio (vedi `references/sondaggi-standard.md`).
+- [ ] La profilazione va **a parte**, una volta sola, quando la lista arriva a 1.000 contatti (mossa 13), con un premio (vedi `references/sondaggi-standard.md`).
 - [ ] **Reviews AI** in auto-risposta:
   - **lingua di ripiego controllata** (Barresi: clienti palermitani con la risposta in inglese);
   - negative trattenute e scritte a mano (Hold sensitive ON);
@@ -259,6 +266,7 @@ risultato e non ci si fa pagare:
 
 ### 3.6 Crescita
 **Offerta d'ingresso** (skill `strategia-marketing-rbr`)
+- [ ] Una al mese, sulle sere deboli, col conto fatto e il tetto scritto prima (mossa 7).
 - [ ] Offerta concreta, motivo, scadenza vera, condizioni in 1 riga.
 - [ ] Mai leve di povertà; prima di proporre un prezzo si guarda quello attuale.
 
@@ -272,7 +280,7 @@ risultato e non ci si fa pagare:
 - [ ] Senza meccanismo in sala i riscatti non si vedono (Noolas: migliaia scaricati, 4 registrati).
 
 **Consegna del coupon**
-- [ ] Mail + WhatsApp col QR → sollecito al giorno 3 → ultimo giro al giorno 7.
+- [ ] Mail + WhatsApp col QR subito → richiami ai giorni 2, 5 e 23 su un coupon da 30 giorni; chi prenota esce. Scadenza più corta: l'ultimo richiamo cade prima della scadenza.
 - [ ] Cruscotto con i 5 stati: inviato → scaricato → riscattato → scaduto → **tornato** (chi rientra senza offerta entro la finestra del silenzio promozionale).
 
 **Regole dell'offerta, da decidere prima del lancio**
@@ -280,7 +288,7 @@ risultato e non ci si fa pagare:
 - [ ] Regalo di compleanno: varianti costate sul listino vero, scelte **prima** che parta il flusso automatico.
 - [ ] Gift card stampate (se previste): formato, tagli, numerazione, card partner e registro di cassa. Prima della tipografia il titolare decide: quante copie, quali partner, la scadenza, se si dà il resto, come si batte lo scontrino.
 
-**Catenaria**: di default si usano i **tre binari** (sez. 6).
+**Lista (mossa 10)**: benvenuto automatico ai giorni 0, 3, 6, 9 e 14; una newsletter a settimana senza sconti; un lancio al mese. Con le visite nel CRM si monta coi **tre binari** di `funnel-email-crm`: racconto = newsletter, premio, riaggancio di chi si è fermato (sez. 6).
 - [ ] Le alternative per chi non ha ancora le visite nel CRM sono la standard da 28 mail (1 a settimana, 7 promo) e quella da 57 mail (skill `funnel-email-crm`). Su Pienissimo c'è la skill `catenaria-pienissimo`.
 - [ ] Locali e turisti vanno separati: i turisti ricevono 4 mail ravvicinate e poi lo stop.
 
@@ -290,7 +298,7 @@ risultato e non ci si fa pagare:
   - **Abituale fermo (91–180 gg)**, il segmento che conta di più;
   - Dormiente, Perso.
 - [ ] Compleanno (mail + WhatsApp `_compleanno_it`).
-- [ ] Club fedeltà / premio ai fedeli (Meat Club, Club Cartabianca).
+- [ ] **Fidelity (mossa 11)**: una visita = un punto, saldo mai azzerato, premi alla 3ª, 6ª e 10ª visita, compleanno. Club già attivi: Meat Club, Club Cartabianca.
 - [ ] Gift card.
 - [ ] WhatsApp marketing:
   - template per campagna, senza codici personali né QR (Meta li rifiuta) e niente alcol;
@@ -411,22 +419,21 @@ parole alla richiesta di recensione.
 
 **Quando si manda un'offerta**
 
-| | Racconto | Premio | Offerta / sconto |
-|---|---|---|---|
-| Esempio | la carne nuova, la storia, il menu | il taglio scelto, il calice offerto | 10 €, 20% |
-| Chi lo riceve | tutti, sempre | chi viene spesso | solo chi ha smesso di venire |
+| | Racconto | Lancio mensile | Premio | Sconto individuale |
+|---|---|---|---|---|
+| Esempio | la carne nuova, la storia, il menu | l'offerta sulla sera più debole, scadenza vera, posti limitati | soglie della fidelity; o a sorpresa: il taglio scelto, il calice | 10 €, 20% |
+| Chi lo riceve | tutti, ogni settimana | tutta la lista col consenso, **una volta al mese** | chi viene | solo chi ha smesso di venire |
 
-- **Silenzio promozionale di 90 giorni dalla visita.** Chi è appena venuto torna da solo, e uno sconto gli insegna ad aspettare la promo. Il racconto continua.
-- **Riaggancio in due tempi:**
-  - giorno 91: un invito senza sconto (giovedì alle 11:30);
-  - giorno ~110: l'offerta, solo se non si è mosso.
-- **Tetto di 3 gesti all'anno a testa** (premio o offerta), di cui al massimo 1 sconto. Conferme, promemoria e racconto non contano.
+- **Il lancio mensile** (mossa 10) apre con la promessa e mette l'offerta in fondo; mai «sconto», «gratis» o percentuali in oggetto e prima riga. Parte solo se regge il margine per coperto.
+- **Riattivazioni a 30, 60 e 90 giorni** (mossa 11). A 30 e 60 un motivo per tornare, senza sconto. Lo sconto **individuale** non parte mai prima di 90 giorni dalla visita: chi è appena venuto torna da solo, e uno sconto gli insegna ad aspettare la promo. Montaggio (invito dopo il 90°, offerta verso il 110°) in `funnel-email-crm`.
+- **Tetto sulle offerte individuali automatiche**: 3 gesti all'anno a testa, di cui al massimo 1 sconto. Lancio mensile, premi della fidelity, conferme, promemoria e racconto non contano.
+- **Un messaggio automatico al giorno al massimo** a persona.
 - **Freno:** chi torna 3 volte di fila solo con lo sconto esce dalle offerte per 12 mesi.
-- *La promozione non è un premio per chi viene, è lo strumento per chi non viene.*
+- *Lo sconto non è un premio per chi viene, è lo strumento per chi non viene.*
 
 **Le altre regole**
 - Nei messaggi automatici solo cose sempre vere. Il prodotto del giorno lo manda il titolare a mano.
-- Il premio ai fedeli non è uno sconto e non nomina il numero di visite: non deve sembrare una raccolta punti.
+- Il premio **a sorpresa** non è uno sconto e non nomina il numero di visite. Dove c'è la fidelity le soglie sono invece dichiarate, e il primo premio dev'essere vicino.
 - Mai chiedere di confermare una prenotazione: il pulsante serve a chi disdice.
 - Mai messaggi di notte o mentre i clienti sono a tavola.
 - Le risposte alle negative:

@@ -10,7 +10,8 @@ marketing che non ha chiesto blocca e segnala, e la qualità del numero crolla.
 
 ## Dove si raccoglie l'opt-in
 
-- **Form** (sito, landing, prenotazione) con casella di consenso marketing WhatsApp.
+- **Form** (sito, landing, prenotazione) con casella di consenso marketing WhatsApp: come si
+  scrive, si monta e si collauda sta in `consenso-che-converte.md`.
 - **QR al tavolo** che apre una chat o una landing con il consenso.
 - **Template di consenso** (`template-pronti.md` n. 4) verso chi è già cliente.
 
