@@ -3,6 +3,9 @@
 Una sezione per versione. L'hook di sessione cerca la riga che comincia col numero della versione installata e la mostra
 al consulente la prima volta: il titolo della sezione deve stare a inizio riga.
 
+## v2.20.0 — 2026-12-31
+- skill: aggiunge previsione-coperti-e-produzione (in prova)
+
 ## v2.19.0 — 2026-12-31
 - wifi-portale: pagina statica + Netlify + Inbound Webhook (non più form GHL)
 - Nuova skill eventi-serate-locale: calendario, misura e diagnosi serate
