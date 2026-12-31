@@ -118,7 +118,14 @@ Usa `aia-ads-funnel` per l'ossatura, poi cala i vincoli RBR:
 - Finestre che alzano il budget: alla pubblicazione, «i tuoi gruppi potrebbero ottenere 0 risultati» → esci con Annulla, il budget si alza dopo 2-3 giorni col costo per prenotazione in mano. Spegnendo un gruppo compare «Distribuisci budget non speso» → esci con «Non aggiornare budget» e verifica che gli altri budget siano rimasti invariati.
 
 #### 3b. Serate ed eventi
-La Ricerca Google non vende eventi (poca domanda, concorrenza alta): gli eventi si vendono per scoperta, su **Meta**, organico e storie — il cartellone del mese resta organico (porta a chi già segue), la sponsorizzata serve a portare gente nuova a una singola serata. Struttura: una campagna "musica dal vivo" sempre attiva; per ogni serata una locandina e un **gruppo suo** (mai più locandine nella stessa inserizione); a staffetta, mai due gruppi sovrapposti; partenza con un margine di alcuni giorni prima della serata (indicazione iniziale "7 giorni", da verificare sul campo — a meno giorni la finestra si accorcia); le date sul gruppo spengono tutto da sole. Misura: spesa dell'inserzione ÷ coperti seduti tracciati, calcolata sulle **onorate** (sugli eventi un'alta quota di prenotazioni viene annullata). La lettura più rapida è l'API Resmio (`GET bookings` con filtro data e source della serata). La combinazione "due gruppi (pubblico nuovo + pubblico che conosce il locale)" è un'indicazione di partenza, non ancora uno standard validato — così come la soglia di costo accettabile, che in memoria compare in due forme diverse ("a prenotazione" e "a persona seduta") non ancora conciliate: verificale caso per caso prima di darle come regola. (contributo di Andrea Chirivì, 2026-10-12)
+La Ricerca Google non vende eventi (poca domanda, concorrenza alta): gli eventi si vendono per
+scoperta, su **Meta**, organico e storie — il cartellone del mese resta organico (porta a chi già segue),
+la sponsorizzata serve a portare gente nuova a una singola serata. Per la struttura della staffetta a
+pagamento (gruppo per serata, pubblico freddo/caldo, soglie di costo per coperto) e per la misura
+(coperti onorate tracciate, quota non attribuita) vedi la skill `eventi-serate-locale`, che è diventata la
+casa unica del tema eventi: `references/staffetta-meta-eventi.md` e `references/finestra-e-metro-T3.md`.
+(contributo di Andrea Chirivì, 2026-10-12; aggiornato il 2026-10-12 per rimandare a `eventi-serate-locale`
+invece di duplicare)
 
 **Meta: esclusioni, posizionamenti, frequenza, ricerca luoghi** (contributo di Andrea Chirivì, 2026-10-12):
 - Escludere un pubblico: con "Pubblico di Advantage+" attivo le esclusioni non si aggiungono — nel dialogo "Raggiungi i tuoi gruppi di pubblico preferiti" scegli "Passa a un pubblico specifico". Escludi i visitatori del sito (pageview 30gg): protegge come la storia del pixel (se il pixel è appena tornato, il pubblico è quasi vuoto).
